@@ -1,0 +1,171 @@
+import type { ReactNode } from "react";
+
+export type BrandVariant = "agency" | "joki";
+
+export interface NavLinkItem {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+export interface MegaMenuCardItem {
+  title: string;
+  description: string;
+  href: string;
+  badge?: string;
+  icon?: ReactNode;
+}
+
+export interface ServiceMenuConfig {
+  label: string;
+  cards: MegaMenuCardItem[];
+  quickLinks?: NavLinkItem[];
+  quickLinksTitle?: string;
+  footerLink?: NavLinkItem;
+}
+
+export interface PortfolioMenuConfig {
+  label: string;
+  cards: MegaMenuCardItem[];
+  segments?: string[];
+  footerLink?: NavLinkItem;
+}
+
+export interface HeroAvatarItem {
+  src: string;
+  alt: string;
+}
+
+export interface PartnerItem {
+  name: string;
+  subtitle?: string;
+  icon?: ReactNode;
+}
+
+export interface ServiceExplorerItem {
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+  ctaLabel?: string;
+  icon?: ReactNode;
+  primaryVisual: {
+    src: string;
+    alt: string;
+  };
+  secondaryVisual: {
+    src: string;
+    alt: string;
+  };
+}
+
+export interface AboutMetricCard {
+  title: string;
+  value: string;
+  description: string;
+}
+
+export interface NumberedFeatureItem {
+  id: string;
+  number: string;
+  title: string;
+  description: string;
+  href: string;
+  ctaLabel?: string;
+  image: {
+    src: string;
+    alt: string;
+  };
+}
+
+export interface ProcessStepItem {
+  stepLabel: string;
+  title: string;
+  description: string;
+  icon?: ReactNode;
+}
+
+export interface WhyChooseUsItem {
+  title: string;
+  description: string;
+  icon?: ReactNode;
+  href?: string;
+}
+
+export interface ShowcaseItem {
+  id: string;
+  category: string;
+  title: string;
+  description: string;
+  href: string;
+  ctaLabel?: string;
+  image: {
+    src: string;
+    alt: string;
+  };
+}
+
+export interface PricingPackage {
+  id: string;
+  name: string;
+  category: string;
+  price: number;
+  priceLabel?: string;
+  description: string;
+  features: string[];
+  recommended?: boolean;
+  turnaround?: string;
+}
+
+export interface TestimonialItem {
+  id: string;
+  quote: string;
+  author: string;
+  role?: string;
+  avatarSrc?: string;
+  rating: number;
+  chatProofLabel?: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface ContactInfoItem {
+  label: string;
+  value: string;
+  icon?: ReactNode;
+  href?: string;
+}
+
+export interface FooterLinkColumn {
+  title: string;
+  links: NavLinkItem[];
+}
+
+export type SocialPlatform =
+  | "instagram"
+  | "tiktok"
+  | "linkedin"
+  | "github"
+  | "youtube"
+  | "whatsapp"
+  | "x";
+
+export interface SocialLinkItem {
+  label: string;
+  href: string;
+  platform: SocialPlatform;
+}
+
+export interface ServiceMetricItem {
+  label: string;
+  value: string;
+  description?: string;
+}
+
+export interface ProblemSolutionPair {
+  problem: string;
+  solution: string;
+}
