@@ -23,6 +23,73 @@ export interface SiteHeaderProps {
 
 type ActiveDropdown = "service" | "portfolio" | null;
 
+function MenuQuickLinks({
+  links,
+  title,
+  onNavigate,
+  className,
+}: {
+  links?: NavLinkItem[];
+  title?: string;
+  onNavigate: () => void;
+  className: string;
+}) {
+  if (!links || links.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className={className}>
+      {title && (
+        <p className="mb-2 text-[10px] font-semibold tracking-[0.06em] text-[#9CA3AF] uppercase">
+          {title}
+        </p>
+      )}
+      <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+        {links.map((ql) => (
+          <SmartLink
+            key={ql.href + ql.label}
+            href={ql.href}
+            external={ql.external}
+            onClick={onNavigate}
+            className="text-[11px] font-medium text-[#374151] hover:text-[var(--brand-accent,#145CF2)]"
+          >
+            {ql.label}
+          </SmartLink>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MenuFooterLink({
+  link,
+  onNavigate,
+  className,
+}: {
+  link?: NavLinkItem;
+  onNavigate: () => void;
+  className: string;
+}) {
+  if (!link) {
+    return null;
+  }
+
+  return (
+    <div className={className}>
+      <SmartLink
+        href={link.href}
+        external={link.external}
+        onClick={onNavigate}
+        className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--brand-accent,#145CF2)] hover:underline"
+      >
+        <span>{link.label}</span>
+        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+      </SmartLink>
+    </div>
+  );
+}
+
 /**
  * Sticky 72px navigation header with BrandLogo, uppercase nav links,
  * optional Service / Portfolio dropdown mega-menus, CTA button, and mobile drawer.
@@ -141,43 +208,18 @@ export function SiteHeader({
                       ))}
                     </div>
 
-                    {serviceMenu.quickLinks &&
-                      serviceMenu.quickLinks.length > 0 && (
-                        <div className="mt-4 border-t border-[#ECEEF2] pt-3">
-                          {serviceMenu.quickLinksTitle && (
-                            <p className="mb-2 text-[10px] font-semibold tracking-[0.06em] text-[#9CA3AF] uppercase">
-                              {serviceMenu.quickLinksTitle}
-                            </p>
-                          )}
-                          <div className="flex flex-wrap gap-x-4 gap-y-1.5">
-                            {serviceMenu.quickLinks.map((ql) => (
-                              <SmartLink
-                                key={ql.href + ql.label}
-                                href={ql.href}
-                                external={ql.external}
-                                onClick={() => setActiveDropdown(null)}
-                                className="text-[11px] font-medium text-[#374151] hover:text-[var(--brand-accent,#145CF2)]"
-                              >
-                                {ql.label}
-                              </SmartLink>
-                            ))}
-                          </div>
-                        </div>
-                      )}
+                    <MenuQuickLinks
+                      links={serviceMenu.quickLinks}
+                      title={serviceMenu.quickLinksTitle}
+                      onNavigate={() => setActiveDropdown(null)}
+                      className="mt-4 border-t border-[#ECEEF2] pt-3"
+                    />
 
-                    {serviceMenu.footerLink && (
-                      <div className="mt-4 border-t border-[#ECEEF2] pt-3">
-                        <SmartLink
-                          href={serviceMenu.footerLink.href}
-                          external={serviceMenu.footerLink.external}
-                          onClick={() => setActiveDropdown(null)}
-                          className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--brand-accent,#145CF2)] hover:underline"
-                        >
-                          <span>{serviceMenu.footerLink.label}</span>
-                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </SmartLink>
-                      </div>
-                    )}
+                    <MenuFooterLink
+                      link={serviceMenu.footerLink}
+                      onNavigate={() => setActiveDropdown(null)}
+                      className="mt-4 border-t border-[#ECEEF2] pt-3"
+                    />
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -240,19 +282,11 @@ export function SiteHeader({
                         </SmartLink>
                       ))}
                     </div>
-                    {portfolioMenu.footerLink && (
-                      <div className="mt-4 border-t border-[#ECEEF2] pt-3">
-                        <SmartLink
-                          href={portfolioMenu.footerLink.href}
-                          external={portfolioMenu.footerLink.external}
-                          onClick={() => setActiveDropdown(null)}
-                          className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--brand-accent,#145CF2)] hover:underline"
-                        >
-                          <span>{portfolioMenu.footerLink.label}</span>
-                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </SmartLink>
-                      </div>
-                    )}
+                    <MenuFooterLink
+                      link={portfolioMenu.footerLink}
+                      onNavigate={() => setActiveDropdown(null)}
+                      className="mt-4 border-t border-[#ECEEF2] pt-3"
+                    />
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -323,6 +357,17 @@ export function SiteHeader({
                       </SmartLink>
                     ))}
                   </div>
+                  <MenuQuickLinks
+                    links={serviceMenu.quickLinks}
+                    title={serviceMenu.quickLinksTitle}
+                    onNavigate={() => setMobileOpen(false)}
+                    className="mt-3"
+                  />
+                  <MenuFooterLink
+                    link={serviceMenu.footerLink}
+                    onNavigate={() => setMobileOpen(false)}
+                    className="mt-3"
+                  />
                 </div>
               )}
 
@@ -343,6 +388,11 @@ export function SiteHeader({
                       </SmartLink>
                     ))}
                   </div>
+                  <MenuFooterLink
+                    link={portfolioMenu.footerLink}
+                    onNavigate={() => setMobileOpen(false)}
+                    className="mt-3"
+                  />
                 </div>
               )}
 

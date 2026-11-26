@@ -401,6 +401,69 @@ describe("SiteFooter & SiteHeader", () => {
     expect(navTrigger).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByText("Pengembangan Website")).toBeInTheDocument();
   });
+
+  it("renders serviceMenu quickLinks and mega-menu footerLinks inside the mobile drawer", () => {
+    render(
+      <SiteHeader
+        variant="agency"
+        links={[{ label: "Harga", href: "/harga" }]}
+        serviceMenu={{
+          label: "Layanan",
+          cards: [
+            {
+              title: "Pengembangan Website",
+              description: "Company profile dan web app modern.",
+              href: "/jasa-pembuatan-website",
+            },
+          ],
+          quickLinksTitle: "Layanan Spesialis",
+          quickLinks: [
+            { label: "ERP & Sistem Bisnis", href: "/jasa-pembuatan-erp" },
+            {
+              label: "API & Payment Gateway",
+              href: "/jasa-integrasi-payment-gateway",
+            },
+          ],
+          footerLink: { label: "Lihat Semua Testimoni", href: "/testimonials" },
+        }}
+        portfolioMenu={{
+          label: "Portofolio",
+          cards: [
+            {
+              title: "Portal ERP Korporasi",
+              description: "Integrasi stok multi-gudang.",
+              href: "/portfolio",
+            },
+          ],
+          footerLink: { label: "Lihat Semua Portofolio", href: "/portfolio" },
+        }}
+        cta={{ label: "Chat Sekarang", href: "https://wa.me/6285100000000" }}
+      />,
+    );
+
+    const mobileToggle = screen.getByRole("button", {
+      name: "Buka menu navigasi",
+    });
+    expect(mobileToggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByText("Layanan Spesialis")).not.toBeInTheDocument();
+
+    fireEvent.click(mobileToggle);
+    expect(mobileToggle).toHaveAttribute("aria-expanded", "true");
+
+    expect(screen.getByText("Layanan Spesialis")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "ERP & Sistem Bisnis" }),
+    ).toHaveAttribute("href", "/jasa-pembuatan-erp");
+    expect(
+      screen.getByRole("link", { name: "API & Payment Gateway" }),
+    ).toHaveAttribute("href", "/jasa-integrasi-payment-gateway");
+    expect(
+      screen.getByRole("link", { name: "Lihat Semua Testimoni" }),
+    ).toHaveAttribute("href", "/testimonials");
+    expect(
+      screen.getByRole("link", { name: "Lihat Semua Portofolio" }),
+    ).toHaveAttribute("href", "/portfolio");
+  });
 });
 
 describe("Editorial sections, ServicePageTemplate, FloatingWhatsAppButton, and JsonLdScript", () => {
