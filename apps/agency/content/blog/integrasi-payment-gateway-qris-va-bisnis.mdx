@@ -1,0 +1,26 @@
+---
+title: "Cara Kerja Integrasi Payment Gateway QRIS & Virtual Account untuk Bisnis"
+description: "Memahami arsitektur API payment gateway, validasi signature webhook yang aman, dan manfaat rekonsiliasi otomatis bagi toko online maupun portal B2B."
+publishedAt: "2026-11-18"
+category: "API & Pembayaran"
+keywords:
+  - jasa integrasi payment gateway
+  - integrasi qris otomatis
+  - webhook midtrans xendit
+  - custom rest api bisnis
+author: "Tim Backend JuruKode"
+---
+
+Pengecekan mutasi bank secara manual sering menjadi penghambat utama saat volume pesanan harian meningkat. Dengan integrasi payment gateway seperti Midtrans atau Xendit ke sistem milik bisnis Anda, konfirmasi pembayaran berjalan otomatis 24 jam penuh.
+
+## Alur Pembayaran Otomatis dari Checkout hingga Lunas
+
+1. **Pembuatan Transaksi (Server-to-Server):** Backend aplikasi Anda mengirim detail nominal dan nomor invoice ke API provider pembayaran untuk menghasilkan kode QRIS dinamis atau nomor Virtual Account unik.
+2. **Pembayaran oleh Pelanggan:** Pembeli membayar lewat mobile banking atau e-wallet tanpa perlu mengunggah bukti transfer manual.
+3. **Verifikasi Webhook:** Provider mengirim notifikasi HTTP `POST` ke endpoint webhook di server Anda begitu dana terkonfirmasi masuk.
+
+## Mengapa Keamanan Webhook Sangat Krusial?
+
+Endpoint webhook harus memverifikasi **signature kriptografis** resmi dari provider dan menerapkan *idempotency check*. Tujuannya agar notifikasi duplikat atau permintaan palsu dari pihak luar tidak pernah mengubah status invoice secara keliru.
+
+Selain mempercepat pengiriman barang, pencatatan transaksi otomatis juga membuat laporan arus kas di dashboard operasional selalu akurat dan siap diaudit.

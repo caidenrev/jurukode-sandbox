@@ -7,9 +7,13 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run"
   },
   "dependencies": {
+    "@jurukode/content": "workspace:*",
+    "@jurukode/seo": "workspace:*",
+    "@jurukode/ui": "workspace:*",
     "framer-motion": "^14.14.0",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.80.0",
@@ -19,14 +23,19 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@jurukode/config": "workspace:*",
     "@tailwindcss/turbopack": "4.3.3",
+    "@testing-library/jest-dom": "^8.0.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "jsdom": "^31.0.1",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@11.5.2"
 }
