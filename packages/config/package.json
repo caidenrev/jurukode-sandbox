@@ -1,0 +1,12 @@
+{
+  "name": "@jurukode/config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tsconfig.base.json": "./tsconfig.base.json",
+    "./tsconfig.nextjs.json": "./tsconfig.nextjs.json",
+    "./theme.css": "./theme.css",
+    "./vitest.base": "./vitest.base.ts"
+  }
+}

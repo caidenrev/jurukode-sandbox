@@ -1,0 +1,13 @@
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F3F4F6;
+  --color-surface-dark: #0A0B0E;
+  --color-ink: #111827;
+  --color-ink-muted: #6B7280;
+  --color-border: #ECEEF2;
+
+  --color-accent: var(--brand-accent, #145CF2);
+  --color-accent-hover: var(--brand-accent-hover, #0F4CD1);
+}
