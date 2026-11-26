@@ -8,5 +8,11 @@
     "./tsconfig.nextjs.json": "./tsconfig.nextjs.json",
     "./theme.css": "./theme.css",
     "./vitest.base": "./vitest.base.ts"
+  },
+  "peerDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "vitest": "^5.1.2"
   }
 }
