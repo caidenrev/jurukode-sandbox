@@ -1,0 +1,53 @@
+{
+  "brand": "JuruKode",
+  "tagline": "Bangun Sistem & Kembangkan Bisnis",
+  "brief": "Software agency B2B (jurukode.id) dan layanan pendampingan coding & skripsi mahasiswa (joki.jurukode.id) yang mengutamakan presisi teknis, komunikasi cepat, dan kepercayaan jangka panjang.",
+  "adjectives": [
+    "ahli",
+    "presisi",
+    "terpercaya",
+    "tangkas",
+    "modern"
+  ],
+  "criteria": "Bebas klise kode pasaran, tajam di 16 px favicon hingga footer gelap besar, dan dapat diturunkan mulus ke sub-brand JuruKode Joki.",
+  "industry": "software",
+  "nav": [
+    "Layanan",
+    "Portofolio",
+    "Harga",
+    "Blog"
+  ],
+  "brand_color": "#145CF2",
+  "greyscale": false,
+  "designer": "JuruKode Brand Kit",
+  "round": 2,
+  "concepts": [
+    {
+      "name": "JK Monolith (JuruKode Technology)",
+      "symbol": "masters/jurukode-symbol.svg",
+      "lockup": "masters/jurukode-horizontal.svg",
+      "idea": "Monogram geometris J dan K yang disatukan jarak negatif tipis dengan sudut tepat 60 derajat.",
+      "rationale": [
+        "Terbaca seketika pada ukuran 16 px favicon maupun header web",
+        "Dua warna terstruktur (#111827 dan #145CF2) menjaga wibawa agensi B2B",
+        "Menggunakan cut khusus small-size agar celah antar huruf tetap tajam"
+      ]
+    },
+    {
+      "name": "JK Spark (JuruKode Joki)",
+      "symbol": "masters/jurukode-joki-symbol.svg",
+      "lockup": "masters/jurukode-joki-horizontal.svg",
+      "idea": "Turunan sub-brand dari JK Monolith dengan aksen Indigo #4F46E5 dan berlian spark di kanan atas.",
+      "rationale": [
+        "Mempertahankan DNA ekosistem JuruKode sambil memberi identitas mahasiswa yang lebih dinamis",
+        "Warna Indigo #4F46E5 membedakan etalase joki.jurukode.id secara visual dari jurukode.id"
+      ]
+    }
+  ],
+  "recommendation": "JK Monolith (#145CF2) sebagai identitas induk jurukode.id dan JK Spark (#4F46E5) untuk sub-brand joki.jurukode.id.",
+  "next_steps": [
+    "Terapkan SVG final pada BrandLogo.tsx dan web icons di kedua aplikasi Next.js",
+    "Gunakan file *-white.svg pada header/footer gelap dan *-app-icon.svg untuk avatar media sosial",
+    "Konversi teks lockup menjadi vector outline saat mencetak kartu nama atau merchandise"
+  ]
+}

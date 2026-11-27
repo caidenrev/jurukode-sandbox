@@ -1,0 +1,9 @@
+<svg fill="#4f46e5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title-jkj"><title>JuruKode Joki Logo</title>
+  <title id="title-jkj">JuruKode Joki Logo Symbol</title>
+  <g id="symbol">
+    <!-- Shared JK Monolith DNA paired with Indigo K + ascending spark diamond (zero overlap) -->
+    <path fill="#4f46e5" d="M 66 38 H 102 V 170 A 45 45 0 0 1 12 170 V 154 H 48 V 170 A 9 9 0 0 0 66 170 V 38 Z" />
+    <path fill="#4f46e5" d="M 116 128 L 168 38 H 204 L 152 128 L 204 218 H 168 L 116 128 Z" />
+    <path fill="#4f46e5" d="M 228 38 L 246 56 L 228 74 L 210 56 Z" />
+  </g>
+</svg>

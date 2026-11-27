@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 256" width="420" height="256" role="img" aria-labelledby="title-jk-s">
+  <title id="title-jk-s">JuruKode Stacked Lockup</title>
+  <g id="symbol" transform="translate(133, 14) scale(0.6)">
+    <path fill="#111827" d="M 88 38 H 124 V 170 A 50 50 0 0 1 24 170 V 154 H 60 V 170 A 14 14 0 0 0 88 170 V 38 Z" />
+    <path fill="#145CF2" d="M 140 128 L 192 38 H 232 L 180 128 L 232 218 H 192 L 140 128 Z" />
+  </g>
+  <g id="wordmark">
+    <text x="210" y="224" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="64" font-weight="700" letter-spacing="-2">Juru<tspan font-weight="500" fill="#145CF2">Kode</tspan></text>
+  </g>
+</svg>
