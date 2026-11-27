@@ -10,6 +10,7 @@ import {
   JsonLdScript,
   MotionProvider,
   NumberedFeatureAccordion,
+  PortfolioDetailView,
   PricingSection,
   ProcessBentoGrid,
   ServicePageTemplate,
@@ -661,5 +662,67 @@ describe("Editorial sections, ServicePageTemplate, FloatingWhatsAppButton, and J
     expect(ldScript?.innerHTML).toContain('"Organization"');
     expect(ldScript?.innerHTML).toContain("\\u003c/script>");
     expect(ldScript?.innerHTML).not.toContain("</script>");
+  });
+});
+
+describe("PortfolioDetailView", () => {
+  it("renders sticky metadata table, tags, gallery figures, and WhatsApp consultation CTA", () => {
+    render(
+      <MotionProvider>
+        <PortfolioDetailView
+          brandName="JuruKode"
+          whatsappPhone="081234567890"
+          detail={{
+            slug: "erp-distribusi",
+            title: "Sistem ERP Multi-Cabang",
+            category: "KORPORASI • ERP & DISTRIBUSI",
+            description: "Platform manajemen gudang regional terpadu.",
+            metadata: [
+              { label: "Klien", value: "PT Nusantara Logistik Niaga" },
+              { label: "Kategori", value: "ERP & Distribusi" },
+              { label: "Peluncuran", value: "Februari 2026" },
+              {
+                label: "Tautan Proyek",
+                value: "portal.contoh.id",
+                href: "https://portal.contoh.id",
+                external: true,
+              },
+            ],
+            tags: ["NEXT.JS", "POSTGRESQL", "DOCKER"],
+            gallery: [
+              { src: "/images/showcase-1.svg", alt: "Mockup utama ERP" },
+              { src: "/images/service-erp-1.svg", alt: "Detail laporan gudang" },
+            ],
+            relatedServiceHref: "/jasa-pembuatan-erp",
+            relatedServiceLabel: "Pelajari Solusi ERP",
+          }}
+        />
+      </MotionProvider>,
+    );
+
+    const heading = screen.getByRole("heading", { level: 1 });
+    expect(heading).toHaveTextContent("Sistem ERP Multi-Cabang");
+    expect(screen.getByText("PT Nusantara Logistik Niaga")).toBeInTheDocument();
+    expect(screen.getByText("Februari 2026")).toBeInTheDocument();
+    expect(screen.getByText("POSTGRESQL")).toBeInTheDocument();
+
+    const externalLink = screen.getByRole("link", { name: "portal.contoh.id" });
+    expect(externalLink).toHaveAttribute("href", "https://portal.contoh.id");
+    expect(externalLink).toHaveAttribute("target", "_blank");
+
+    const waLink = screen.getByRole("link", { name: /Konsultasi Proyek Serupa/i });
+    expect(waLink).toHaveAttribute(
+      "href",
+      expect.stringContaining("https://wa.me/6281234567890"),
+    );
+
+    expect(
+      screen.getByRole("link", { name: /Pelajari Solusi ERP/i }),
+    ).toHaveAttribute("href", "/jasa-pembuatan-erp");
+
+    const images = screen.getAllByRole("img");
+    expect(images).toHaveLength(2);
+    expect(images[0]).toHaveAttribute("loading", "eager");
+    expect(images[1]).toHaveAttribute("loading", "lazy");
   });
 });

@@ -27,6 +27,10 @@ export {
   type NumberedFeatureAccordionProps,
 } from "./components/NumberedFeatureAccordion";
 export {
+  PortfolioDetailView,
+  type PortfolioDetailViewProps,
+} from "./components/PortfolioDetailView";
+export {
   ALL_PACKAGES_CATEGORY,
   PricingSection,
   type PricingSectionProps,
@@ -86,6 +90,9 @@ export type {
   ServiceMenuConfig,
   ServiceMetricItem,
   ShowcaseItem,
+  PortfolioMetadataField,
+  PortfolioGalleryItem,
+  PortfolioDetailContent,
   SocialLinkItem,
   SocialPlatform,
   TestimonialItem,

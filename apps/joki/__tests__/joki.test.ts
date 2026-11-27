@@ -129,6 +129,8 @@ describe("apps/joki student & skripsi storefront contracts", () => {
       "/joki-database-be",
       "/setup-domain-hosting",
       "/portfolio",
+      "/portfolio/skripsi-web-akademik",
+      "/portfolio/iot-smart-greenhouse",
       "/testimonials",
       "/blog",
       "/blog/panduan-memilih-stack-aplikasi-skripsi-it",

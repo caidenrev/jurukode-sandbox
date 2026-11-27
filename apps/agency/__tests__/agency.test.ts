@@ -91,6 +91,8 @@ describe("apps/agency B2B platform contracts", () => {
       "/services/ui-ux-design",
       "/jasa-integrasi-payment-gateway",
       "/portfolio",
+      "/portfolio/erp-distribusi",
+      "/portfolio/ecommerce-qris",
       "/testimonials",
       "/about",
       "/blog",

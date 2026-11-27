@@ -105,6 +105,30 @@ export interface ShowcaseItem {
   };
 }
 
+export interface PortfolioMetadataField {
+  label: string;
+  value: string;
+  href?: string;
+  external?: boolean;
+}
+
+export interface PortfolioGalleryItem {
+  src: string;
+  alt: string;
+}
+
+export interface PortfolioDetailContent {
+  slug: string;
+  title: string;
+  category: string;
+  description: string;
+  metadata: PortfolioMetadataField[];
+  tags: string[];
+  gallery: PortfolioGalleryItem[];
+  relatedServiceHref?: string;
+  relatedServiceLabel?: string;
+}
+
 export interface PricingPackage {
   id: string;
   name: string;

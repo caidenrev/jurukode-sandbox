@@ -79,15 +79,18 @@ export default function PortfolioPage() {
               className="flex flex-col justify-between overflow-hidden rounded-[12px] border border-[#ECEEF2] bg-white"
             >
               <div>
-                <div className="h-[240px] w-full overflow-hidden bg-[#F3F4F6]">
+                <Link
+                  href={`/portfolio/${item.slug}`}
+                  className="block h-[240px] w-full overflow-hidden bg-[#F3F4F6]"
+                >
                   <Image
                     src={item.image.src}
                     alt={item.image.alt}
                     width={640}
                     height={400}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
                   />
-                </div>
+                </Link>
                 <div className="p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[10px] font-semibold tracking-[0.08em] text-[#6B7280] uppercase">
@@ -99,7 +102,12 @@ export default function PortfolioPage() {
                   </div>
 
                   <h2 className="mt-3 text-[20px] leading-[1.3] font-medium text-[#111827]">
-                    {item.title}
+                    <Link
+                      href={`/portfolio/${item.slug}`}
+                      className="transition-colors hover:text-[var(--brand-accent,#145CF2)]"
+                    >
+                      {item.title}
+                    </Link>
                   </h2>
                   <p className="mt-2.5 text-[13px] leading-[1.6] text-[#6B7280]">
                     {item.description}
@@ -126,13 +134,19 @@ export default function PortfolioPage() {
                 </div>
               </div>
 
-              <div className="border-t border-[#ECEEF2] px-6 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#ECEEF2] px-6 py-4">
                 <Link
-                  href={item.href}
+                  href={`/portfolio/${item.slug}`}
                   className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.05em] text-[var(--brand-accent,#145CF2)] uppercase hover:underline"
                 >
-                  <span>{item.ctaLabel ?? "PELAJARI LAYANAN TERKAIT"}</span>
+                  <span>{item.ctaLabel ?? "LIHAT DETAIL PROYEK"}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+                <Link
+                  href={item.relatedServiceHref}
+                  className="text-[11px] font-medium text-[#6B7280] transition-colors hover:text-[#111827]"
+                >
+                  {item.relatedServiceLabel}
                 </Link>
               </div>
             </article>

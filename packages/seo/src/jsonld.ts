@@ -51,6 +51,16 @@ export interface BreadcrumbItemInput {
   url: string;
 }
 
+export interface CreativeWorkJsonLdInput {
+  name: string;
+  description: string;
+  url: string;
+  creatorName: string;
+  datePublished?: string;
+  image?: string;
+  keywords?: string[];
+}
+
 /**
  * Builds Schema.org `Organization` JSON-LD metadata.
  */
@@ -197,5 +207,29 @@ export function buildBreadcrumbJsonLd(
       name: item.name,
       item: item.url,
     })),
+  };
+}
+
+/**
+ * Builds Schema.org `CreativeWork` JSON-LD for portfolio case-study detail pages.
+ */
+export function buildCreativeWorkJsonLd(
+  input: CreativeWorkJsonLdInput,
+): Record<string, unknown> {
+  return {
+    "@context": SCHEMA_CONTEXT,
+    "@type": "CreativeWork",
+    name: input.name,
+    description: input.description,
+    url: input.url,
+    ...(input.datePublished ? { datePublished: input.datePublished } : {}),
+    ...(input.image ? { image: input.image } : {}),
+    ...(input.keywords && input.keywords.length > 0
+      ? { keywords: input.keywords.join(", ") }
+      : {}),
+    creator: {
+      "@type": "Organization",
+      name: input.creatorName,
+    },
   };
 }
