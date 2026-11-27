@@ -94,9 +94,13 @@ export async function getAllBlogPosts(
     throw error;
   }
 
-  const mdxFiles = entries.filter(
-    (entry) => entry.isFile() && entry.name.endsWith(".mdx"),
-  );
+  const mdxFiles = entries.filter((entry) => {
+    if (!entry.isFile() || !entry.name.endsWith(".mdx")) {
+      return false;
+    }
+    const slug = entry.name.slice(0, -4);
+    return SAFE_SLUG_PATTERN.test(slug);
+  });
 
   const posts = await Promise.all(
     mdxFiles.map(async (entry) => {

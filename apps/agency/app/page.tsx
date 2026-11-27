@@ -48,10 +48,13 @@ import {
 
 const siteUrl = getAgencySiteUrl();
 
-export const metadata: Metadata = buildPageMetadata({
+const HOMEPAGE_TITLE =
+  "JuruKode Technology — Jasa Pembuatan Website, ERP, Aplikasi & AI Bisnis";
+
+const baseMetadata = buildPageMetadata({
   siteUrl,
   siteName: AGENCY_SITE_CONFIG.brandName,
-  title: "JuruKode Technology — Jasa Pembuatan Website, ERP, Aplikasi & AI Bisnis",
+  title: HOMEPAGE_TITLE,
   description:
     "Partner pengembangan software B2B untuk UMKM dan korporasi di Indonesia: website bisnis, sistem ERP/CRM custom, aplikasi mobile, integrasi payment gateway, dan automasi AI.",
   path: "/",
@@ -63,6 +66,13 @@ export const metadata: Metadata = buildPageMetadata({
     "integrasi payment gateway",
   ],
 });
+
+export const metadata: Metadata = {
+  ...baseMetadata,
+  title: {
+    absolute: HOMEPAGE_TITLE,
+  },
+};
 
 const PARTNER_TECH_ITEMS = [
   { name: "Next.js", subtitle: "WEB SSR / SSG", icon: <Globe className="h-4 w-4" aria-hidden="true" /> },

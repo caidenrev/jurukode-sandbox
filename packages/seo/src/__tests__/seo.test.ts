@@ -31,10 +31,16 @@ describe("buildWhatsAppUrl", () => {
       brandName: "JuruKode",
     });
     expect(fromRaw62.startsWith("https://wa.me/6285128004772?text=")).toBe(true);
+
+    const from0062 = buildWhatsAppUrl({
+      phone: "0062 812-3456-7890",
+      brandName: "JuruKode",
+    });
+    expect(from0062.startsWith("https://wa.me/6281234567890?text=")).toBe(true);
   });
 
   it("falls back to 6285100000000 when phone is missing, empty, or invalid", () => {
-    const inputs = [undefined, "", "   ", "---", "abc", "0", "000"];
+    const inputs = [undefined, "", "   ", "---", "abc", "0", "000", "0062"];
 
     for (const phone of inputs) {
       const url = buildWhatsAppUrl({
@@ -92,6 +98,18 @@ describe("buildWhatsAppUrl", () => {
     );
     expect(customUrl.searchParams.get("text")).toBe(
       "Halo admin, butuh info integrasi QRIS & VA\nTerima kasih!",
+    );
+
+    const blankItemUrl = new URL(
+      buildWhatsAppUrl({
+        phone: "0851-2800-4772",
+        brandName: "JuruKode",
+        intent: "paket",
+        itemName: "   ",
+      }),
+    );
+    expect(blankItemUrl.searchParams.get("text")).toBe(
+      "Halo JuruKode, saya ingin konsultasi gratis mengenai pembuatan sistem/proyek.",
     );
   });
 

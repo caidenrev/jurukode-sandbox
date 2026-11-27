@@ -98,18 +98,49 @@ Paragraf pendek saja.
 
     fs.writeFileSync(path.join(blogDir, "catatan.md"), "# Bukan MDX", "utf8");
     fs.writeFileSync(path.join(blogDir, "readme.txt"), "abaikan", "utf8");
+    fs.writeFileSync(path.join(blogDir, ".mdx"), "---\ntitle: Hidden\n---\nHidden", "utf8");
+    fs.writeFileSync(path.join(blogDir, ".draft.mdx"), "---\ntitle: Draft\n---\nDraft", "utf8");
     fs.mkdirSync(path.join(blogDir, "folder.mdx"));
+
+    fs.writeFileSync(
+      path.join(blogDir, "artikel-unquoted-date.mdx"),
+      `---
+title: "Artikel Unquoted Date"
+description: "Menguji tanggal YAML tanpa tanda kutip"
+publishedAt: 2026-11-26
+category: "Teknologi"
+keywords:
+  - yaml
+author: "Tim JuruKode"
+---
+
+Konten uji tanggal YAML unquoted.
+`,
+      "utf8",
+    );
 
     const posts = await getAllBlogPosts(blogDir);
 
-    expect(posts).toHaveLength(3);
+    expect(posts).toHaveLength(4);
     expect(posts.map((p) => p.slug)).toEqual([
+      "artikel-unquoted-date",
       "artikel-baru",
       "artikel-tengah",
       "artikel-lama",
     ]);
 
     expect(posts[0]).toEqual({
+      slug: "artikel-unquoted-date",
+      title: "Artikel Unquoted Date",
+      description: "Menguji tanggal YAML tanpa tanda kutip",
+      publishedAt: "2026-11-26",
+      category: "Teknologi",
+      keywords: ["yaml"],
+      author: "Tim JuruKode",
+      readingTime: "1 menit baca",
+    });
+
+    expect(posts[1]).toEqual({
       slug: "artikel-baru",
       title: "Artikel Baru",
       description: "Ringkasan artikel baru",
@@ -120,7 +151,7 @@ Paragraf pendek saja.
       readingTime: "3 menit baca",
     });
 
-    expect(posts[1]).toEqual({
+    expect(posts[2]).toEqual({
       slug: "artikel-tengah",
       title: "Artikel Tengah",
       description: "Ringkasan artikel tengah",
@@ -131,7 +162,7 @@ Paragraf pendek saja.
       readingTime: "1 menit baca",
     });
 
-    expect(posts[2]).toEqual({
+    expect(posts[3]).toEqual({
       slug: "artikel-lama",
       title: "Artikel Lama",
       description: "Ringkasan artikel lama",

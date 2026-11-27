@@ -621,7 +621,12 @@ describe("Editorial sections, ServicePageTemplate, FloatingWhatsAppButton, and J
           whatsappPhone="081234567890"
           label="Chat Admin WA"
         />
-        <JsonLdScript data={{ "@type": "Organization", name: "JuruKode" }} />
+        <JsonLdScript
+          data={{
+            "@type": "Organization",
+            name: "JuruKode </script><script>alert(1)</script>",
+          }}
+        />
       </MotionProvider>,
     );
 
@@ -643,5 +648,7 @@ describe("Editorial sections, ServicePageTemplate, FloatingWhatsAppButton, and J
       'script[type="application/ld+json"]',
     );
     expect(ldScript?.innerHTML).toContain('"Organization"');
+    expect(ldScript?.innerHTML).toContain("\\u003c/script>");
+    expect(ldScript?.innerHTML).not.toContain("</script>");
   });
 });

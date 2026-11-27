@@ -20,6 +20,13 @@ export function normalizeIndonesianPhone(phone?: string): string {
     return DEFAULT_FALLBACK_PHONE;
   }
 
+  if (digits.startsWith("0062")) {
+    const subscriberDigits = digits.replace(/^0062/, "");
+    return subscriberDigits
+      ? `62${subscriberDigits}`
+      : DEFAULT_FALLBACK_PHONE;
+  }
+
   if (digits.startsWith("62")) {
     return digits.length > 2 ? digits : DEFAULT_FALLBACK_PHONE;
   }
@@ -49,14 +56,15 @@ export function buildWhatsAppUrl(options: BuildWhatsAppUrlOptions): string {
   const normalizedPhone = normalizeIndonesianPhone(phone);
 
   const trimmedCustom = customText?.trim();
+  const trimmedItemName = itemName?.trim();
   let message: string;
 
   if (trimmedCustom) {
     message = trimmedCustom;
-  } else if (intent === "paket" && itemName) {
-    message = `Halo ${brandName}, saya ingin konsultasi gratis mengenai paket "${itemName}".`;
-  } else if (intent === "layanan" && itemName) {
-    message = `Halo ${brandName}, saya ingin konsultasi gratis mengenai layanan "${itemName}".`;
+  } else if (intent === "paket" && trimmedItemName) {
+    message = `Halo ${brandName}, saya ingin konsultasi gratis mengenai paket "${trimmedItemName}".`;
+  } else if (intent === "layanan" && trimmedItemName) {
+    message = `Halo ${brandName}, saya ingin konsultasi gratis mengenai layanan "${trimmedItemName}".`;
   } else {
     message = `Halo ${brandName}, saya ingin konsultasi gratis mengenai pembuatan sistem/proyek.`;
   }

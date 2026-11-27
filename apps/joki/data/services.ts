@@ -821,7 +821,7 @@ export const JOKI_SERVICES: Record<JokiServiceKey, JokiServiceDefinition> = {
     problemSolutions: [
       {
         problem:
-          "Struktur tabel tugas akhir masih redudan dan query laporan lambat saat menggabungkan banyak tabel.",
+          "Struktur tabel tugas akhir masih redundan dan query laporan lambat saat menggabungkan banyak tabel.",
         solution:
           "Kami lakukan normalisasi hingga 3NF, menambahkan indeks relasi yang tepat, dan menyusun query JOIN/aggregasi yang efisien.",
       },
