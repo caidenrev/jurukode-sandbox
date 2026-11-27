@@ -11,3 +11,27 @@
   --color-accent: var(--brand-accent, #145CF2);
   --color-accent-hover: var(--brand-accent-hover, #0F4CD1);
 }
+
+@keyframes jk-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.jk-marquee-track {
+  animation: jk-marquee-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.jk-marquee-viewport:hover .jk-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jk-marquee-track {
+    animation: none;
+  }
+}

@@ -40,6 +40,12 @@ export interface PartnerItem {
   name: string;
   subtitle?: string;
   icon?: ReactNode;
+  image?: {
+    src: string;
+    alt: string;
+    className?: string;
+  };
+  showLabel?: boolean;
 }
 
 export interface ServiceExplorerItem {

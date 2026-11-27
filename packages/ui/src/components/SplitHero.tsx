@@ -27,7 +27,41 @@ export interface SplitHeroProps {
   partnerStrip?: {
     title: string;
     items: PartnerItem[];
+    marquee?: boolean;
   };
+}
+
+function PartnerLogoItem({ item }: { item: PartnerItem }) {
+  const shouldRenderText = item.image ? item.showLabel === true : true;
+
+  return (
+    <div className="flex shrink-0 items-center gap-2.5 text-[#6B7280] select-none">
+      {item.image ? (
+        <img
+          src={item.image.src}
+          alt={item.image.alt}
+          className={
+            item.image.className ??
+            "h-9 w-auto max-w-[150px] object-contain sm:h-10"
+          }
+        />
+      ) : (
+        item.icon
+      )}
+      {shouldRenderText && (
+        <div className="leading-tight">
+          <span className="block text-[13px] font-semibold tracking-[-0.02em] text-[#374151]">
+            {item.name}
+          </span>
+          {item.subtitle && (
+            <span className="block text-[9px] tracking-[0.06em] text-[#6B7280] uppercase">
+              {item.subtitle}
+            </span>
+          )}
+        </div>
+      )}
+    </div>
+  );
 }
 
 /**
@@ -121,30 +155,51 @@ export function SplitHero({
 
       {partnerStrip && partnerStrip.items.length > 0 && (
         <section data-ui="brands-strip" className="w-full bg-white py-10">
-          <div className="mx-auto max-w-[1200px] px-6 lg:px-10">
+          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-10">
             <p className="text-center text-[12px] font-medium text-[#1F2937]">
               {partnerStrip.title}
             </p>
-            <div className="mt-7 grid grid-cols-2 items-center justify-items-center gap-6 text-[#9CA3AF] sm:grid-cols-3 lg:grid-cols-6">
-              {partnerStrip.items.map((item) => (
+            {partnerStrip.marquee ? (
+              <div
+                data-ui="brands-marquee"
+                className="jk-marquee-viewport relative mt-7 overflow-hidden"
+              >
                 <div
-                  key={item.name}
-                  className="flex items-center gap-2 text-[#6B7280]"
-                >
-                  {item.icon}
-                  <div className="leading-tight">
-                    <span className="block text-[13px] font-semibold tracking-[-0.02em]">
-                      {item.name}
-                    </span>
-                    {item.subtitle && (
-                      <span className="block text-[8px] tracking-[0.06em] uppercase">
-                        {item.subtitle}
-                      </span>
-                    )}
+                  aria-hidden="true"
+                  data-ui="marquee-fade-left"
+                  className="pointer-events-none absolute inset-y-0 left-0 z-10 w-5 bg-gradient-to-r from-white to-transparent sm:w-20 lg:w-28"
+                />
+                <div
+                  aria-hidden="true"
+                  data-ui="marquee-fade-right"
+                  className="pointer-events-none absolute inset-y-0 right-0 z-10 w-5 bg-gradient-to-l from-white to-transparent sm:w-20 lg:w-28"
+                />
+                <div className="jk-marquee-track flex w-max items-center">
+                  <div className="flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14">
+                    {partnerStrip.items.map((item) => (
+                      <PartnerLogoItem key={item.name} item={item} />
+                    ))}
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    className="flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14"
+                  >
+                    {partnerStrip.items.map((item) => (
+                      <PartnerLogoItem
+                        key={`clone-${item.name}`}
+                        item={item}
+                      />
+                    ))}
                   </div>
                 </div>
-              ))}
-            </div>
+              </div>
+            ) : (
+              <div className="mt-7 grid grid-cols-2 items-center justify-items-center gap-6 text-[#9CA3AF] sm:grid-cols-3 lg:grid-cols-6">
+                {partnerStrip.items.map((item) => (
+                  <PartnerLogoItem key={item.name} item={item} />
+                ))}
+              </div>
+            )}
           </div>
         </section>
       )}

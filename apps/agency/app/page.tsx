@@ -3,11 +3,9 @@ import {
   Bot,
   Briefcase,
   CheckCircle2,
-  Cloud,
   Code2,
   Cpu,
   CreditCard,
-  Database,
   Globe,
   Layers,
   Rocket,
@@ -74,13 +72,67 @@ export const metadata: Metadata = {
   },
 };
 
-const PARTNER_TECH_ITEMS = [
-  { name: "Next.js", subtitle: "WEB SSR / SSG", icon: <Globe className="h-4 w-4" aria-hidden="true" /> },
-  { name: "PostgreSQL", subtitle: "RELATIONAL DB", icon: <Database className="h-4 w-4" aria-hidden="true" /> },
-  { name: "Midtrans", subtitle: "PAYMENT GATEWAY", icon: <CreditCard className="h-4 w-4" aria-hidden="true" /> },
-  { name: "Xendit", subtitle: "QRIS & VIRTUAL ACC", icon: <ShieldCheck className="h-4 w-4" aria-hidden="true" /> },
-  { name: "Docker", subtitle: "CONTAINER DEPLOY", icon: <Layers className="h-4 w-4" aria-hidden="true" /> },
-  { name: "Cloud VPS", subtitle: "HIGH AVAILABILITY", icon: <Cloud className="h-4 w-4" aria-hidden="true" /> },
+const CLIENT_PARTNER_ITEMS = [
+  {
+    name: "Badan Gizi Nasional",
+    subtitle: "Instansi Pemerintah",
+    image: {
+      src: "/images/clients/bgn.png",
+      alt: "Logo Badan Gizi Nasional Republik Indonesia",
+      className: "h-10 w-auto max-w-[170px] object-contain sm:h-11",
+    },
+    showLabel: false,
+  },
+  {
+    name: "Bank BRI",
+    subtitle: "Perbankan & BUMN",
+    image: {
+      src: "/images/clients/bri.png",
+      alt: "Logo Bank Rakyat Indonesia (BRI)",
+      className: "h-7 w-auto max-w-[140px] object-contain sm:h-8",
+    },
+    showLabel: false,
+  },
+  {
+    name: "Crave",
+    subtitle: "Perusahaan Swasta",
+    image: {
+      src: "/images/clients/crave.png",
+      alt: "Logo Crave",
+      className: "h-8 w-auto object-contain sm:h-9",
+    },
+    showLabel: true,
+  },
+  {
+    name: "UNJ",
+    subtitle: "Universitas Negeri Jakarta",
+    image: {
+      src: "/images/clients/unj.png",
+      alt: "Logo Universitas Negeri Jakarta (UNJ)",
+      className: "h-10 w-auto object-contain sm:h-11",
+    },
+    showLabel: true,
+  },
+  {
+    name: "UNPAM",
+    subtitle: "Universitas Pamulang",
+    image: {
+      src: "/images/clients/unpam.png",
+      alt: "Logo Universitas Pamulang (UNPAM)",
+      className: "h-10 w-auto object-contain sm:h-11",
+    },
+    showLabel: true,
+  },
+  {
+    name: "Universitas Indraprasta PGRI",
+    subtitle: "Perguruan Tinggi",
+    image: {
+      src: "/images/clients/unindra.png",
+      alt: "Logo Universitas Indraprasta PGRI (UNINDRA)",
+      className: "h-9 w-auto max-w-[175px] object-contain sm:h-10",
+    },
+    showLabel: false,
+  },
 ];
 
 const HOME_SERVICES = [
@@ -371,8 +423,10 @@ export default function HomePage() {
           alt: "Dashboard sistem informasi dan aplikasi bisnis modern karya JuruKode",
         }}
         partnerStrip={{
-          title: "Teknologi Produksi & Ekosistem Integrasi yang Kami Gunakan",
-          items: PARTNER_TECH_ITEMS,
+          title:
+            "Dipercaya Instansi Pemerintah, Perusahaan Swasta & Perguruan Tinggi",
+          items: CLIENT_PARTNER_ITEMS,
+          marquee: true,
         }}
       />
 

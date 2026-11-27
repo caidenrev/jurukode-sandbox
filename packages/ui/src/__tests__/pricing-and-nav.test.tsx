@@ -79,6 +79,47 @@ describe("SplitHero", () => {
       screen.getByRole("link", { name: "Konsultasi Gratis" }),
     ).toHaveAttribute("href", "https://wa.me/6285100000000");
   });
+
+  it("renders looping client logo marquee with responsive left and right edge fades", () => {
+    const { container } = render(
+      <SplitHero
+        title="Partner Digital Bisnis"
+        subtitle="Solusi sistem informasi."
+        primaryCta={{ label: "Konsultasi", href: "https://wa.me/6285100000000" }}
+        partnerStrip={{
+          title: "Dipercaya Instansi & Perusahaan",
+          marquee: true,
+          items: [
+            {
+              name: "Badan Gizi Nasional",
+              image: { src: "/images/clients/bgn.png", alt: "Logo BGN" },
+              showLabel: false,
+            },
+            {
+              name: "Crave",
+              subtitle: "Perusahaan Swasta",
+              image: { src: "/images/clients/crave.png", alt: "Logo Crave" },
+              showLabel: true,
+            },
+          ],
+        }}
+      />,
+    );
+
+    expect(
+      container.querySelector('[data-ui="brands-marquee"]'),
+    ).toBeInTheDocument();
+    const fadeLeft = container.querySelector('[data-ui="marquee-fade-left"]');
+    const fadeRight = container.querySelector('[data-ui="marquee-fade-right"]');
+    expect(fadeLeft).toHaveClass("w-5", "sm:w-20");
+    expect(fadeRight).toHaveClass("w-5", "sm:w-20");
+
+    expect(screen.getAllByText("Crave")).toHaveLength(2);
+    expect(screen.getAllByAltText("Logo BGN")).toHaveLength(2);
+    expect(
+      container.querySelector('.jk-marquee-track [aria-hidden="true"]'),
+    ).toBeInTheDocument();
+  });
 });
 
 describe("ServicesExplorer & NumberedFeatureAccordion", () => {
