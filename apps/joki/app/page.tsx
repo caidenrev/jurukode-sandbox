@@ -1,69 +1,513 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import {
+  BrainCircuit,
+  CheckCircle2,
+  Clock,
+  Code2,
+  Cpu,
+  Database,
+  FileCode2,
+  Globe,
+  GraduationCap,
+  Layers,
+  MessageSquareText,
+  Palette,
+  Rocket,
+  Server,
+  ShieldCheck,
+  Smartphone,
+} from "lucide-react";
+import { buildPageMetadata } from "@jurukode/seo";
+import {
+  AboutBento,
+  FaqAccordion,
+  JsonLdScript,
+  NumberedFeatureAccordion,
+  PricingSection,
+  ProcessBentoGrid,
+  ServicesExplorer,
+  ShowcaseGrid,
+  SplitHero,
+  TestimonialGrid,
+  WhatsAppConsultationSplit,
+  WhyChooseUsGrid,
+} from "@jurukode/ui";
+import { JOKI_PACKAGES } from "@/data/pricing";
+import { JOKI_PORTFOLIO } from "@/data/portfolio";
+import {
+  JOKI_SITE_CONFIG,
+  getJokiContactItems,
+  getJokiSiteUrl,
+  getJokiWhatsAppCta,
+  getJokiWhatsAppPhone,
+} from "@/data/site";
+import {
+  JOKI_TESTIMONIALS,
+  JOKI_TESTIMONIALS_SUMMARY,
+} from "@/data/testimonials";
 
-export default function Home() {
+const siteUrl = getJokiSiteUrl();
+
+const baseMetadata = buildPageMetadata({
+  siteUrl,
+  siteName: JOKI_SITE_CONFIG.brandName,
+  title:
+    "JuruKode Joki — Jasa Joki Tugas IT, Coding, Skripsi, Web, Mobile & IoT",
+  description:
+    "Joki IT, web, aplikasi mobile, IoT, machine learning, dan pendampingan skripsi IT terpercaya untuk mahasiswa. 44 paket ramah mahasiswa mulai Rp 10.000, konsultasi gratis via WhatsApp.",
+  path: "/",
+  keywords: [
+    "joki tugas it",
+    "joki coding",
+    "joki skripsi it",
+    "joki website mahasiswa",
+    "joki machine learning",
+    "joki iot esp32",
+  ],
+});
+
+export const metadata: Metadata = {
+  ...baseMetadata,
+  title: {
+    absolute:
+      "JuruKode Joki — Jasa Joki Tugas IT, Coding, Skripsi, Web, Mobile & IoT",
+  },
+};
+
+const PARTNER_STACK_ITEMS = [
+  {
+    name: "Next.js & Laravel",
+    subtitle: "WEB FULLSTACK",
+    icon: <Globe className="h-4 w-4" aria-hidden="true" />,
+  },
+  {
+    name: "Flutter & Kotlin",
+    subtitle: "MOBILE ANDROID",
+    icon: <Smartphone className="h-4 w-4" aria-hidden="true" />,
+  },
+  {
+    name: "Python & PyTorch",
+    subtitle: "AI & MACHINE LEARNING",
+    icon: <BrainCircuit className="h-4 w-4" aria-hidden="true" />,
+  },
+  {
+    name: "ESP32 & Arduino",
+    subtitle: "IOT & SENSOR",
+    icon: <Cpu className="h-4 w-4" aria-hidden="true" />,
+  },
+  {
+    name: "MySQL & PostgreSQL",
+    subtitle: "DATABASE & ERD",
+    icon: <Database className="h-4 w-4" aria-hidden="true" />,
+  },
+  {
+    name: "Figma & UML",
+    subtitle: "UI/UX & DIAGRAM",
+    icon: <Palette className="h-4 w-4" aria-hidden="true" />,
+  },
+];
+
+const HOME_SERVICES = [
+  {
+    id: "joki-web",
+    title: "Joki Website & Web App",
+    description:
+      "Landing page, aplikasi web CRUD fullstack (Laravel/Next.js), hingga sistem informasi skripsi siap demo lengkap dengan database SQL.",
+    href: "/joki-web",
+    ctaLabel: "LIHAT JOKI WEBSITE",
+    icon: <Globe className="h-4 w-4" aria-hidden="true" />,
+    primaryVisual: {
+      src: "/images/service-web-1.svg",
+      alt: "Antarmuka web app CRUD dan sistem informasi skripsi mahasiswa",
+    },
+    secondaryVisual: {
+      src: "/images/service-web-2.svg",
+      alt: "Desain halaman responsif dan manajemen data web",
+    },
+  },
+  {
+    id: "joki-skripsi",
+    title: "Joki Skripsi & TA IT",
+    description:
+      "Pengerjaan fleksibel per bab (BAB 1–5), paket Sempro BAB 1–3, hingga Skripsi Full dengan aplikasi sistem dan briefing siap sidang.",
+    href: "/skripsi",
+    ctaLabel: "LIHAT PAKET SKRIPSI",
+    icon: <GraduationCap className="h-4 w-4" aria-hidden="true" />,
+    primaryVisual: {
+      src: "/images/service-skripsi-1.svg",
+      alt: "Naskah skripsi IT BAB 1 sampai 5 dan aplikasi pendukung",
+    },
+    secondaryVisual: {
+      src: "/images/service-skripsi-2.svg",
+      alt: "Pengujian Blackbox dan dokumentasi hasil penelitian",
+    },
+  },
+  {
+    id: "joki-aplikasi",
+    title: "Joki Aplikasi Mobile",
+    description:
+      "Fix bug Gradle, aplikasi mobile Firebase sederhana, hingga aplikasi Android Flutter + REST API lengkap dengan file APK siap install.",
+    href: "/joki-aplikasi",
+    ctaLabel: "LIHAT JOKI MOBILE",
+    icon: <Smartphone className="h-4 w-4" aria-hidden="true" />,
+    primaryVisual: {
+      src: "/images/service-mobile-1.svg",
+      alt: "Aplikasi mobile Android dan Flutter terhubung REST API",
+    },
+    secondaryVisual: {
+      src: "/images/service-mobile-2.svg",
+      alt: "Verifikasi build APK dan integrasi fitur GPS/QR",
+    },
+  },
+  {
+    id: "joki-ml",
+    title: "Joki Machine Learning & AI",
+    description:
+      "Data cleaning, training model klasifikasi/regresi, Deep Learning CNN/YOLO, hingga deployment web NLP/LLM dengan Streamlit atau FastAPI.",
+    href: "/joki-machine-learning",
+    ctaLabel: "LIHAT JOKI ML & AI",
+    icon: <BrainCircuit className="h-4 w-4" aria-hidden="true" />,
+    primaryVisual: {
+      src: "/images/service-ml-1.svg",
+      alt: "Grafik evaluasi akurasi dan confusion matrix Machine Learning",
+    },
+    secondaryVisual: {
+      src: "/images/service-ml-2.svg",
+      alt: "Deployment web demo deteksi objek dan klasifikasi AI",
+    },
+  },
+  {
+    id: "joki-iot",
+    title: "Joki IoT, Diagram & Tugas IT",
+    description:
+      "Wiring ESP32/Arduino & dashboard IoT, tugas praktikum coding mulai Rp 10rb, desain Figma UI/UX, diagram UML/DFD, hingga deploy cPanel/VPS.",
+    href: "/joki-iot",
+    ctaLabel: "LIHAT LAYANAN IOT & LAINNYA",
+    icon: <Cpu className="h-4 w-4" aria-hidden="true" />,
+    primaryVisual: {
+      src: "/images/service-iot-1.svg",
+      alt: "Skema wiring ESP32 dan telemetry dashboard IoT real-time",
+    },
+    secondaryVisual: {
+      src: "/images/service-iot-2.svg",
+      alt: "Grafik monitoring sensor IoT dan kontrol aktuator jarak jauh",
+    },
+  },
+];
+
+const HOME_NUMBERED_FEATURES = [
+  {
+    id: "kode-paham",
+    number: "01.",
+    title: "Kode Rapi + Penjelasan Sampai Paham",
+    description:
+      "Setiap baris kode diberi komentar jelas dan panduan cara menjalankan di laptop Anda. Saat ditanya dosen atau penguji, Anda paham alur programnya.",
+    href: "/joki-coding",
+    ctaLabel: "LIHAT JOKI CODING",
+    image: {
+      src: "/images/feature-bimbingan.svg",
+      alt: "Kode program terstruktur dengan komentar penjelasan untuk mahasiswa",
+    },
+  },
+  {
+    id: "revisi-fleksibel",
+    number: "02.",
+    title: "Bebas Revisi Mengikuti Catatan Dosen",
+    description:
+      "Revisi tampilan, penyesuaian struktur diagram BAB 3, atau perbaikan alur fitur akibat feedback bimbingan ditangani cepat sesuai kesepakatan awal.",
+    href: "/skripsi",
+    ctaLabel: "LIHAT LAYANAN SKRIPSI",
+    image: {
+      src: "/images/feature-revisi.svg",
+      alt: "Alur revisi cepat mengikuti catatan dosen pembimbing",
+    },
+  },
+  {
+    id: "privasi-terjaga",
+    number: "03.",
+    title: "Privasi Identitas & File 100% Aman",
+    description:
+      "Data kampus, nama mahasiswa, judul skripsi, dan repositori tugas Anda dijaga kerahasiaannya sepenuhnya serta tidak pernah dipublikasikan.",
+    href: "/privacy",
+    ctaLabel: "BACA KEBIJAKAN PRIVASI",
+    image: {
+      src: "/images/feature-privasi.svg",
+      alt: "Perlindungan privasi file tugas dan identitas mahasiswa",
+    },
+  },
+  {
+    id: "harga-mahasiswa",
+    number: "04.",
+    title: "44 Paket Terstruktur Mulai Rp 10.000",
+    description:
+      "Tidak perlu bayar mahal untuk bug kecil. Pilih paket sesuai kebutuhan: Quick Fix Rp 10rb, praktikum mingguan Rp 50rb, hingga Skripsi Full.",
+    href: "/harga",
+    ctaLabel: "CEK 44 PAKET HARGA",
+    image: {
+      src: "/images/feature-cepat.svg",
+      alt: "Pilihan paket harga ramah mahasiswa mulai Rp 10.000",
+    },
+  },
+];
+
+const HOME_PROCESS_STEPS = [
+  {
+    stepLabel: "01 Kirim Brief",
+    title: "Kirim Soal, Modul atau Judul via WA",
+    description:
+      "Chat admin WhatsApp dengan melampirkan detail tugas, tenggat waktu, dan bahasa/framework yang diminta dosen.",
+    icon: <MessageSquareText className="h-4 w-4" aria-hidden="true" />,
+  },
+  {
+    stepLabel: "02 Cek Estimasi",
+    title: "Konsultasi Gratis & Pilih Paket",
+    description:
+      "Kami rekomendasikan paket paling hemat dari 44 opsi harga kami beserta estimasi waktu selesai sebelum dikerjakan.",
+    icon: <Layers className="h-4 w-4" aria-hidden="true" />,
+  },
+  {
+    stepLabel: "03 Pengerjaan",
+    title: "Eksekusi Cepat oleh Tim Praktisi IT",
+    description:
+      "Proyek dikerjakan oleh engineer sesuai bidangnya (Web, Mobile, ML, IoT, UI/UX, atau Skripsi) dengan update progres berkala.",
+    icon: <Code2 className="h-4 w-4" aria-hidden="true" />,
+  },
+  {
+    stepLabel: "04 Demo & Revisi",
+    title: "Preview Hasil, Revisi & Penjelasan",
+    description:
+      "Anda cek hasil lewat video demo/staging, ajukan revisi jika perlu, dan dapatkan penjelasan alur kerja programnya.",
+    icon: <CheckCircle2 className="h-4 w-4" aria-hidden="true" />,
+  },
+  {
+    stepLabel: "05 Siap Kumpul",
+    title: "Serah Terima File Lengkap",
+    description:
+      "Seluruh source code, SQL database, diagram HD, dan dokumen siap dikumpulkan atau didemokan di ruang sidang.",
+    icon: <Rocket className="h-4 w-4" aria-hidden="true" />,
+  },
+];
+
+const WHY_CHOOSE_US_ITEMS = [
+  {
+    title: "Ramah Kantong Mahasiswa",
+    description:
+      "Harga transparan mulai Rp 10.000 untuk perbaikan bug cepat dan Rp 50.000 untuk modul praktikum atau diagram.",
+    icon: <Clock className="h-5 w-5" aria-hidden="true" />,
+    href: "/harga",
+  },
+  {
+    title: "11 Spesialisasi Lengkap",
+    description:
+      "Satu tempat untuk Web, Mobile, IoT, Machine Learning, Skripsi BAB 1–5, UI/UX, UML/DFD, SQL, hingga Deploy VPS.",
+    icon: <Server className="h-5 w-5" aria-hidden="true" />,
+    href: "/joki-tugas-it",
+  },
+  {
+    title: "Dibantu Paham Sebelum Sidang",
+    description:
+      "Tidak sekadar lempar file—kami sertakan panduan instalasi dan penjelasan alur kode supaya Anda siap tanya-jawab.",
+    icon: <FileCode2 className="h-5 w-5" aria-hidden="true" />,
+    href: "/skripsi",
+  },
+  {
+    title: "Privasi & Keamanan Terjamin",
+    description:
+      "Konsultasi langsung lewat WhatsApp tanpa form publik yang membocorkan identitas atau judul tugas akhir Anda.",
+    icon: <ShieldCheck className="h-5 w-5" aria-hidden="true" />,
+    href: "/privacy",
+  },
+];
+
+const HOME_FAQS = [
+  {
+    question: "Bagaimana cara pesan joki tugas atau skripsi di JuruKode Joki?",
+    answer:
+      "Klik tombol Konsultasi Gratis atau pilih salah satu dari 44 paket di halaman Harga untuk langsung terhubung ke WhatsApp admin kami. Kirimkan file soal, modul praktikum, atau judul skripsi untuk mendapatkan estimasi waktu dan biaya secara gratis.",
+  },
+  {
+    question: "Apakah website ini memiliki checkout atau payment gateway otomatis?",
+    answer:
+      "Tidak. Semua konsultasi, pengecekan brief, dan kesepakatan pengerjaan dilakukan langsung via WhatsApp agar Anda bisa memastikan kecocokan spesifikasi tugas dan harga sebelum memulai.",
+  },
+  {
+    question: "Apakah saya akan dijelaskan cara kerja kodenya sebelum demo atau sidang?",
+    answer:
+      "Ya! Setiap penyerahan aplikasi atau tugas coding disertai panduan cara menjalankan di laptop Anda serta penjelasan alur kode/algoritma via WhatsApp agar Anda percaya diri saat presentasi.",
+  },
+  {
+    question: "Bisa pesan revisi kalau ada catatan dari dosen pembimbing?",
+    answer:
+      "Bisa. Setiap paket proyek dan skripsi memiliki jaminan revisi penyesuaian sesuai ruang lingkup yang disepakati di awal tanpa biaya tersembunyi.",
+  },
+  {
+    question: "Apakah tersedia pengerjaan cepat untuk deadline mepet?",
+    answer:
+      "Tersedia. Untuk error bug fix, tugas praktikum mingguan, maupun diagram sistem tersedia opsi pengerjaan ekspres 1–24 jam tergantung antrean dan kompleksitas.",
+  },
+];
+
+export default function JokiHomePage() {
+  const waCta = getJokiWhatsAppCta();
+  const phoneDigits = getJokiWhatsAppPhone();
+
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: JOKI_SITE_CONFIG.legalName,
+    url: siteUrl,
+    inLanguage: "id-ID",
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      <JsonLdScript data={websiteJsonLd} />
+
+      <SplitHero
+        title={
+          <>
+            Joki IT, Web &amp;{" "}
+            <span className="text-[var(--brand-accent,#4F46E5)]">
+              Aplikasi Terpercaya
+            </span>
+          </>
+        }
+        subtitle="Solusi cepat dan aman untuk tugas coding, praktikum, website, aplikasi mobile, IoT, Machine Learning, hingga pendampingan Skripsi IT BAB 1–5. Harga mahasiswa mulai Rp 10.000 dengan konsultasi gratis via WhatsApp."
+        primaryCta={{
+          label: "Konsultasi Gratis via WA",
+          href: waCta,
+        }}
+        secondaryCta={{
+          label: "Lihat 44 Paket Harga",
+          href: "#harga",
+        }}
+        ratingProof={{
+          avatars: [
+            { src: "/images/avatar-1.svg", alt: "Mahasiswa S1 Informatika" },
+            { src: "/images/avatar-2.svg", alt: "Pejuang Skripsi IT" },
+            { src: "/images/avatar-3.svg", alt: "Peserta Tugas Besar Kuliah" },
+          ],
+          stars: 5,
+          ratingText: "4.9 / 5 dari 350+ tugas kuliah, proyek & skripsi IT",
+        }}
+        heroImage={{
+          src: "/images/hero-joki.svg",
+          alt: "Dashboard proyek web, aplikasi mobile, machine learning dan skripsi JuruKode Joki",
+        }}
+        partnerStrip={{
+          title: "Teknologi & Mata Kuliah yang Kami Tangani Setiap Hari",
+          items: PARTNER_STACK_ITEMS,
+        }}
+      />
+
+      <ServicesExplorer
+        headingTop="11 Layanan Spesialis"
+        headingMuted="Untuk Mahasiswa & Tugas IT"
+        subtitle="Pilih bidang yang sedang Anda kerjakan—dari fix error ringan hingga sistem skripsi terpadu."
+        services={HOME_SERVICES}
+      />
+
+      <AboutBento
+        headingTop="Bukan Sekadar Joki,"
+        headingMuted="Tapi Partner Belajar & Sidang"
+        description="JuruKode Joki membantu Anda melewati deadline tugas praktikum, tugas besar, dan tugas akhir tanpa stres—dengan kode bersih, komentar yang mudah dipahami, serta briefing sebelum presentasi."
+        image={{
+          src: "/images/about-bento.svg",
+          alt: "Ringkasan metrik kelulusan dan kualitas kode JuruKode Joki",
+        }}
+        metrics={[
+          {
+            title: "Proyek & Tugas Selesai",
+            value: "350+",
+            description:
+              "Mencakup website, mobile Flutter, Machine Learning, IoT, dan skripsi IT.",
+          },
+          {
+            title: "Rentang Harga Transparan",
+            value: "Rp 10rb+",
+            description:
+              "44 paket terstruktur ramah kantong mahasiswa hingga sistem skripsi lengkap.",
+          },
+        ]}
+      />
+
+      <NumberedFeatureAccordion
+        headingTop="Standar Pengerjaan"
+        headingMuted="Aman, Rapi & Siap Demo"
+        subtitle="Empat komitmen kami agar tugas Anda selesai tepat waktu dan nyaman dipresentasikan."
+        items={HOME_NUMBERED_FEATURES}
+      />
+
+      <ProcessBentoGrid
+        headingTop="Alur Pesan Mudah"
+        headingMuted="Dari Kirim Soal ke Siap Kumpul"
+        subtitle="Lima langkah cepat tanpa ribet registrasi atau checkout—cukup chat WhatsApp dan kami bantu estimasi."
+        visualImage={{
+          src: "/images/process-overview.svg",
+          alt: "Ilustrasi 5 tahap pemesanan joki tugas IT dan skripsi via WhatsApp",
+        }}
+        steps={HOME_PROCESS_STEPS}
+      />
+
+      <WhyChooseUsGrid
+        headingTop="Kenapa Mahasiswa"
+        headingMuted="Memilih JuruKode Joki"
+        subtitle="Tarif jujur sesuai tingkat kesulitan, privasi terjaga, dan dukungan teknis sampai aplikasi berjalan di laptop Anda."
+        image={{
+          src: "/images/why-choose-us.svg",
+          alt: "Keunggulan layanan JuruKode Joki untuk mahasiswa IT",
+        }}
+        items={WHY_CHOOSE_US_ITEMS}
+      />
+
+      <ShowcaseGrid
+        headingTop="Contoh Proyek"
+        headingMuted="Skripsi, ML, IoT & Tugas Kuliah"
+        subtitle="Beberapa hasil pengerjaan sistem informasi, model AI, mikrokontroler IoT, dan aplikasi mobile."
+        items={JOKI_PORTFOLIO.slice(0, 5)}
+        viewAllLink={{
+          label: "Lihat Semua Portofolio",
+          href: "/portfolio",
+        }}
+      />
+
+      <PricingSection
+        headingTop="44 Paket Harga"
+        headingMuted="Mulai Rp 10.000"
+        subtitle="Filter berdasarkan kategori layanan untuk melihat estimasi tarif. Klik konsultasi untuk membahas brief Anda via WhatsApp."
+        packages={JOKI_PACKAGES}
+        previewCount={8}
+        brandName={JOKI_SITE_CONFIG.brandName}
+        whatsappPhone={phoneDigits}
+        showAllLink={{
+          label: "Lihat Semua 44 Paket Harga",
+          href: "/harga",
+        }}
+      />
+
+      <TestimonialGrid
+        headingTop="Kata Mahasiswa"
+        headingMuted="Yang Sudah Terbantu"
+        subtitle="Cerita nyata pengguna layanan coding, Machine Learning, IoT, dan skripsi JuruKode Joki."
+        summary={JOKI_TESTIMONIALS_SUMMARY}
+        items={JOKI_TESTIMONIALS}
+      />
+
+      <FaqAccordion
+        headingTop="Pertanyaan Umum"
+        headingMuted="Seputar JuruKode Joki"
+        subtitle="Semua hal yang sering ditanyakan sebelum mengirim brief tugas atau judul skripsi ke admin WhatsApp."
+        items={HOME_FAQS}
+      />
+
+      <WhatsAppConsultationSplit
+        heading="Kirim Tugas atau Judul Skripsi Anda Sekarang"
+        subtitle="Konsultasi 100% gratis tanpa kewajiban order. Ceritakan deadline dan kebutuhan Anda via WhatsApp."
+        whatsappPhone={phoneDigits}
+        brandName={JOKI_SITE_CONFIG.brandName}
+        contactItems={getJokiContactItems()}
+        serviceOptions={[...JOKI_SITE_CONFIG.serviceOptionsForConsultation]}
+      />
+    </>
   );
 }
