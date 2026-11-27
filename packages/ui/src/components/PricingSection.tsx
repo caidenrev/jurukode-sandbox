@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Check } from "lucide-react";
-import { useMemo, useState } from "react";
+import { ArrowRight, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { buildWhatsAppUrl } from "@jurukode/seo";
 import { formatIdr, SmartLink, TwoLineHeading } from "../lib/shared";
 import type { PricingPackage } from "../types";
@@ -64,6 +64,46 @@ export function PricingSection({
     tabItems.includes(initialCategory) ? initialCategory : ALL_PACKAGES_CATEGORY,
   );
   const [currentPage, setCurrentPage] = useState<number>(1);
+  const tablistRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const updateScrollHints = useCallback(() => {
+    const el = tablistRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateScrollHints();
+    const el = tablistRef.current;
+    if (!el) return;
+
+    const handleResize = () => updateScrollHints();
+    window.addEventListener("resize", handleResize);
+
+    let observer: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== "undefined") {
+      observer = new ResizeObserver(handleResize);
+      observer.observe(el);
+    }
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      observer?.disconnect();
+    };
+  }, [tabItems, updateScrollHints]);
+
+  const scrollTabsBy = (delta: number) => {
+    const el = tablistRef.current;
+    if (!el) return;
+    if (typeof el.scrollBy === "function") {
+      el.scrollBy({ left: delta, behavior: "smooth" });
+    } else {
+      el.scrollLeft += delta;
+    }
+  };
 
   const filteredPackages = useMemo(() => {
     if (selectedCategory === ALL_PACKAGES_CATEGORY) {
@@ -86,9 +126,17 @@ export function PricingSection({
     return filteredPackages.slice(start, start + pageSize);
   }, [filteredPackages, isPreviewMode, pageSize, previewCount, safePage]);
 
-  const handleCategorySelect = (category: string) => {
+  const handleCategorySelect = (
+    category: string,
+    tabButton?: HTMLButtonElement,
+  ) => {
     setSelectedCategory(category);
     setCurrentPage(1);
+    tabButton?.scrollIntoView?.({
+      behavior: "smooth",
+      block: "nearest",
+      inline: "center",
+    });
   };
 
   return (
@@ -105,38 +153,70 @@ export function PricingSection({
           </p>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Filter kategori paket"
-          className="mt-8 flex flex-wrap gap-2"
-        >
-          {tabItems.map((category) => {
-            const isSelected = selectedCategory === category;
-            return (
+        <div className="relative mt-8">
+          {canScrollLeft && (
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-20 flex items-center bg-gradient-to-r from-white via-white/90 to-transparent pr-5">
               <button
-                key={category}
                 type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => handleCategorySelect(category)}
-                className={`relative cursor-pointer rounded-full px-4 py-2 text-[11px] font-medium transition-colors ${
-                  isSelected
-                    ? "text-white"
-                    : "border border-[#ECEEF2] bg-[#F3F4F6] text-[#374151] hover:border-[#D1D5DB]"
-                }`}
+                aria-label="Geser kategori ke kiri"
+                onClick={() => scrollTabsBy(-240)}
+                className="pointer-events-auto inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#374151] shadow-sm transition-colors hover:bg-[#F3F4F6]"
               >
-                {isSelected && (
-                  <motion.span
-                    layoutId={`pricing-tab-pill-${id}`}
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[var(--brand-accent,#145CF2)]"
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="relative z-10">{category}</span>
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
-            );
-          })}
+            </div>
+          )}
+
+          <div
+            ref={tablistRef}
+            role="tablist"
+            aria-label="Filter kategori paket"
+            onScroll={updateScrollHints}
+            className="flex flex-nowrap items-center gap-2 overflow-x-auto scroll-smooth py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {tabItems.map((category) => {
+              const isSelected = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={(event) =>
+                    handleCategorySelect(category, event.currentTarget)
+                  }
+                  className={`relative shrink-0 cursor-pointer rounded-full px-4 py-2 text-[11px] font-medium whitespace-nowrap transition-colors ${
+                    isSelected
+                      ? "text-white"
+                      : "border border-[#ECEEF2] bg-[#F3F4F6] text-[#374151] hover:border-[#D1D5DB]"
+                  }`}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId={`pricing-tab-pill-${id}`}
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[var(--brand-accent,#145CF2)]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-10">{category}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {canScrollRight && (
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-20 flex items-center bg-gradient-to-l from-white via-white/90 to-transparent pl-5">
+              <button
+                type="button"
+                aria-label="Geser kategori ke kanan"
+                onClick={() => scrollTabsBy(240)}
+                className="pointer-events-auto inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#374151] shadow-sm transition-colors hover:bg-[#F3F4F6]"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">

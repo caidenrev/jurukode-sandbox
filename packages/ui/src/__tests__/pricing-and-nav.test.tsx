@@ -269,6 +269,13 @@ describe("PricingSection", () => {
       "Paket Bisnis 2",
     );
 
+    // Tablist renders as single-row horizontal scroll (no flex-wrap stacking)
+    const tablist = screen.getByRole("tablist", { name: "Filter kategori paket" });
+    expect(tablist).toHaveClass("flex-nowrap", "overflow-x-auto");
+    expect(
+      screen.getByRole("tab", { name: "Website & Company Profile" }),
+    ).toHaveClass("shrink-0", "whitespace-nowrap");
+
     // Switch to page 2
     fireEvent.click(screen.getByRole("button", { name: "Halaman 2" }));
     expect(screen.getByText("Paket Bisnis 9")).toBeInTheDocument();
