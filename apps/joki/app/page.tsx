@@ -10,7 +10,6 @@ import {
   Globe,
   GraduationCap,
   Layers,
-  MessageSquareText,
   Palette,
   Rocket,
   Server,
@@ -30,6 +29,7 @@ import {
   SplitHero,
   TestimonialGrid,
   WhatsAppConsultationSplit,
+  WhatsAppIcon,
   WhyChooseUsGrid,
 } from "@jurukode/ui";
 import { JOKI_PACKAGES } from "@/data/pricing";
@@ -256,7 +256,7 @@ const HOME_PROCESS_STEPS = [
     title: "Kirim Soal, Modul atau Judul via WA",
     description:
       "Chat admin WhatsApp dengan melampirkan detail tugas, tenggat waktu, dan bahasa/framework yang diminta dosen.",
-    icon: <MessageSquareText className="h-4 w-4" aria-hidden="true" />,
+    icon: <WhatsAppIcon className="h-4 w-4" />,
   },
   {
     stepLabel: "02 Cek Estimasi",

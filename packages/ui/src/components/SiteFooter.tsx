@@ -4,11 +4,11 @@ import {
   Globe,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { SmartLink } from "../lib/shared";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import type {
   FooterLinkColumn,
   NavLinkItem,
@@ -83,7 +83,7 @@ function renderSocialIcon(platform: SocialPlatform) {
         </svg>
       );
     case "whatsapp":
-      return <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />;
+      return <WhatsAppIcon className="h-3.5 w-3.5" />;
     default:
       return <Globe className="h-3.5 w-3.5" aria-hidden="true" />;
   }

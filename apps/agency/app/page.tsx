@@ -5,15 +5,14 @@ import {
   CheckCircle2,
   Cloud,
   Code2,
+  Cpu,
   CreditCard,
   Database,
   Globe,
   Layers,
-  MessageSquareText,
   Rocket,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Workflow,
 } from "lucide-react";
 import { buildPageMetadata } from "@jurukode/seo";
@@ -29,6 +28,7 @@ import {
   SplitHero,
   TestimonialGrid,
   WhatsAppConsultationSplit,
+  WhatsAppIcon,
   WhyChooseUsGrid,
 } from "@jurukode/ui";
 import { CleanCodeComparisonToggle } from "@/components/ServiceInteractiveDemos";
@@ -232,7 +232,7 @@ const HOME_PROCESS_STEPS = [
     title: "Konsultasi & Pengiriman Kebutuhan",
     description:
       "Diskusikan tujuan bisnis, fitur prioritas, serta target waktu melalui WhatsApp tanpa biaya konsultasi awal.",
-    icon: <MessageSquareText className="h-4 w-4" aria-hidden="true" />,
+    icon: <WhatsAppIcon className="h-4 w-4" />,
   },
   {
     stepLabel: "02 Scope & Estimasi",
@@ -283,7 +283,7 @@ const WHY_CHOOSE_US_ITEMS = [
     title: "Arsitektur Skalabel & Siap Dikembangkan",
     description:
       "Basis kode bersih berbasis TypeScript dan PostgreSQL memudahkan ekspansi modul di masa depan.",
-    icon: <Sparkles className="h-5 w-5" aria-hidden="true" />,
+    icon: <Cpu className="h-5 w-5" aria-hidden="true" />,
     href: "/jasa-pembuatan-erp",
   },
   {

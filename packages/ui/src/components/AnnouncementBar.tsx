@@ -23,14 +23,10 @@ export function AnnouncementBar({ items, icon }: AnnouncementBarProps) {
         {items.map((item, idx) => (
           <span key={item} className="inline-flex items-center gap-3">
             {idx > 0 && (
-              <svg
-                className="h-2.5 w-2.5 shrink-0 text-white/80"
-                viewBox="0 0 12 12"
-                fill="currentColor"
+              <span
+                className="h-1 w-1 shrink-0 rounded-full bg-white/55"
                 aria-hidden="true"
-              >
-                <path d="M6 0L7.3 4.7L12 6L7.3 7.3L6 12L4.7 7.3L0 6L4.7 4.7L6 0Z" />
-              </svg>
+              />
             )}
             <span className="inline-flex items-center gap-1.5">
               {idx === 0 &&

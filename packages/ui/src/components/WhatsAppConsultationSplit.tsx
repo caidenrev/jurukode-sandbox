@@ -1,9 +1,10 @@
 "use client";
 
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { useMemo, useState, type FormEvent } from "react";
 import { buildWhatsAppUrl } from "@jurukode/seo";
 import type { ContactInfoItem } from "../types";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export interface WhatsAppConsultationSplitProps {
   id?: string;
@@ -186,7 +187,7 @@ export function WhatsAppConsultationSplit({
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-[4px] bg-[var(--brand-accent,#145CF2)] px-7 py-3 text-[10px] font-semibold tracking-[0.06em] text-white uppercase transition-colors hover:bg-[var(--brand-accent-hover,#0F4CD1)]"
               >
-                <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
                 <span>{ctaLabel}</span>
               </a>
             </div>

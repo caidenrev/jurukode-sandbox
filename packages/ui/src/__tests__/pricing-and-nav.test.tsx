@@ -640,9 +640,20 @@ describe("Editorial sections, ServicePageTemplate, FloatingWhatsAppButton, and J
     expect(
       screen.getByRole("link", { name: "Lihat Semua Paket" }),
     ).toHaveAttribute("href", "/harga");
+    const waButton = screen.getByRole("link", {
+      name: "Chat Admin WA via WhatsApp",
+    });
+    expect(waButton).toHaveAttribute(
+      "href",
+      expect.stringContaining("https://wa.me/6281234567890"),
+    );
+    expect(waButton.querySelector('svg[data-icon="whatsapp"]')).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Chat Admin WA via WhatsApp" }),
-    ).toHaveAttribute("href", expect.stringContaining("https://wa.me/6281234567890"));
+      container.querySelectorAll('svg[data-icon="whatsapp"]').length,
+    ).toBeGreaterThanOrEqual(2);
+    expect(
+      container.querySelector('[data-ui="announcement-bar"] path[d*="7.3 4.7"]'),
+    ).toBeNull();
 
     const ldScript = container.querySelector(
       'script[type="application/ld+json"]',

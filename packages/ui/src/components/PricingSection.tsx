@@ -1,11 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Check, MessageCircle } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { useMemo, useState } from "react";
 import { buildWhatsAppUrl } from "@jurukode/seo";
 import { formatIdr, SmartLink, TwoLineHeading } from "../lib/shared";
 import type { PricingPackage } from "../types";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export const ALL_PACKAGES_CATEGORY = "Semua Paket";
 
@@ -217,7 +218,7 @@ export function PricingSection({
                       : "border border-[var(--brand-accent,#145CF2)]/40 text-[var(--brand-accent,#145CF2)] hover:bg-[var(--brand-accent,#145CF2)]/5"
                   }`}
                 >
-                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  <WhatsAppIcon className="h-3.5 w-3.5 shrink-0" />
                   <span>{ctaLabel}</span>
                 </a>
               </article>

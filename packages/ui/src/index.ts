@@ -59,6 +59,10 @@ export {
   type WhatsAppConsultationSplitProps,
 } from "./components/WhatsAppConsultationSplit";
 export {
+  WhatsAppIcon,
+  type WhatsAppIconProps,
+} from "./components/WhatsAppIcon";
+export {
   WhyChooseUsGrid,
   type WhyChooseUsGridProps,
 } from "./components/WhyChooseUsGrid";
