@@ -54,9 +54,9 @@ export const JOKI_SITE_CONFIG = {
   address: "Bandung, Yogyakarta & Jakarta (Layanan Online Seluruh Indonesia)",
   operatingHours: "Setiap Hari, 08.00 – 23.00 WIB",
   announcementItems: [
-    "Konsultasi Gratis via WhatsApp 24/7 — Kirim Brief & Cek Estimasi",
-    "44 Paket Ramah Mahasiswa Mulai Rp 10.000 • Bebas Revisi",
-    "Privasi Mahasiswa Aman + Penjelasan Kode Sampai Siap Sidang",
+    "Konsultasi Gratis via WA",
+    "44 Paket Mulai Rp 10rb",
+    "Privasi Aman & Bimbingan Sidang",
   ],
   navLinks: [
     { label: "Harga", href: "/harga" },
