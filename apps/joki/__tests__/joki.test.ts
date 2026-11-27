@@ -1,13 +1,29 @@
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import nextConfig from "../next.config";
 import sitemap from "../app/sitemap";
 import { JOKI_PACKAGES, JOKI_PRICING_CATEGORIES } from "../data/pricing";
 import { JOKI_SERVICE_LIST, JOKI_SERVICES } from "../data/services";
-import { JOKI_SITE_CONFIG } from "../data/site";
+import { JOKI_SITE_CONFIG, getJokiServiceMenu } from "../data/site";
 
 const BLOG_DIR = path.resolve(__dirname, "../content/blog");
+const ORIGINAL_WA_NUMBER = process.env.NEXT_PUBLIC_WA_NUMBER;
+const ORIGINAL_JOKI_WA_NUMBER = process.env.NEXT_PUBLIC_JOKI_WA_NUMBER;
+
+afterEach(() => {
+  if (ORIGINAL_WA_NUMBER === undefined) {
+    delete process.env.NEXT_PUBLIC_WA_NUMBER;
+  } else {
+    process.env.NEXT_PUBLIC_WA_NUMBER = ORIGINAL_WA_NUMBER;
+  }
+
+  if (ORIGINAL_JOKI_WA_NUMBER === undefined) {
+    delete process.env.NEXT_PUBLIC_JOKI_WA_NUMBER;
+  } else {
+    process.env.NEXT_PUBLIC_JOKI_WA_NUMBER = ORIGINAL_JOKI_WA_NUMBER;
+  }
+});
 
 describe("apps/joki student & skripsi storefront contracts", () => {
   it("exposes exact 44 packages across 11 categories with exact per-category counts and price bounds", () => {
@@ -139,5 +155,15 @@ describe("apps/joki student & skripsi storefront contracts", () => {
       brandText: "JuruKode",
       href: "https://jurukode.id",
     });
+  });
+
+  it("dynamically builds serviceMenu.footerLink.href using NEXT_PUBLIC_WA_NUMBER", () => {
+    delete process.env.NEXT_PUBLIC_JOKI_WA_NUMBER;
+    process.env.NEXT_PUBLIC_WA_NUMBER = "0812-3456-7890";
+
+    const serviceMenu = getJokiServiceMenu();
+    expect(serviceMenu.footerLink?.href).toMatch(
+      /^https:\/\/wa\.me\/6281234567890\?text=/,
+    );
   });
 });

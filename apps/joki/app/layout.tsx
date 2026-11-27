@@ -13,6 +13,7 @@ import {
 import {
   JOKI_SITE_CONFIG,
   getJokiEmail,
+  getJokiServiceMenu,
   getJokiSiteUrl,
   getJokiWhatsAppCta,
   getJokiWhatsAppPhone,
@@ -77,7 +78,7 @@ export default function RootLayout({
           <SiteHeader
             variant="joki"
             links={[...JOKI_SITE_CONFIG.navLinks]}
-            serviceMenu={JOKI_SITE_CONFIG.serviceMenu}
+            serviceMenu={getJokiServiceMenu()}
             portfolioMenu={JOKI_SITE_CONFIG.portfolioMenu}
             cta={{
               label: "Konsultasi Gratis",

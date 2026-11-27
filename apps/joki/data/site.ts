@@ -105,10 +105,7 @@ export const JOKI_SITE_CONFIG = {
     ],
     footerLink: {
       label: "Konsultasi Gratis →",
-      href: buildWhatsAppUrl({
-        brandName: "JuruKode Joki",
-        intent: "konsultasi",
-      }),
+      href: getJokiWhatsAppCta(),
       external: true,
     },
   } satisfies ServiceMenuConfig,
@@ -216,6 +213,17 @@ export const JOKI_SITE_CONFIG = {
     "Setup Domain, Hosting & Deploy VPS",
   ],
 } as const;
+
+export function getJokiServiceMenu(): ServiceMenuConfig {
+  return {
+    ...JOKI_SITE_CONFIG.serviceMenu,
+    footerLink: {
+      label: "Konsultasi Gratis →",
+      href: getJokiWhatsAppCta(),
+      external: true,
+    },
+  };
+}
 
 export function getJokiContactItems(): ContactInfoItem[] {
   const email = getJokiEmail();
