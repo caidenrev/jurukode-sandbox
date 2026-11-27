@@ -63,6 +63,7 @@ export interface ServiceExplorerItem {
     src: string;
     alt: string;
   };
+  visualContent?: ReactNode;
 }
 
 export interface AboutMetricCard {

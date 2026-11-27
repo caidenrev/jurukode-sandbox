@@ -6,6 +6,7 @@ import {
   CleanCodeComparisonToggle,
   ServiceInteractiveDemos,
 } from "../components/ServiceInteractiveDemos";
+import { ServiceShowcaseVisuals } from "../components/ServiceShowcaseVisuals";
 
 afterEach(() => {
   cleanup();
@@ -140,5 +141,34 @@ describe("ServiceInteractiveDemos", () => {
     expect(ewalletBtn).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByText(/ewallet\.captured/)).toBeInTheDocument();
     expect(screen.getByText(/Rp 2\.500\.000/)).toBeInTheDocument();
+  });
+});
+
+describe("ServiceShowcaseVisuals", () => {
+  it("renders framed browser/phone UI previews and box-free n8n workflow for AI", () => {
+    const { rerender, container } = render(
+      <ServiceShowcaseVisuals variant="website" />,
+    );
+    expect(screen.getByText("jurukode.id — Portal B2B")).toBeInTheDocument();
+
+    rerender(<ServiceShowcaseVisuals variant="erp" />);
+    expect(screen.getByText("erp.nusantaralogistik.id")).toBeInTheDocument();
+    expect(screen.getByText("Disetujui Direktur")).toBeInTheDocument();
+
+    rerender(<ServiceShowcaseVisuals variant="mobile" />);
+    expect(screen.getByText("JuruKode Fleet")).toBeInTheDocument();
+
+    rerender(<ServiceShowcaseVisuals variant="ai" />);
+    const workflow = container.querySelector('[data-ui="ai-n8n-workflow"]');
+    expect(workflow).toBeInTheDocument();
+    expect(screen.getByText("Knowledge Router")).toBeInTheDocument();
+    expect(screen.getByText("WhatsApp Webhook")).toBeInTheDocument();
+    expect(container.querySelectorAll(".jk-workflow-line").length).toBeGreaterThanOrEqual(4);
+
+    rerender(<ServiceShowcaseVisuals variant="api" />);
+    expect(
+      screen.getByText("api.jurukode.id/v1/webhooks/midtrans"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Lunas Real-Time")).toBeInTheDocument();
   });
 });

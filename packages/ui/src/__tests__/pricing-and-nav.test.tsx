@@ -120,6 +120,33 @@ describe("SplitHero", () => {
       container.querySelector('.jk-marquee-track [aria-hidden="true"]'),
     ).toBeInTheDocument();
   });
+
+  it("aligns bottom-mockup hero image flush to the bottom edge of the hero section", () => {
+    const { container } = render(
+      <SplitHero
+        title="Bangun Sistem"
+        subtitle="Solusi software house."
+        primaryCta={{ label: "Konsultasi", href: "https://wa.me/6285100000000" }}
+        heroImage={{
+          src: "/images/hero-laptop-whatsapp.png",
+          alt: "Konsultasi WhatsApp Desktop JuruKode",
+          variant: "bottom-mockup",
+        }}
+      />,
+    );
+
+    expect(container.querySelector('[data-ui="hero-section"]')).toHaveClass(
+      "border-b",
+      "border-[#E5E7EB]",
+    );
+    expect(container.querySelector('[data-ui="hero-visual-slot"]')).toHaveClass(
+      "flex",
+      "items-end",
+    );
+    expect(
+      screen.getByAltText("Konsultasi WhatsApp Desktop JuruKode"),
+    ).toHaveClass("object-contain", "object-bottom", "align-bottom");
+  });
 });
 
 describe("ServicesExplorer & NumberedFeatureAccordion", () => {

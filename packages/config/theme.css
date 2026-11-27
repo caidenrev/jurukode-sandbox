@@ -35,3 +35,20 @@
     animation: none;
   }
 }
+
+@keyframes jk-workflow-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.jk-workflow-line {
+  stroke-dasharray: 6 6;
+  animation: jk-workflow-dash 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jk-workflow-line {
+    animation: none;
+  }
+}

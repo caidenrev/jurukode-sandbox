@@ -107,22 +107,28 @@ export function ServicesExplorer({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.22 }}
             >
-              <div className="grid grid-cols-1 items-end gap-5 sm:grid-cols-2">
-                <div className="overflow-hidden rounded-[12px] bg-[#E5E7EB]">
-                  <img
-                    src={activeService.primaryVisual.src}
-                    alt={activeService.primaryVisual.alt}
-                    className="h-[290px] w-full object-cover"
-                  />
+              {activeService.visualContent ? (
+                <div data-ui="service-custom-visual">
+                  {activeService.visualContent}
                 </div>
-                <div className="overflow-hidden rounded-[12px] bg-[#E5E7EB]">
-                  <img
-                    src={activeService.secondaryVisual.src}
-                    alt={activeService.secondaryVisual.alt}
-                    className="h-[240px] w-full object-cover"
-                  />
+              ) : (
+                <div className="grid grid-cols-1 items-end gap-5 sm:grid-cols-2">
+                  <div className="overflow-hidden rounded-[12px] bg-[#E5E7EB]">
+                    <img
+                      src={activeService.primaryVisual.src}
+                      alt={activeService.primaryVisual.alt}
+                      className="h-[290px] w-full object-cover"
+                    />
+                  </div>
+                  <div className="overflow-hidden rounded-[12px] bg-[#E5E7EB]">
+                    <img
+                      src={activeService.secondaryVisual.src}
+                      alt={activeService.secondaryVisual.alt}
+                      className="h-[240px] w-full object-cover"
+                    />
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div className="mt-6">
                 <h3 className="text-[15px] font-semibold text-[#111827]">

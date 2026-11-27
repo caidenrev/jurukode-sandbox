@@ -30,6 +30,7 @@ import {
   WhyChooseUsGrid,
 } from "@jurukode/ui";
 import { CleanCodeComparisonToggle } from "@/components/ServiceInteractiveDemos";
+import { ServiceShowcaseVisuals } from "@/components/ServiceShowcaseVisuals";
 import { AGENCY_PACKAGES } from "@/data/pricing";
 import { AGENCY_PORTFOLIO } from "@/data/portfolio";
 import {
@@ -152,6 +153,7 @@ const HOME_SERVICES = [
       src: "/images/service-website-2.svg",
       alt: "Sistem komponen dan performa web berkecepatan tinggi",
     },
+    visualContent: <ServiceShowcaseVisuals variant="website" />,
   },
   {
     id: "erp-crm",
@@ -169,6 +171,7 @@ const HOME_SERVICES = [
       src: "/images/service-erp-2.svg",
       alt: "Daftar modul persetujuan dan invoice otomatis",
     },
+    visualContent: <ServiceShowcaseVisuals variant="erp" />,
   },
   {
     id: "aplikasi-mobile",
@@ -186,6 +189,7 @@ const HOME_SERVICES = [
       src: "/images/service-mobile-2.svg",
       alt: "Sinkronisasi data lapangan dan GPS check-in",
     },
+    visualContent: <ServiceShowcaseVisuals variant="mobile" />,
   },
   {
     id: "ai-automasi",
@@ -203,6 +207,7 @@ const HOME_SERVICES = [
       src: "/images/service-ai-2.svg",
       alt: "Alur automasi layanan pelanggan dan pemrosesan dokumen",
     },
+    visualContent: <ServiceShowcaseVisuals variant="ai" />,
   },
   {
     id: "api-cloud-integrasi",
@@ -220,6 +225,7 @@ const HOME_SERVICES = [
       src: "/images/service-api-2.svg",
       alt: "Arsitektur webhook dan REST API berstandar keamanan tinggi",
     },
+    visualContent: <ServiceShowcaseVisuals variant="api" />,
   },
 ];
 
@@ -419,8 +425,9 @@ export default function HomePage() {
           ratingText: "4.9 / 5 dari 40+ proyek bisnis, agensi, dan korporasi",
         }}
         heroImage={{
-          src: "/images/hero-agency.svg",
-          alt: "Dashboard sistem informasi dan aplikasi bisnis modern karya JuruKode",
+          src: "/images/hero-laptop-whatsapp.png",
+          alt: "Tampilan konsultasi proyek website, ERP, dan aplikasi bisnis JuruKode via WhatsApp Desktop",
+          variant: "bottom-mockup",
         }}
         partnerStrip={{
           title:

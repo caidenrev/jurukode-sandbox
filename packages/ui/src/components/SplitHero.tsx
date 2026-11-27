@@ -22,6 +22,7 @@ export interface SplitHeroProps {
   heroImage?: {
     src: string;
     alt: string;
+    variant?: "cover" | "bottom-mockup";
   };
   visual?: ReactNode;
   partnerStrip?: {
@@ -81,28 +82,40 @@ export function SplitHero({
 }: SplitHeroProps) {
   return (
     <>
-      <section id={id} data-ui="hero-section" className="w-full bg-[#F3F4F6]">
-        <div className="grid grid-cols-1 lg:grid-cols-2">
-          <div className="flex items-center justify-end px-6 py-16 lg:py-24 lg:pr-14 lg:pl-10">
-            <div className="w-full max-w-[540px]">
-              <h1 className="text-[44px] leading-[1.08] font-normal tracking-[-0.035em] text-[#111827] sm:text-[54px]">
+      <section
+        id={id}
+        data-ui="hero-section"
+        className={`w-full bg-[#F3F4F6] ${
+          heroImage?.variant === "bottom-mockup" ? "border-b border-[#E5E7EB]" : ""
+        }`}
+      >
+        <div
+          className={`grid grid-cols-1 lg:min-h-[clamp(560px,calc(100svh-104px),700px)] ${
+            heroImage?.variant === "bottom-mockup"
+              ? "lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)]"
+              : "lg:grid-cols-2"
+          }`}
+        >
+          <div className="flex items-center justify-end px-6 py-16 lg:py-16 lg:pr-10 lg:pl-10 xl:pr-12 xl:pl-12">
+            <div className="w-full max-w-[540px] lg:max-w-[560px]">
+              <h1 className="text-[44px] leading-[1.08] font-normal tracking-[-0.035em] text-[#111827] sm:text-[54px] lg:text-[56px] lg:leading-[1.06] xl:text-[60px]">
                 {title}
               </h1>
-              <p className="mt-5 max-w-[400px] text-[13px] leading-[1.65] text-[#52525B]">
+              <p className="mt-5 max-w-[400px] text-[13px] leading-[1.65] text-[#52525B] lg:mt-5 lg:max-w-[460px] lg:text-[14.5px] xl:text-[15px]">
                 {subtitle}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3 lg:mt-9 lg:gap-3.5">
                 <SmartLink
                   href={primaryCta.href}
-                  className="inline-flex items-center justify-center rounded-[4px] bg-[var(--brand-accent,#145CF2)] px-5 py-3 text-[10px] font-semibold tracking-[0.06em] text-white uppercase transition-colors hover:bg-[var(--brand-accent-hover,#0F4CD1)]"
+                  className="inline-flex items-center justify-center rounded-[4px] bg-[var(--brand-accent,#145CF2)] px-5 py-3 text-[10px] font-semibold tracking-[0.06em] text-white uppercase transition-colors hover:bg-[var(--brand-accent-hover,#0F4CD1)] lg:px-6 lg:py-3.5 lg:text-[11px]"
                 >
                   {primaryCta.label}
                 </SmartLink>
                 {secondaryCta && (
                   <SmartLink
                     href={secondaryCta.href}
-                    className="inline-flex items-center justify-center rounded-[4px] border border-[var(--brand-accent,#145CF2)]/40 bg-transparent px-5 py-3 text-[10px] font-semibold tracking-[0.06em] text-[var(--brand-accent,#145CF2)] uppercase transition-colors hover:bg-[var(--brand-accent,#145CF2)]/5"
+                    className="inline-flex items-center justify-center rounded-[4px] border border-[var(--brand-accent,#145CF2)]/40 bg-transparent px-5 py-3 text-[10px] font-semibold tracking-[0.06em] text-[var(--brand-accent,#145CF2)] uppercase transition-colors hover:bg-[var(--brand-accent,#145CF2)]/5 lg:px-6 lg:py-3.5 lg:text-[11px]"
                   >
                     {secondaryCta.label}
                   </SmartLink>
@@ -110,7 +123,7 @@ export function SplitHero({
               </div>
 
               {ratingProof && (
-                <div className="mt-14 flex items-center gap-3">
+                <div className="mt-14 flex items-center gap-3 lg:mt-12 lg:gap-3.5">
                   {ratingProof.avatars && ratingProof.avatars.length > 0 && (
                     <div className="flex items-center -space-x-2">
                       {ratingProof.avatars.map((avatar) => (
@@ -118,9 +131,9 @@ export function SplitHero({
                           key={avatar.src + avatar.alt}
                           src={avatar.src}
                           alt={avatar.alt}
-                          width={32}
-                          height={32}
-                          className="h-8 w-8 rounded-full border-2 border-[#F3F4F6] object-cover"
+                          width={36}
+                          height={36}
+                          className="h-8 w-8 rounded-full border-2 border-[#F3F4F6] object-cover lg:h-9 lg:w-9"
                         />
                       ))}
                     </div>
@@ -130,7 +143,7 @@ export function SplitHero({
                       rating={ratingProof.stars ?? 5}
                       activeClassName="fill-[#111827] text-[#111827]"
                     />
-                    <p className="mt-0.5 text-[10px] text-[#6B7280]">
+                    <p className="mt-0.5 text-[10px] text-[#6B7280] lg:text-[11px]">
                       {ratingProof.ratingText}
                     </p>
                   </div>
@@ -139,15 +152,31 @@ export function SplitHero({
             </div>
           </div>
 
-          <div className="relative min-h-[380px] w-full bg-[#E5E7EB] lg:min-h-[560px]">
+          <div
+            data-ui="hero-visual-slot"
+            className={
+              heroImage?.variant === "bottom-mockup"
+                ? "flex items-end justify-center bg-[#F3F4F6] px-4 pt-2 sm:px-6 lg:justify-start lg:pt-10 lg:pr-8 lg:pl-0 xl:pr-10"
+                : "relative min-h-[380px] w-full bg-[#E5E7EB] lg:min-h-[560px]"
+            }
+          >
             {visual ? (
               visual
             ) : heroImage ? (
-              <img
-                src={heroImage.src}
-                alt={heroImage.alt}
-                className="h-full w-full object-cover"
-              />
+              heroImage.variant === "bottom-mockup" ? (
+                <img
+                  src={heroImage.src}
+                  alt={heroImage.alt}
+                  loading="eager"
+                  className="block h-auto w-full max-w-[760px] object-contain object-bottom align-bottom select-none lg:max-w-[720px] xl:max-w-[820px]"
+                />
+              ) : (
+                <img
+                  src={heroImage.src}
+                  alt={heroImage.alt}
+                  className="h-full w-full object-cover"
+                />
+              )
             ) : null}
           </div>
         </div>
