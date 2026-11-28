@@ -7,6 +7,19 @@ import {
 } from "@jurukode/seo";
 import { JsonLdScript, ServicePageTemplate } from "@jurukode/ui";
 import { ServiceInteractiveDemos } from "@/components/ServiceInteractiveDemos";
+import {
+  ServiceShowcaseVisuals,
+  type ServiceShowcaseVariant,
+} from "@/components/ServiceShowcaseVisuals";
+
+const HERO_SHOWCASE_VARIANT: Record<AgencyServiceKey, ServiceShowcaseVariant> = {
+  website: "website",
+  erp: "erp",
+  mobile: "mobile",
+  ai: "ai",
+  uiux: "uiux",
+  payment: "api",
+};
 import { getPackagesByCategories } from "@/data/pricing";
 import { AGENCY_SERVICES, type AgencyServiceKey } from "@/data/services";
 import {
@@ -98,6 +111,22 @@ export function AgencyServiceRouteView({
             ratingText: "4.9 / 5 • Garansi & source code penuh milik klien",
           },
           heroImage: service.heroImage,
+          visual: (
+            <div
+              className={`flex h-full w-full items-center justify-center px-6 py-10 lg:px-8 lg:py-12 ${
+                serviceKey === "mobile"
+                  ? "bg-gradient-to-br from-[#145CF2] to-[#0B42B8]"
+                  : "bg-[#F3F4F6]"
+              }`}
+            >
+              <div className="w-full max-w-[640px]">
+                <ServiceShowcaseVisuals
+                  variant={HERO_SHOWCASE_VARIANT[serviceKey]}
+                  size={serviceKey === "mobile" ? "hero" : "compact"}
+                />
+              </div>
+            </div>
+          ),
         }}
         metrics={service.metrics}
         demoSlot={<ServiceInteractiveDemos variant={service.demoVariant} />}

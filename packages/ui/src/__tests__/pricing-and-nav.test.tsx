@@ -252,6 +252,43 @@ describe("ServicesExplorer & NumberedFeatureAccordion", () => {
       "/jasa-pembuatan-erp",
     );
   });
+
+  it("stays collapsed on hover and requires click to open before navigating on second click", () => {
+    render(
+      <NumberedFeatureAccordion
+        headingTop="Kualitas"
+        headingMuted="Standar"
+        subtitle="Penjelasan standar layanan."
+        items={features}
+      />,
+    );
+
+    const row2Btn = screen.getByRole("button", {
+      name: /02\.\s*Optimasi SEO Teknis/i,
+    });
+
+    // Hovering should NOT expand the row unexpectedly
+    fireEvent.pointerEnter(row2Btn.parentElement as HTMLElement, {
+      pointerType: "mouse",
+    });
+    expect(
+      screen.queryByText(
+        "Struktur heading, JSON-LD, dan Core Web Vitals siap peringkat.",
+      ),
+    ).not.toBeInTheDocument();
+
+    // First click opens row 02; second click hits the rendered link to href
+    fireEvent.click(row2Btn);
+    expect(
+      screen.getByText(
+        "Struktur heading, JSON-LD, dan Core Web Vitals siap peringkat.",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /LIHAT DETAIL/i })).toHaveAttribute(
+      "href",
+      "/jasa-pembuatan-erp",
+    );
+  });
 });
 
 describe("PricingSection", () => {

@@ -149,14 +149,19 @@ describe("ServiceShowcaseVisuals", () => {
     const { rerender, container } = render(
       <ServiceShowcaseVisuals variant="website" />,
     );
-    expect(screen.getByText("jurukode.id — Portal B2B")).toBeInTheDocument();
+    expect(screen.getByText("JuruKode Web")).toBeInTheDocument();
+    expect(container.querySelector(".mbp-mockup-wrapper")).toBeInTheDocument();
+    expect(container.querySelector("iphone-16-max")).toBeInTheDocument();
 
     rerender(<ServiceShowcaseVisuals variant="erp" />);
-    expect(screen.getByText("erp.nusantaralogistik.id")).toBeInTheDocument();
+    expect(container.querySelector(".mbp-mockup-wrapper")).toBeInTheDocument();
     expect(screen.getByText("Disetujui Direktur")).toBeInTheDocument();
+    expect(container.querySelector("pixel-9-pro")).toBeInTheDocument();
 
-    rerender(<ServiceShowcaseVisuals variant="mobile" />);
+    rerender(<ServiceShowcaseVisuals variant="mobile" size="hero" />);
     expect(screen.getByText("JuruKode Fleet")).toBeInTheDocument();
+    expect(container.querySelector("iphone-16-max")).toBeInTheDocument();
+    expect(container.querySelector("pixel-9-pro")).toBeInTheDocument();
 
     rerender(<ServiceShowcaseVisuals variant="ai" />);
     const workflow = container.querySelector('[data-ui="ai-n8n-workflow"]');
@@ -166,9 +171,14 @@ describe("ServiceShowcaseVisuals", () => {
     expect(container.querySelectorAll(".jk-workflow-line").length).toBeGreaterThanOrEqual(4);
 
     rerender(<ServiceShowcaseVisuals variant="api" />);
-    expect(
-      screen.getByText("api.jurukode.id/v1/webhooks/midtrans"),
-    ).toBeInTheDocument();
+    expect(container.querySelector(".mbp-mockup-wrapper")).toBeInTheDocument();
     expect(screen.getByText("Lunas Real-Time")).toBeInTheDocument();
+    expect(container.querySelector("iphone-16-max")).toBeInTheDocument();
+
+    rerender(<ServiceShowcaseVisuals variant="uiux" />);
+    expect(container.querySelector(".mbp-mockup-wrapper")).toBeInTheDocument();
+    expect(
+      screen.getByText("Design System • Figma Tokens"),
+    ).toBeInTheDocument();
   });
 });
