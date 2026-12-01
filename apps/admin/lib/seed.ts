@@ -4,12 +4,22 @@ import type { CmsSeedBundle, CmsSiteKey } from "@jurukode/db";
 import { AGENCY_PORTFOLIO } from "../../agency/data/portfolio";
 import { AGENCY_PACKAGES } from "../../agency/data/pricing";
 import { AGENCY_SERVICE_LIST } from "../../agency/data/services";
-import { AGENCY_SITE_CONFIG } from "../../agency/data/site";
+import {
+  AGENCY_SITE_CONFIG,
+  getAgencyEmail,
+  getAgencySiteUrl,
+  getAgencyWhatsAppPhone,
+} from "../../agency/data/site";
 import { AGENCY_TESTIMONIALS } from "../../agency/data/testimonials";
 import { JOKI_PORTFOLIO } from "../../joki/data/portfolio";
 import { JOKI_PACKAGES } from "../../joki/data/pricing";
 import { JOKI_SERVICE_LIST } from "../../joki/data/services";
-import { JOKI_SITE_CONFIG } from "../../joki/data/site";
+import {
+  JOKI_SITE_CONFIG,
+  getJokiEmail,
+  getJokiSiteUrl,
+  getJokiWhatsAppPhone,
+} from "../../joki/data/site";
 import { JOKI_TESTIMONIALS } from "../../joki/data/testimonials";
 
 async function readBlogSeedEntries(siteKey: CmsSiteKey, dirPath: string) {
@@ -125,9 +135,9 @@ export async function buildSeedBundleForSite(
         legalName: AGENCY_SITE_CONFIG.legalName,
         tagline: AGENCY_SITE_CONFIG.tagline,
         description: AGENCY_SITE_CONFIG.description,
-        siteUrl: AGENCY_SITE_CONFIG.siteUrl,
-        contactEmail: AGENCY_SITE_CONFIG.defaultEmail,
-        whatsappPhone: "6285100000000",
+        siteUrl: getAgencySiteUrl(),
+        contactEmail: getAgencyEmail(),
+        whatsappPhone: getAgencyWhatsAppPhone(),
         phoneDisplay: AGENCY_SITE_CONFIG.defaultPhoneDisplay,
         address: AGENCY_SITE_CONFIG.address,
         operatingHours: AGENCY_SITE_CONFIG.operatingHours,
@@ -222,9 +232,9 @@ export async function buildSeedBundleForSite(
       legalName: JOKI_SITE_CONFIG.legalName,
       tagline: JOKI_SITE_CONFIG.tagline,
       description: JOKI_SITE_CONFIG.description,
-      siteUrl: JOKI_SITE_CONFIG.siteUrl,
-      contactEmail: JOKI_SITE_CONFIG.defaultEmail,
-      whatsappPhone: "6285100000000",
+      siteUrl: getJokiSiteUrl(),
+      contactEmail: getJokiEmail(),
+      whatsappPhone: getJokiWhatsAppPhone(),
       phoneDisplay: JOKI_SITE_CONFIG.defaultPhoneDisplay,
       address: JOKI_SITE_CONFIG.address,
       operatingHours: JOKI_SITE_CONFIG.operatingHours,

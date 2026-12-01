@@ -62,7 +62,7 @@ export default async function AdminOverviewPage({
       fromDatabase={bundle.fromDatabase}
       userEmail={bundle.userEmail}
       title="Overview Konten & Sinkronisasi"
-      subtitle="Pusat kendali pribadi untuk jurukode.id dan joki.jurukode.id."
+      subtitle="Pusat kendali pribadi untuk situs publik JuruKode Agency & JuruKode Joki."
     >
       <div className="space-y-8">
         <div className="rounded-[14px] border border-[#ECEEF2] bg-white p-6">
@@ -119,8 +119,7 @@ export default async function AdminOverviewPage({
             </li>
             <li>
               Tidak ada tautan, tombol login, maupun kredensial studio yang
-              diekspos ke aplikasi publik <code className="font-mono">jurukode.id</code>{" "}
-              atau <code className="font-mono">joki.jurukode.id</code>.
+              diekspos ke aplikasi publik JuruKode Agency maupun JuruKode Joki.
             </li>
           </ul>
         </div>

@@ -7,14 +7,25 @@ export interface RevalidationResult {
   message: string;
 }
 
+function resolveRevalidateUrl(siteKey: CmsSiteKey): string | undefined {
+  if (siteKey === "agency") {
+    const explicit = process.env.AGENCY_REVALIDATE_URL?.trim();
+    if (explicit) return explicit;
+    const base = process.env.NEXT_PUBLIC_AGENCY_URL?.trim().replace(/\/+$/, "");
+    return base ? `${base}/api/revalidate` : undefined;
+  }
+
+  const explicit = process.env.JOKI_REVALIDATE_URL?.trim();
+  if (explicit) return explicit;
+  const base = process.env.NEXT_PUBLIC_JOKI_URL?.trim().replace(/\/+$/, "");
+  return base ? `${base}/api/revalidate` : undefined;
+}
+
 export async function triggerSiteRevalidation(
   siteKey: CmsSiteKey,
   tags: string[] = [CMS_CACHE_TAGS.allForSite(siteKey)],
 ): Promise<RevalidationResult> {
-  const targetUrl =
-    siteKey === "agency"
-      ? process.env.AGENCY_REVALIDATE_URL?.trim()
-      : process.env.JOKI_REVALIDATE_URL?.trim();
+  const targetUrl = resolveRevalidateUrl(siteKey);
   const secret = process.env.REVALIDATE_SECRET?.trim();
 
   if (!targetUrl || !secret) {

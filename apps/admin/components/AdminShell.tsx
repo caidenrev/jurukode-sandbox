@@ -45,6 +45,13 @@ export function AdminShell({
   children: ReactNode;
 }) {
   const pathname = usePathname();
+  const activeHost = (
+    siteKey === "agency"
+      ? process.env.NEXT_PUBLIC_AGENCY_URL || "https://jurukode.vercel.app"
+      : process.env.NEXT_PUBLIC_JOKI_URL || "https://jurujoki.vercel.app"
+  )
+    .replace(/^https?:\/\//, "")
+    .replace(/\/+$/, "");
 
   return (
     <div className="flex min-h-screen flex-col lg:flex-row">
@@ -110,9 +117,7 @@ export function AdminShell({
               <p className="font-medium text-[#111827] truncate">
                 {userEmail ?? (configured ? "Belum Login" : "Mode Preview Lokal")}
               </p>
-              <p className="mt-0.5">
-                {siteKey === "agency" ? "jurukode.id" : "joki.jurukode.id"}
-              </p>
+              <p className="mt-0.5">{activeHost}</p>
             </div>
 
             {configured && (
@@ -165,8 +170,8 @@ export function AdminShell({
           <header className="mb-8 border-b border-[#ECEEF2] pb-5">
             <p className="text-[11px] font-semibold tracking-[0.06em] text-[#145CF2] uppercase">
               {siteKey === "agency"
-                ? "JuruKode Agency (jurukode.id)"
-                : "JuruKode Joki (joki.jurukode.id)"}
+                ? `JuruKode Agency (${activeHost})`
+                : `JuruKode Joki (${activeHost})`}
             </p>
             <h1 className="mt-1.5 text-[28px] font-semibold tracking-[-0.02em] text-[#111827]">
               {title}

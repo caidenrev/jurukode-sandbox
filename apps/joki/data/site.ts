@@ -214,6 +214,16 @@ export const JOKI_SITE_CONFIG = {
   ],
 } as const;
 
+export function getJokiEcosystemLink() {
+  return {
+    ...JOKI_SITE_CONFIG.ecosystemLink,
+    href: normalizeSiteUrl(
+      process.env.NEXT_PUBLIC_AGENCY_URL,
+      JOKI_SITE_CONFIG.ecosystemLink.href,
+    ),
+  };
+}
+
 export function getJokiServiceMenu(): ServiceMenuConfig {
   return {
     ...JOKI_SITE_CONFIG.serviceMenu,

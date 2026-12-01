@@ -23,7 +23,7 @@ export default async function LoginPage({
           </h1>
           <p className="mt-1 text-[13px] leading-[1.55] text-[#6B7280]">
             Kelola portofolio, artikel blog, daftar harga, layanan, dan
-            pengaturan situs jurukode.id &amp; joki.jurukode.id.
+            pengaturan situs JuruKode Agency &amp; JuruKode Joki.
           </p>
         </div>
 

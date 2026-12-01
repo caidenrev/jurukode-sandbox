@@ -5,7 +5,11 @@ import nextConfig from "../next.config";
 import sitemap from "../app/sitemap";
 import { JOKI_PACKAGES, JOKI_PRICING_CATEGORIES } from "../data/pricing";
 import { JOKI_SERVICE_LIST, JOKI_SERVICES } from "../data/services";
-import { JOKI_SITE_CONFIG, getJokiServiceMenu } from "../data/site";
+import {
+  JOKI_SITE_CONFIG,
+  getJokiEcosystemLink,
+  getJokiServiceMenu,
+} from "../data/site";
 
 const BLOG_DIR = path.resolve(__dirname, "../content/blog");
 const ORIGINAL_WA_NUMBER = process.env.NEXT_PUBLIC_WA_NUMBER;
@@ -151,12 +155,21 @@ describe("apps/joki student & skripsi storefront contracts", () => {
     expect(urls.some((url) => url.endsWith("/pricing"))).toBe(false);
   });
 
-  it("enforces one-way ecosystem link to jurukode.id and WhatsApp-only conversion", () => {
+  it("enforces one-way ecosystem link to jurukode.id and supports NEXT_PUBLIC_AGENCY_URL override", () => {
     expect(JOKI_SITE_CONFIG.ecosystemLink).toEqual({
       label: "Situs oleh",
       brandText: "JuruKode",
       href: "https://jurukode.id",
     });
+
+    const prevAgencyUrl = process.env.NEXT_PUBLIC_AGENCY_URL;
+    process.env.NEXT_PUBLIC_AGENCY_URL = "https://jurukode.vercel.app";
+    expect(getJokiEcosystemLink().href).toBe("https://jurukode.vercel.app");
+    if (prevAgencyUrl === undefined) {
+      delete process.env.NEXT_PUBLIC_AGENCY_URL;
+    } else {
+      process.env.NEXT_PUBLIC_AGENCY_URL = prevAgencyUrl;
+    }
   });
 
   it("dynamically builds serviceMenu.footerLink.href using NEXT_PUBLIC_WA_NUMBER", () => {

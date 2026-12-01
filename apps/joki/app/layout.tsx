@@ -12,6 +12,7 @@ import {
 } from "@jurukode/ui";
 import {
   JOKI_SITE_CONFIG,
+  getJokiEcosystemLink,
   getJokiServiceMenu,
   getJokiSiteUrl,
 } from "@/data/site";
@@ -97,7 +98,7 @@ export default async function RootLayout({
               phone: `+${phoneDigits}`,
               address,
             }}
-            ecosystemLink={JOKI_SITE_CONFIG.ecosystemLink}
+            ecosystemLink={getJokiEcosystemLink()}
             newsletter={JOKI_SITE_CONFIG.newsletter}
             copyrightText={`© ${new Date().getFullYear()} ${legalName}. Seluruh hak cipta dilindungi.`}
           />
