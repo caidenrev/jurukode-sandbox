@@ -515,7 +515,7 @@ describe("SiteFooter & SiteHeader", () => {
     expect(screen.getByText("Pengembangan Website")).toBeInTheDocument();
   });
 
-  it("renders serviceMenu quickLinks and mega-menu footerLinks inside the mobile drawer", () => {
+  it("renders numbered accordion dropdown rows inside the mobile drawer on click", () => {
     render(
       <SiteHeader
         variant="agency"
@@ -563,6 +563,17 @@ describe("SiteFooter & SiteHeader", () => {
     fireEvent.click(mobileToggle);
     expect(mobileToggle).toHaveAttribute("aria-expanded", "true");
 
+    expect(screen.getByText("01.")).toBeInTheDocument();
+    expect(screen.getByText("02.")).toBeInTheDocument();
+    expect(screen.getByText("03.")).toBeInTheDocument();
+    expect(screen.queryByText("Layanan Spesialis")).not.toBeInTheDocument();
+
+    const mobileServiceRow = screen
+      .getAllByRole("button", { name: /Layanan/i })
+      .find((btn) => btn.textContent?.includes("01."));
+    expect(mobileServiceRow).toBeDefined();
+    fireEvent.click(mobileServiceRow as HTMLButtonElement);
+
     expect(screen.getByText("Layanan Spesialis")).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "ERP & Sistem Bisnis" }),
@@ -573,6 +584,13 @@ describe("SiteFooter & SiteHeader", () => {
     expect(
       screen.getByRole("link", { name: "Lihat Semua Testimoni" }),
     ).toHaveAttribute("href", "/testimonials");
+
+    const mobilePortfolioRow = screen
+      .getAllByRole("button", { name: /Portofolio/i })
+      .find((btn) => btn.textContent?.includes("02."));
+    expect(mobilePortfolioRow).toBeDefined();
+    fireEvent.click(mobilePortfolioRow as HTMLButtonElement);
+
     expect(
       screen.getByRole("link", { name: "Lihat Semua Portofolio" }),
     ).toHaveAttribute("href", "/portfolio");
