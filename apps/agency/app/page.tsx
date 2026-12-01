@@ -129,6 +129,26 @@ const CLIENT_PARTNER_ITEMS = [
     },
     showLabel: false,
   },
+  {
+    name: "IPTEK School",
+    subtitle: "Institusi Pendidikan",
+    image: {
+      src: "/images/clients/iptek-school.png",
+      alt: "Logo IPTEK School",
+      className: "h-10 w-auto object-contain sm:h-11",
+    },
+    showLabel: true,
+  },
+  {
+    name: "SMP Gelora / Sekolah Ghama",
+    subtitle: "Institusi Pendidikan",
+    image: {
+      src: "/images/clients/smp-gelora.png",
+      alt: "Logo SMP Gelora / Sekolah Ghama",
+      className: "h-10 w-auto max-w-[170px] object-contain sm:h-11",
+    },
+    showLabel: false,
+  },
 ];
 
 const HOME_SERVICES = [
@@ -432,7 +452,7 @@ export default async function HomePage() {
         }}
         partnerStrip={{
           title:
-            "Dipercaya Instansi Pemerintah, Perusahaan Swasta & Perguruan Tinggi",
+            "Dipercaya Instansi Pemerintah, Perusahaan Swasta, Sekolah & Perguruan Tinggi",
           items: CLIENT_PARTNER_ITEMS,
           marquee: true,
         }}
