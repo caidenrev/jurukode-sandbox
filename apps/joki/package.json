@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@jurukode/content": "workspace:*",
+    "@jurukode/db": "workspace:*",
     "@jurukode/seo": "workspace:*",
     "@jurukode/ui": "workspace:*",
     "framer-motion": "^14.14.0",

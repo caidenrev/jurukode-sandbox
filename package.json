@@ -23,6 +23,8 @@
   },
   "type": "module",
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
     "framer-motion": "^14.14.0",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.80.0",

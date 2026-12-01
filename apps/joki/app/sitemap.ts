@@ -1,25 +1,30 @@
 import type { MetadataRoute } from "next";
-import { getAllBlogPosts } from "@jurukode/content";
 import { buildSitemapEntries, type SitemapRouteInput } from "@jurukode/seo";
-import { JOKI_PORTFOLIO } from "@/data/portfolio";
-import { JOKI_SERVICE_LIST } from "@/data/services";
 import { getJokiSiteUrl } from "@/data/site";
-import { getJokiBlogDir } from "@/lib/blog";
+import {
+  getJokiBlogPosts,
+  getJokiPortfolios,
+  getJokiServiceList,
+} from "@/lib/cms";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getJokiSiteUrl();
-  const posts = await getAllBlogPosts(getJokiBlogDir());
+  const [posts, portfolios, services] = await Promise.all([
+    getJokiBlogPosts(),
+    getJokiPortfolios(),
+    getJokiServiceList(),
+  ]);
 
   const staticRoutes: SitemapRouteInput[] = [
     { path: "/", changeFrequency: "weekly", priority: 1.0 },
     { path: "/harga", changeFrequency: "weekly", priority: 0.9 },
-    ...JOKI_SERVICE_LIST.map((service) => ({
+    ...services.map((service) => ({
       path: service.slug,
       changeFrequency: "weekly" as const,
       priority: 0.9,
     })),
     { path: "/portfolio", changeFrequency: "monthly", priority: 0.8 },
-    ...JOKI_PORTFOLIO.map((item) => ({
+    ...portfolios.map((item) => ({
       path: `/portfolio/${item.slug}`,
       lastModified: item.publishedAt,
       changeFrequency: "monthly" as const,

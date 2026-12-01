@@ -1,9 +1,11 @@
 import {
   JokiServiceRouteView,
-  buildJokiServiceMetadata,
+  generateJokiServiceMetadata,
 } from "@/components/JokiServiceRouteView";
 
-export const metadata = buildJokiServiceMetadata("iot");
+export function generateMetadata() {
+  return generateJokiServiceMetadata("iot");
+}
 
 export default function JokiIotPage() {
   return <JokiServiceRouteView serviceKey="iot" />;

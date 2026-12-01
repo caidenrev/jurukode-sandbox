@@ -12,12 +12,10 @@ import {
 } from "@jurukode/ui";
 import {
   JOKI_SITE_CONFIG,
-  getJokiEmail,
   getJokiServiceMenu,
   getJokiSiteUrl,
-  getJokiWhatsAppCta,
-  getJokiWhatsAppPhone,
 } from "@/data/site";
+import { getJokiResolvedSettings } from "@/lib/cms";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -51,19 +49,20 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: ReactNode;
 }>) {
-  const email = getJokiEmail();
-  const phoneDigits = getJokiWhatsAppPhone();
-  const waCta = getJokiWhatsAppCta();
+  const settings = await getJokiResolvedSettings();
+  const { email, phoneDigits, announcementItems, legalName, brandName, address, description } =
+    settings;
+  const waCta = settings.getWaCta();
 
   const organizationJsonLd = buildOrganizationJsonLd({
-    name: JOKI_SITE_CONFIG.legalName,
-    url: siteUrl,
-    logoUrl: `${siteUrl}/opengraph-image`,
+    name: legalName,
+    url: settings.siteUrl,
+    logoUrl: `${settings.siteUrl}/opengraph-image`,
     email,
     telephone: `+${phoneDigits}`,
     sameAs: JOKI_SITE_CONFIG.socials.map((s) => s.href),
@@ -74,7 +73,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col bg-white text-[#111827] font-sans">
         <JsonLdScript data={organizationJsonLd} />
         <MotionProvider>
-          <AnnouncementBar items={[...JOKI_SITE_CONFIG.announcementItems]} />
+          <AnnouncementBar items={announcementItems} />
           <SiteHeader
             variant="joki"
             links={[...JOKI_SITE_CONFIG.navLinks]}
@@ -90,21 +89,21 @@ export default function RootLayout({
           <SiteFooter
             brandPrimary="JuruKode"
             brandSecondary="Joki"
-            description={JOKI_SITE_CONFIG.description}
+            description={description}
             socials={[...JOKI_SITE_CONFIG.socials]}
             columns={[...JOKI_SITE_CONFIG.footerColumns]}
             contact={{
               email,
               phone: `+${phoneDigits}`,
-              address: JOKI_SITE_CONFIG.address,
+              address,
             }}
             ecosystemLink={JOKI_SITE_CONFIG.ecosystemLink}
             newsletter={JOKI_SITE_CONFIG.newsletter}
-            copyrightText={`© ${new Date().getFullYear()} ${JOKI_SITE_CONFIG.legalName}. Seluruh hak cipta dilindungi.`}
+            copyrightText={`© ${new Date().getFullYear()} ${legalName}. Seluruh hak cipta dilindungi.`}
           />
           <FloatingWhatsAppButton
             whatsappPhone={phoneDigits}
-            brandName={JOKI_SITE_CONFIG.brandName}
+            brandName={brandName}
             label="Chat Admin Joki"
           />
         </MotionProvider>

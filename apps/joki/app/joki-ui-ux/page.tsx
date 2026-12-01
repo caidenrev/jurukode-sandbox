@@ -1,9 +1,11 @@
 import {
   JokiServiceRouteView,
-  buildJokiServiceMetadata,
+  generateJokiServiceMetadata,
 } from "@/components/JokiServiceRouteView";
 
-export const metadata = buildJokiServiceMetadata("uiux");
+export function generateMetadata() {
+  return generateJokiServiceMetadata("uiux");
+}
 
 export default function JokiUiUxPage() {
   return <JokiServiceRouteView serviceKey="uiux" />;

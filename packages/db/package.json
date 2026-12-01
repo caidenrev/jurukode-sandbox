@@ -1,0 +1,26 @@
+{
+  "name": "@jurukode/db",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@jurukode/content": "workspace:*",
+    "@jurukode/ui": "workspace:*",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0"
+  },
+  "devDependencies": {
+    "@jurukode/config": "workspace:*",
+    "@types/node": "^22.15.3",
+    "eslint": "^9.0.0",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

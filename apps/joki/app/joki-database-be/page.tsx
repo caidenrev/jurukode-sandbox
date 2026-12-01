@@ -1,9 +1,11 @@
 import {
   JokiServiceRouteView,
-  buildJokiServiceMetadata,
+  generateJokiServiceMetadata,
 } from "@/components/JokiServiceRouteView";
 
-export const metadata = buildJokiServiceMetadata("database");
+export function generateMetadata() {
+  return generateJokiServiceMetadata("database");
+}
 
 export default function JokiDatabaseBePage() {
   return <JokiServiceRouteView serviceKey="database" />;

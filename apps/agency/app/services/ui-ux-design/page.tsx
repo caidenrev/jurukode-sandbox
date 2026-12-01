@@ -1,9 +1,11 @@
 import {
   AgencyServiceRouteView,
-  buildAgencyServiceMetadata,
+  generateAgencyServiceMetadata,
 } from "@/components/AgencyServiceRouteView";
 
-export const metadata = buildAgencyServiceMetadata("uiux");
+export function generateMetadata() {
+  return generateAgencyServiceMetadata("uiux");
+}
 
 export default function ServicesUiUxDesignPage() {
   return <AgencyServiceRouteView serviceKey="uiux" />;

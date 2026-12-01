@@ -32,19 +32,14 @@ import {
   WhatsAppIcon,
   WhyChooseUsGrid,
 } from "@jurukode/ui";
-import { JOKI_PACKAGES } from "@/data/pricing";
-import { JOKI_PORTFOLIO } from "@/data/portfolio";
+import { JOKI_SITE_CONFIG, getJokiSiteUrl } from "@/data/site";
+import { JOKI_TESTIMONIALS_SUMMARY } from "@/data/testimonials";
 import {
-  JOKI_SITE_CONFIG,
-  getJokiContactItems,
-  getJokiSiteUrl,
-  getJokiWhatsAppCta,
-  getJokiWhatsAppPhone,
-} from "@/data/site";
-import {
-  JOKI_TESTIMONIALS,
-  JOKI_TESTIMONIALS_SUMMARY,
-} from "@/data/testimonials";
+  getJokiPortfolios,
+  getJokiPricingData,
+  getJokiResolvedSettings,
+  getJokiTestimonials,
+} from "@/lib/cms";
 
 const siteUrl = getJokiSiteUrl();
 
@@ -347,15 +342,21 @@ const HOME_FAQS = [
   },
 ];
 
-export default function JokiHomePage() {
-  const waCta = getJokiWhatsAppCta();
-  const phoneDigits = getJokiWhatsAppPhone();
+export default async function JokiHomePage() {
+  const [settings, portfolios, pricingData, testimonials] = await Promise.all([
+    getJokiResolvedSettings(),
+    getJokiPortfolios(),
+    getJokiPricingData(),
+    getJokiTestimonials(),
+  ]);
+  const waCta = settings.getWaCta();
+  const phoneDigits = settings.phoneDigits;
 
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: JOKI_SITE_CONFIG.legalName,
-    url: siteUrl,
+    name: settings.legalName,
+    url: settings.siteUrl,
     inLanguage: "id-ID",
   };
 
@@ -464,7 +465,7 @@ export default function JokiHomePage() {
         headingTop="Contoh Proyek"
         headingMuted="Skripsi, ML, IoT & Tugas Kuliah"
         subtitle="Beberapa hasil pengerjaan sistem informasi, model AI, mikrokontroler IoT, dan aplikasi mobile."
-        items={JOKI_PORTFOLIO.slice(0, 5)}
+        items={portfolios.slice(0, 5)}
         viewAllLink={{
           label: "Lihat Semua Portofolio",
           href: "/portfolio",
@@ -472,15 +473,16 @@ export default function JokiHomePage() {
       />
 
       <PricingSection
-        headingTop="44 Paket Harga"
+        headingTop={`${pricingData.packages.length} Paket Harga`}
         headingMuted="Mulai Rp 10.000"
         subtitle="Filter berdasarkan kategori layanan untuk melihat estimasi tarif. Klik konsultasi untuk membahas brief Anda via WhatsApp."
-        packages={JOKI_PACKAGES}
+        categories={pricingData.categories}
+        packages={pricingData.packages}
         previewCount={8}
-        brandName={JOKI_SITE_CONFIG.brandName}
+        brandName={settings.brandName}
         whatsappPhone={phoneDigits}
         showAllLink={{
-          label: "Lihat Semua 44 Paket Harga",
+          label: `Lihat Semua ${pricingData.packages.length} Paket Harga`,
           href: "/harga",
         }}
       />
@@ -490,7 +492,7 @@ export default function JokiHomePage() {
         headingMuted="Yang Sudah Terbantu"
         subtitle="Cerita nyata pengguna layanan coding, Machine Learning, IoT, dan skripsi JuruKode Joki."
         summary={JOKI_TESTIMONIALS_SUMMARY}
-        items={JOKI_TESTIMONIALS}
+        items={testimonials}
       />
 
       <FaqAccordion
@@ -504,8 +506,8 @@ export default function JokiHomePage() {
         heading="Kirim Tugas atau Judul Skripsi Anda Sekarang"
         subtitle="Konsultasi 100% gratis tanpa kewajiban order. Ceritakan deadline dan kebutuhan Anda via WhatsApp."
         whatsappPhone={phoneDigits}
-        brandName={JOKI_SITE_CONFIG.brandName}
-        contactItems={getJokiContactItems()}
+        brandName={settings.brandName}
+        contactItems={settings.contactItems}
         serviceOptions={[...JOKI_SITE_CONFIG.serviceOptionsForConsultation]}
       />
     </>

@@ -5,16 +5,9 @@ import {
   TestimonialGrid,
   WhatsAppConsultationSplit,
 } from "@jurukode/ui";
-import {
-  JOKI_SITE_CONFIG,
-  getJokiContactItems,
-  getJokiSiteUrl,
-  getJokiWhatsAppPhone,
-} from "@/data/site";
-import {
-  JOKI_TESTIMONIALS,
-  JOKI_TESTIMONIALS_SUMMARY,
-} from "@/data/testimonials";
+import { JOKI_SITE_CONFIG, getJokiSiteUrl } from "@/data/site";
+import { JOKI_TESTIMONIALS_SUMMARY } from "@/data/testimonials";
+import { getJokiResolvedSettings, getJokiTestimonials } from "@/lib/cms";
 
 const siteUrl = getJokiSiteUrl();
 
@@ -27,12 +20,16 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/testimonials",
 });
 
-export default function JokiTestimonialsPage() {
-  const phoneDigits = getJokiWhatsAppPhone();
+export default async function JokiTestimonialsPage() {
+  const [settings, testimonials] = await Promise.all([
+    getJokiResolvedSettings(),
+    getJokiTestimonials(),
+  ]);
+  const phoneDigits = settings.phoneDigits;
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: "Beranda", url: `${siteUrl}/` },
-    { name: "Testimoni", url: `${siteUrl}/testimonials` },
+    { name: "Beranda", url: `${settings.siteUrl}/` },
+    { name: "Testimoni", url: `${settings.siteUrl}/testimonials` },
   ]);
 
   return (
@@ -59,15 +56,15 @@ export default function JokiTestimonialsPage() {
         headingMuted="Mahasiswa Terbantu"
         subtitle="Rangkuman feedback dari tugas praktikum, tugas besar, hingga sidang skripsi IT."
         summary={JOKI_TESTIMONIALS_SUMMARY}
-        items={JOKI_TESTIMONIALS}
+        items={testimonials}
       />
 
       <WhatsAppConsultationSplit
         heading="Punya Deadline Tugas atau Jadwal Bimbingan?"
         subtitle="Diskusikan kebutuhan Anda secara gratis lewat WhatsApp agar pengerjaan langsung dijadwalkan."
         whatsappPhone={phoneDigits}
-        brandName={JOKI_SITE_CONFIG.brandName}
-        contactItems={getJokiContactItems()}
+        brandName={settings.brandName}
+        contactItems={settings.contactItems}
         serviceOptions={[...JOKI_SITE_CONFIG.serviceOptionsForConsultation]}
       />
     </>

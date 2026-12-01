@@ -10,22 +10,19 @@ import {
   PortfolioDetailView,
   WhatsAppConsultationSplit,
 } from "@jurukode/ui";
+import { toAgencyPortfolioDetailContent } from "@/data/portfolio";
+import { AGENCY_SITE_CONFIG, getAgencySiteUrl } from "@/data/site";
 import {
-  AGENCY_PORTFOLIO,
-  getAgencyPortfolioBySlug,
-  toAgencyPortfolioDetailContent,
-} from "@/data/portfolio";
-import {
-  AGENCY_SITE_CONFIG,
-  getAgencyContactItems,
-  getAgencySiteUrl,
-  getAgencyWhatsAppPhone,
-} from "@/data/site";
+  getAgencyPortfolioItemBySlug,
+  getAgencyPortfolios,
+  getAgencyResolvedSettings,
+} from "@/lib/cms";
 
 const siteUrl = getAgencySiteUrl();
 
-export function generateStaticParams(): Array<{ slug: string }> {
-  return AGENCY_PORTFOLIO.map((item) => ({ slug: item.slug }));
+export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
+  const portfolios = await getAgencyPortfolios();
+  return portfolios.map((item) => ({ slug: item.slug }));
 }
 
 export async function generateMetadata({
@@ -34,7 +31,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const item = getAgencyPortfolioBySlug(slug);
+  const item = await getAgencyPortfolioItemBySlug(slug);
 
   if (!item) {
     return buildPageMetadata({
@@ -67,28 +64,33 @@ export default async function AgencyPortfolioDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const item = getAgencyPortfolioBySlug(slug);
+  const [item, settings] = await Promise.all([
+    getAgencyPortfolioItemBySlug(slug),
+    getAgencyResolvedSettings(),
+  ]);
 
   if (!item) {
     notFound();
   }
 
   const detail = toAgencyPortfolioDetailContent(item);
-  const phoneDigits = getAgencyWhatsAppPhone();
+  const phoneDigits = settings.phoneDigits;
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: "Beranda", url: `${siteUrl}/` },
-    { name: "Portofolio", url: `${siteUrl}/portfolio` },
-    { name: item.title, url: `${siteUrl}/portfolio/${item.slug}` },
+    { name: "Beranda", url: `${settings.siteUrl}/` },
+    { name: "Portofolio", url: `${settings.siteUrl}/portfolio` },
+    { name: item.title, url: `${settings.siteUrl}/portfolio/${item.slug}` },
   ]);
 
   const creativeWorkJsonLd = buildCreativeWorkJsonLd({
     name: item.title,
     description: item.description,
-    url: `${siteUrl}/portfolio/${item.slug}`,
-    creatorName: AGENCY_SITE_CONFIG.legalName,
+    url: `${settings.siteUrl}/portfolio/${item.slug}`,
+    creatorName: settings.legalName,
     datePublished: item.publishedAt,
-    image: `${siteUrl}${item.image.src}`,
+    image: item.image.src.startsWith("http")
+      ? item.image.src
+      : `${settings.siteUrl}${item.image.src}`,
     keywords: [item.categoryLabel, ...item.stack],
   });
 
@@ -98,7 +100,7 @@ export default async function AgencyPortfolioDetailPage({
 
       <PortfolioDetailView
         detail={detail}
-        brandName={AGENCY_SITE_CONFIG.brandName}
+        brandName={settings.brandName}
         whatsappPhone={phoneDigits}
       />
 
@@ -106,8 +108,8 @@ export default async function AgencyPortfolioDetailPage({
         heading="Ingin Membangun Sistem Serupa untuk Bisnis Anda?"
         subtitle="Diskusikan kebutuhan proyek, timeline, dan estimasi arsitektur bersama tim engineer JuruKode via WhatsApp."
         whatsappPhone={phoneDigits}
-        brandName={AGENCY_SITE_CONFIG.brandName}
-        contactItems={getAgencyContactItems()}
+        brandName={settings.brandName}
+        contactItems={settings.contactItems}
         serviceOptions={[...AGENCY_SITE_CONFIG.serviceOptionsForConsultation]}
       />
     </>

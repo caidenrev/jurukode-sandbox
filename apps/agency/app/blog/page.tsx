@@ -1,16 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
-import { getAllBlogPosts, getBlogCategories } from "@jurukode/content";
+import { getBlogCategories } from "@jurukode/content";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@jurukode/seo";
 import { JsonLdScript, WhatsAppConsultationSplit } from "@jurukode/ui";
-import {
-  AGENCY_SITE_CONFIG,
-  getAgencyContactItems,
-  getAgencySiteUrl,
-  getAgencyWhatsAppPhone,
-} from "@/data/site";
-import { getAgencyBlogDir } from "@/lib/blog";
+import { AGENCY_SITE_CONFIG, getAgencySiteUrl } from "@/data/site";
+import { getAgencyBlogPosts, getAgencyResolvedSettings } from "@/lib/cms";
 
 const siteUrl = getAgencySiteUrl();
 
@@ -30,13 +25,16 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default async function BlogIndexPage() {
-  const posts = await getAllBlogPosts(getAgencyBlogDir());
+  const [posts, settings] = await Promise.all([
+    getAgencyBlogPosts(),
+    getAgencyResolvedSettings(),
+  ]);
   const categories = getBlogCategories(posts);
-  const phoneDigits = getAgencyWhatsAppPhone();
+  const phoneDigits = settings.phoneDigits;
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: "Beranda", url: `${siteUrl}/` },
-    { name: "Blog", url: `${siteUrl}/blog` },
+    { name: "Beranda", url: `${settings.siteUrl}/` },
+    { name: "Blog", url: `${settings.siteUrl}/blog` },
   ]);
 
   return (
@@ -129,8 +127,8 @@ export default async function BlogIndexPage() {
         heading="Ingin Konsultasikan Topik di Atas untuk Bisnis Anda?"
         subtitle="Tim engineer kami siap membantu memetakan solusi yang paling tepat guna dan hemat anggaran."
         whatsappPhone={phoneDigits}
-        brandName={AGENCY_SITE_CONFIG.brandName}
-        contactItems={getAgencyContactItems()}
+        brandName={settings.brandName}
+        contactItems={settings.contactItems}
         serviceOptions={[...AGENCY_SITE_CONFIG.serviceOptionsForConsultation]}
       />
     </>

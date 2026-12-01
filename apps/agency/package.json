@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@jurukode/content": "workspace:*",
+    "@jurukode/db": "workspace:*",
     "@jurukode/seo": "workspace:*",
     "@jurukode/ui": "workspace:*",
     "@sneas/telephone": "^1.2.0",

@@ -1,9 +1,11 @@
 import {
   AgencyServiceRouteView,
-  buildAgencyServiceMetadata,
+  generateAgencyServiceMetadata,
 } from "@/components/AgencyServiceRouteView";
 
-export const metadata = buildAgencyServiceMetadata("payment");
+export function generateMetadata() {
+  return generateAgencyServiceMetadata("payment");
+}
 
 export default function JasaIntegrasiPaymentGatewayPage() {
   return <AgencyServiceRouteView serviceKey="payment" />;

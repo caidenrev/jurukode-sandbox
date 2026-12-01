@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "@jurukode/config/theme.css";
+@source "../../../packages/ui/src";
+
+:root {
+  --brand-accent: #145CF2;
+  --brand-accent-hover: #0F4CD1;
+  --background: #F8F9FB;
+  --foreground: #111827;
+}
+
+body {
+  background-color: #F8F9FB;
+  color: #111827;
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}

@@ -10,22 +10,19 @@ import {
   PortfolioDetailView,
   WhatsAppConsultationSplit,
 } from "@jurukode/ui";
+import { toJokiPortfolioDetailContent } from "@/data/portfolio";
+import { JOKI_SITE_CONFIG, getJokiSiteUrl } from "@/data/site";
 import {
-  JOKI_PORTFOLIO,
-  getJokiPortfolioBySlug,
-  toJokiPortfolioDetailContent,
-} from "@/data/portfolio";
-import {
-  JOKI_SITE_CONFIG,
-  getJokiContactItems,
-  getJokiSiteUrl,
-  getJokiWhatsAppPhone,
-} from "@/data/site";
+  getJokiPortfolioItemBySlug,
+  getJokiPortfolios,
+  getJokiResolvedSettings,
+} from "@/lib/cms";
 
 const siteUrl = getJokiSiteUrl();
 
-export function generateStaticParams(): Array<{ slug: string }> {
-  return JOKI_PORTFOLIO.map((item) => ({ slug: item.slug }));
+export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
+  const portfolios = await getJokiPortfolios();
+  return portfolios.map((item) => ({ slug: item.slug }));
 }
 
 export async function generateMetadata({
@@ -34,7 +31,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const item = getJokiPortfolioBySlug(slug);
+  const item = await getJokiPortfolioItemBySlug(slug);
 
   if (!item) {
     return buildPageMetadata({
@@ -67,28 +64,33 @@ export default async function JokiPortfolioDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const item = getJokiPortfolioBySlug(slug);
+  const [item, settings] = await Promise.all([
+    getJokiPortfolioItemBySlug(slug),
+    getJokiResolvedSettings(),
+  ]);
 
   if (!item) {
     notFound();
   }
 
   const detail = toJokiPortfolioDetailContent(item);
-  const phoneDigits = getJokiWhatsAppPhone();
+  const phoneDigits = settings.phoneDigits;
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: "Beranda", url: `${siteUrl}/` },
-    { name: "Portofolio", url: `${siteUrl}/portfolio` },
-    { name: item.title, url: `${siteUrl}/portfolio/${item.slug}` },
+    { name: "Beranda", url: `${settings.siteUrl}/` },
+    { name: "Portofolio", url: `${settings.siteUrl}/portfolio` },
+    { name: item.title, url: `${settings.siteUrl}/portfolio/${item.slug}` },
   ]);
 
   const creativeWorkJsonLd = buildCreativeWorkJsonLd({
     name: item.title,
     description: item.description,
-    url: `${siteUrl}/portfolio/${item.slug}`,
-    creatorName: JOKI_SITE_CONFIG.legalName,
+    url: `${settings.siteUrl}/portfolio/${item.slug}`,
+    creatorName: settings.legalName,
     datePublished: item.publishedAt,
-    image: `${siteUrl}${item.image.src}`,
+    image: item.image.src.startsWith("http")
+      ? item.image.src
+      : `${settings.siteUrl}${item.image.src}`,
     keywords: [item.categoryLabel, ...item.stack],
   });
 
@@ -98,7 +100,7 @@ export default async function JokiPortfolioDetailPage({
 
       <PortfolioDetailView
         detail={detail}
-        brandName={JOKI_SITE_CONFIG.brandName}
+        brandName={settings.brandName}
         whatsappPhone={phoneDigits}
       />
 
@@ -106,8 +108,8 @@ export default async function JokiPortfolioDetailPage({
         heading="Butuh Bantuan Proyek atau Skripsi Seperti Ini?"
         subtitle="Kirim judul, modul praktikum, atau ketentuan tugas Anda lewat WhatsApp—konsultasi dan estimasi biaya 100% gratis."
         whatsappPhone={phoneDigits}
-        brandName={JOKI_SITE_CONFIG.brandName}
-        contactItems={getJokiContactItems()}
+        brandName={settings.brandName}
+        contactItems={settings.contactItems}
         serviceOptions={[...JOKI_SITE_CONFIG.serviceOptionsForConsultation]}
       />
     </>

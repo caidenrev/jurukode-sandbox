@@ -4,13 +4,8 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@jurukode/seo";
 import { JsonLdScript, WhatsAppConsultationSplit } from "@jurukode/ui";
-import { AGENCY_PORTFOLIO } from "@/data/portfolio";
-import {
-  AGENCY_SITE_CONFIG,
-  getAgencyContactItems,
-  getAgencySiteUrl,
-  getAgencyWhatsAppPhone,
-} from "@/data/site";
+import { AGENCY_SITE_CONFIG, getAgencySiteUrl } from "@/data/site";
+import { getAgencyPortfolios, getAgencyResolvedSettings } from "@/lib/cms";
 
 const siteUrl = getAgencySiteUrl();
 
@@ -31,12 +26,16 @@ export const metadata: Metadata = buildPageMetadata({
 
 const SEGMENTS = ["Korporasi", "UMKM", "Pemerintah", "Agensi"] as const;
 
-export default function PortfolioPage() {
-  const phoneDigits = getAgencyWhatsAppPhone();
+export default async function PortfolioPage() {
+  const [settings, portfolios] = await Promise.all([
+    getAgencyResolvedSettings(),
+    getAgencyPortfolios(),
+  ]);
+  const phoneDigits = settings.phoneDigits;
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: "Beranda", url: `${siteUrl}/` },
-    { name: "Portofolio", url: `${siteUrl}/portfolio` },
+    { name: "Beranda", url: `${settings.siteUrl}/` },
+    { name: "Portofolio", url: `${settings.siteUrl}/portfolio` },
   ]);
 
   return (
@@ -72,7 +71,7 @@ export default function PortfolioPage() {
 
       <section className="w-full bg-white py-20">
         <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 px-6 md:grid-cols-2 lg:px-10">
-          {AGENCY_PORTFOLIO.map((item) => (
+          {portfolios.map((item) => (
             <article
               key={item.id}
               id={item.id}
@@ -158,8 +157,8 @@ export default function PortfolioPage() {
         heading="Ingin Membangun Sistem Serupa untuk Perusahaan Anda?"
         subtitle="Diskusikan kebutuhan proyek Anda bersama tim engineer kami secara gratis via WhatsApp."
         whatsappPhone={phoneDigits}
-        brandName={AGENCY_SITE_CONFIG.brandName}
-        contactItems={getAgencyContactItems()}
+        brandName={settings.brandName}
+        contactItems={settings.contactItems}
         serviceOptions={[...AGENCY_SITE_CONFIG.serviceOptionsForConsultation]}
       />
     </>

@@ -3,25 +3,23 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
-import { getAllBlogPosts, getBlogPostBySlug } from "@jurukode/content";
 import {
   buildArticleJsonLd,
   buildBreadcrumbJsonLd,
   buildPageMetadata,
 } from "@jurukode/seo";
 import { JsonLdScript, WhatsAppConsultationSplit } from "@jurukode/ui";
+import { JOKI_SITE_CONFIG, getJokiSiteUrl } from "@/data/site";
 import {
-  JOKI_SITE_CONFIG,
-  getJokiContactItems,
-  getJokiSiteUrl,
-  getJokiWhatsAppPhone,
-} from "@/data/site";
-import { getJokiBlogDir } from "@/lib/blog";
+  getJokiBlogPost,
+  getJokiBlogPosts,
+  getJokiResolvedSettings,
+} from "@/lib/cms";
 
 const siteUrl = getJokiSiteUrl();
 
 export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
-  const posts = await getAllBlogPosts(getJokiBlogDir());
+  const posts = await getJokiBlogPosts();
   return posts.map((post) => ({ slug: post.slug }));
 }
 
@@ -31,7 +29,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getBlogPostBySlug(getJokiBlogDir(), slug);
+  const post = await getJokiBlogPost(slug);
   if (!post) {
     return buildPageMetadata({
       siteUrl,
@@ -59,27 +57,30 @@ export default async function JokiBlogDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = await getBlogPostBySlug(getJokiBlogDir(), slug);
+  const [post, settings] = await Promise.all([
+    getJokiBlogPost(slug),
+    getJokiResolvedSettings(),
+  ]);
 
   if (!post) {
     notFound();
   }
 
-  const phoneDigits = getJokiWhatsAppPhone();
+  const phoneDigits = settings.phoneDigits;
 
   const articleJsonLd = buildArticleJsonLd({
     title: post.title,
     description: post.description,
-    url: `${siteUrl}/blog/${post.slug}`,
+    url: `${settings.siteUrl}/blog/${post.slug}`,
     publishedAt: post.publishedAt,
-    authorName: post.author || JOKI_SITE_CONFIG.legalName,
-    publisherName: JOKI_SITE_CONFIG.legalName,
+    authorName: post.author || settings.legalName,
+    publisherName: settings.legalName,
   });
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: "Beranda", url: `${siteUrl}/` },
-    { name: "Blog", url: `${siteUrl}/blog` },
-    { name: post.title, url: `${siteUrl}/blog/${post.slug}` },
+    { name: "Beranda", url: `${settings.siteUrl}/` },
+    { name: "Blog", url: `${settings.siteUrl}/blog` },
+    { name: post.title, url: `${settings.siteUrl}/blog/${post.slug}` },
   ]);
 
   return (
@@ -135,8 +136,8 @@ export default async function JokiBlogDetailPage({
         heading="Butuh Pendampingan Proyek atau Skripsi IT?"
         subtitle="Diskusikan topik atau kendala coding Anda secara gratis bersama tim JuruKode Joki melalui WhatsApp."
         whatsappPhone={phoneDigits}
-        brandName={JOKI_SITE_CONFIG.brandName}
-        contactItems={getJokiContactItems()}
+        brandName={settings.brandName}
+        contactItems={settings.contactItems}
         serviceOptions={[...JOKI_SITE_CONFIG.serviceOptionsForConsultation]}
       />
     </>

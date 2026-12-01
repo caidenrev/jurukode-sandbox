@@ -5,16 +5,9 @@ import {
   TestimonialGrid,
   WhatsAppConsultationSplit,
 } from "@jurukode/ui";
-import {
-  AGENCY_SITE_CONFIG,
-  getAgencyContactItems,
-  getAgencySiteUrl,
-  getAgencyWhatsAppPhone,
-} from "@/data/site";
-import {
-  AGENCY_TESTIMONIALS,
-  AGENCY_TESTIMONIALS_SUMMARY,
-} from "@/data/testimonials";
+import { AGENCY_SITE_CONFIG, getAgencySiteUrl } from "@/data/site";
+import { AGENCY_TESTIMONIALS_SUMMARY } from "@/data/testimonials";
+import { getAgencyResolvedSettings, getAgencyTestimonials } from "@/lib/cms";
 
 const siteUrl = getAgencySiteUrl();
 
@@ -27,12 +20,16 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/testimonials",
 });
 
-export default function TestimonialsPage() {
-  const phoneDigits = getAgencyWhatsAppPhone();
+export default async function TestimonialsPage() {
+  const [settings, testimonials] = await Promise.all([
+    getAgencyResolvedSettings(),
+    getAgencyTestimonials(),
+  ]);
+  const phoneDigits = settings.phoneDigits;
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: "Beranda", url: `${siteUrl}/` },
-    { name: "Testimoni", url: `${siteUrl}/testimonials` },
+    { name: "Beranda", url: `${settings.siteUrl}/` },
+    { name: "Testimoni", url: `${settings.siteUrl}/testimonials` },
   ]);
 
   return (
@@ -59,15 +56,15 @@ export default function TestimonialsPage() {
         headingMuted="Klien Bisnis Terverifikasi"
         subtitle="Rangkuman evaluasi pasca-serah terima proyek pengembangan sistem."
         summary={AGENCY_TESTIMONIALS_SUMMARY}
-        items={AGENCY_TESTIMONIALS}
+        items={testimonials}
       />
 
       <WhatsAppConsultationSplit
         heading="Siap Memulai Proyek Digitalisasi Berikutnya?"
         subtitle="Hubungi kami via WhatsApp untuk sesi konsultasi gratis mengenai ruang lingkup dan estimasi pengerjaan."
         whatsappPhone={phoneDigits}
-        brandName={AGENCY_SITE_CONFIG.brandName}
-        contactItems={getAgencyContactItems()}
+        brandName={settings.brandName}
+        contactItems={settings.contactItems}
         serviceOptions={[...AGENCY_SITE_CONFIG.serviceOptionsForConsultation]}
       />
     </>

@@ -1,9 +1,11 @@
 import {
   AgencyServiceRouteView,
-  buildAgencyServiceMetadata,
+  generateAgencyServiceMetadata,
 } from "@/components/AgencyServiceRouteView";
 
-export const metadata = buildAgencyServiceMetadata("ai");
+export function generateMetadata() {
+  return generateAgencyServiceMetadata("ai");
+}
 
 export default function JasaAiPage() {
   return <AgencyServiceRouteView serviceKey="ai" />;

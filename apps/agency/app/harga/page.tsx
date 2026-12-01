@@ -5,13 +5,8 @@ import {
   PricingSection,
   WhatsAppConsultationSplit,
 } from "@jurukode/ui";
-import { AGENCY_PACKAGES, AGENCY_PRICING_CATEGORIES } from "@/data/pricing";
-import {
-  AGENCY_SITE_CONFIG,
-  getAgencyContactItems,
-  getAgencySiteUrl,
-  getAgencyWhatsAppPhone,
-} from "@/data/site";
+import { AGENCY_SITE_CONFIG, getAgencySiteUrl } from "@/data/site";
+import { getAgencyPricingData, getAgencyResolvedSettings } from "@/lib/cms";
 
 const siteUrl = getAgencySiteUrl();
 
@@ -30,14 +25,18 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-export default function HargaPage() {
-  const phoneDigits = getAgencyWhatsAppPhone();
+export default async function HargaPage() {
+  const [settings, { categories, packages }] = await Promise.all([
+    getAgencyResolvedSettings(),
+    getAgencyPricingData(),
+  ]);
+  const phoneDigits = settings.phoneDigits;
 
   const offerCatalogJsonLd = buildOfferCatalogJsonLd({
     name: "Katalog Layanan & Harga JuruKode Technology",
-    providerName: AGENCY_SITE_CONFIG.legalName,
-    url: `${siteUrl}/harga`,
-    offers: AGENCY_PACKAGES.map((pkg) => ({
+    providerName: settings.legalName,
+    url: `${settings.siteUrl}/harga`,
+    offers: packages.map((pkg) => ({
       name: pkg.name,
       price: pkg.price,
       category: pkg.category,
@@ -45,8 +44,8 @@ export default function HargaPage() {
   });
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: "Beranda", url: `${siteUrl}/` },
-    { name: "Harga", url: `${siteUrl}/harga` },
+    { name: "Beranda", url: `${settings.siteUrl}/` },
+    { name: "Harga", url: `${settings.siteUrl}/harga` },
   ]);
 
   return (
@@ -71,13 +70,13 @@ export default function HargaPage() {
 
       <PricingSection
         id="katalog-harga"
-        headingTop="17 Paket Layanan"
-        headingMuted="Dalam 7 Kategori"
+        headingTop={`${packages.length} Paket Layanan`}
+        headingMuted={`Dalam ${categories.length} Kategori`}
         subtitle="Gunakan tab kategori untuk memfilter paket yang sesuai dengan kebutuhan bisnis Anda."
-        categories={[...AGENCY_PRICING_CATEGORIES]}
-        packages={AGENCY_PACKAGES}
+        categories={categories}
+        packages={packages}
         pageSize={8}
-        brandName={AGENCY_SITE_CONFIG.brandName}
+        brandName={settings.brandName}
         whatsappPhone={phoneDigits}
       />
 
@@ -85,8 +84,8 @@ export default function HargaPage() {
         heading="Butuh Penawaran Custom atau Gabungan Modul?"
         subtitle="Kirimkan ringkasan kebutuhan proyek Anda agar tim kami menyusun proposal ruang lingkup dan estimasi biaya yang tepat."
         whatsappPhone={phoneDigits}
-        brandName={AGENCY_SITE_CONFIG.brandName}
-        contactItems={getAgencyContactItems()}
+        brandName={settings.brandName}
+        contactItems={settings.contactItems}
         serviceOptions={[...AGENCY_SITE_CONFIG.serviceOptionsForConsultation]}
       />
     </>

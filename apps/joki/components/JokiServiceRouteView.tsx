@@ -6,19 +6,15 @@ import {
   buildServiceJsonLd,
 } from "@jurukode/seo";
 import { JsonLdScript, ServicePageTemplate } from "@jurukode/ui";
-import { getJokiPackagesByCategories } from "@/data/pricing";
 import { JOKI_SERVICES, type JokiServiceKey } from "@/data/services";
+import { JOKI_SITE_CONFIG, getJokiSiteUrl } from "@/data/site";
+import { JOKI_TESTIMONIALS_SUMMARY } from "@/data/testimonials";
 import {
-  JOKI_SITE_CONFIG,
-  getJokiContactItems,
-  getJokiSiteUrl,
-  getJokiWhatsAppCta,
-  getJokiWhatsAppPhone,
-} from "@/data/site";
-import {
-  JOKI_TESTIMONIALS,
-  JOKI_TESTIMONIALS_SUMMARY,
-} from "@/data/testimonials";
+  getJokiPricingPackagesByCategories,
+  getJokiResolvedSettings,
+  getJokiServiceByKey,
+  getJokiTestimonials,
+} from "@/lib/cms";
 
 export function buildJokiServiceMetadata(key: JokiServiceKey): Metadata {
   const service = JOKI_SERVICES[key];
@@ -34,24 +30,48 @@ export function buildJokiServiceMetadata(key: JokiServiceKey): Metadata {
   });
 }
 
-export function JokiServiceRouteView({
+export async function generateJokiServiceMetadata(
+  key: JokiServiceKey,
+): Promise<Metadata> {
+  const [service, settings] = await Promise.all([
+    getJokiServiceByKey(key),
+    getJokiResolvedSettings(),
+  ]);
+
+  return buildPageMetadata({
+    siteUrl: settings.siteUrl,
+    siteName: settings.brandName,
+    title: service.seoTitle,
+    description: service.seoDescription,
+    path: service.slug,
+    keywords: service.keywords,
+  });
+}
+
+export async function JokiServiceRouteView({
   serviceKey,
 }: {
   serviceKey: JokiServiceKey;
 }) {
-  const service = JOKI_SERVICES[serviceKey];
-  const siteUrl = getJokiSiteUrl();
-  const phoneDigits = getJokiWhatsAppPhone();
-  const waCta = getJokiWhatsAppCta(
-    `Halo JuruKode Joki, saya ingin konsultasi gratis mengenai layanan "${service.name}".`,
+  const [service, settings, testimonials] = await Promise.all([
+    getJokiServiceByKey(serviceKey),
+    getJokiResolvedSettings(),
+    getJokiTestimonials(),
+  ]);
+  const siteUrl = settings.siteUrl;
+  const phoneDigits = settings.phoneDigits;
+  const waCta = settings.getWaCta(
+    `Halo ${settings.brandName}, saya ingin konsultasi gratis mengenai layanan "${service.name}".`,
   );
 
-  const packages = getJokiPackagesByCategories(service.pricingCategories);
+  const packages = await getJokiPricingPackagesByCategories(
+    service.pricingCategories,
+  );
 
   const serviceJsonLd = buildServiceJsonLd({
     name: service.name,
     description: service.seoDescription,
-    providerName: JOKI_SITE_CONFIG.legalName,
+    providerName: settings.legalName,
     providerUrl: siteUrl,
     url: `${siteUrl}${service.slug}`,
     minPrice: service.minPrice,
@@ -111,7 +131,7 @@ export function JokiServiceRouteView({
           categories: service.pricingCategories,
           packages,
           initialCategory: service.pricingCategories[0],
-          brandName: JOKI_SITE_CONFIG.brandName,
+          brandName: settings.brandName,
           whatsappPhone: phoneDigits,
         }}
         testimonials={{
@@ -120,7 +140,7 @@ export function JokiServiceRouteView({
           subtitle:
             "Pengalaman nyata teman-teman kampus setelah terbantu menyelesaikan tugas, proyek, dan skripsi IT.",
           summary: JOKI_TESTIMONIALS_SUMMARY,
-          items: JOKI_TESTIMONIALS,
+          items: testimonials,
         }}
         faqs={{
           headingTop: "Pertanyaan Umum",
@@ -133,8 +153,8 @@ export function JokiServiceRouteView({
           subtitle:
             "Kirimkan deskripsi tugas, modul praktikum, atau judul skripsi Anda via WhatsApp—kami balas cepat dengan estimasi paket terbaik.",
           whatsappPhone: phoneDigits,
-          brandName: JOKI_SITE_CONFIG.brandName,
-          contactItems: getJokiContactItems(),
+          brandName: settings.brandName,
+          contactItems: settings.contactItems,
           serviceOptions: [...JOKI_SITE_CONFIG.serviceOptionsForConsultation],
         }}
       />

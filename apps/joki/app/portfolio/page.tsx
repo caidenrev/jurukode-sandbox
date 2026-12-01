@@ -4,13 +4,8 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@jurukode/seo";
 import { JsonLdScript, WhatsAppConsultationSplit } from "@jurukode/ui";
-import { JOKI_PORTFOLIO } from "@/data/portfolio";
-import {
-  JOKI_SITE_CONFIG,
-  getJokiContactItems,
-  getJokiSiteUrl,
-  getJokiWhatsAppPhone,
-} from "@/data/site";
+import { JOKI_SITE_CONFIG, getJokiSiteUrl } from "@/data/site";
+import { getJokiPortfolios, getJokiResolvedSettings } from "@/lib/cms";
 
 const siteUrl = getJokiSiteUrl();
 
@@ -37,12 +32,16 @@ const SEGMENTS = [
   "Tugas Kuliah",
 ] as const;
 
-export default function JokiPortfolioPage() {
-  const phoneDigits = getJokiWhatsAppPhone();
+export default async function JokiPortfolioPage() {
+  const [settings, portfolios] = await Promise.all([
+    getJokiResolvedSettings(),
+    getJokiPortfolios(),
+  ]);
+  const phoneDigits = settings.phoneDigits;
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: "Beranda", url: `${siteUrl}/` },
-    { name: "Portofolio", url: `${siteUrl}/portfolio` },
+    { name: "Beranda", url: `${settings.siteUrl}/` },
+    { name: "Portofolio", url: `${settings.siteUrl}/portfolio` },
   ]);
 
   return (
@@ -78,7 +77,7 @@ export default function JokiPortfolioPage() {
 
       <section className="w-full bg-white py-20">
         <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 px-6 md:grid-cols-2 lg:px-10">
-          {JOKI_PORTFOLIO.map((item) => (
+          {portfolios.map((item) => (
             <article
               key={item.id}
               id={item.id}
@@ -164,8 +163,8 @@ export default function JokiPortfolioPage() {
         heading="Ingin Proyek Tugas atau Skripsi Seperti di Atas?"
         subtitle="Kirimkan judul atau deskripsi kebutuhan Anda via WhatsApp untuk konsultasi gratis dan estimasi paket terbaik."
         whatsappPhone={phoneDigits}
-        brandName={JOKI_SITE_CONFIG.brandName}
-        contactItems={getJokiContactItems()}
+        brandName={settings.brandName}
+        contactItems={settings.contactItems}
         serviceOptions={[...JOKI_SITE_CONFIG.serviceOptionsForConsultation]}
       />
     </>

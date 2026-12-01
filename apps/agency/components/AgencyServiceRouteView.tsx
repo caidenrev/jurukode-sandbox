@@ -20,19 +20,15 @@ const HERO_SHOWCASE_VARIANT: Record<AgencyServiceKey, ServiceShowcaseVariant> = 
   uiux: "uiux",
   payment: "api",
 };
-import { getPackagesByCategories } from "@/data/pricing";
 import { AGENCY_SERVICES, type AgencyServiceKey } from "@/data/services";
+import { AGENCY_SITE_CONFIG, getAgencySiteUrl } from "@/data/site";
+import { AGENCY_TESTIMONIALS_SUMMARY } from "@/data/testimonials";
 import {
-  AGENCY_SITE_CONFIG,
-  getAgencyContactItems,
-  getAgencySiteUrl,
-  getAgencyWhatsAppCta,
-  getAgencyWhatsAppPhone,
-} from "@/data/site";
-import {
-  AGENCY_TESTIMONIALS,
-  AGENCY_TESTIMONIALS_SUMMARY,
-} from "@/data/testimonials";
+  getAgencyPricingPackagesByCategories,
+  getAgencyResolvedSettings,
+  getAgencyServiceByKey,
+  getAgencyTestimonials,
+} from "@/lib/cms";
 
 export function buildAgencyServiceMetadata(key: AgencyServiceKey): Metadata {
   const service = AGENCY_SERVICES[key];
@@ -48,24 +44,48 @@ export function buildAgencyServiceMetadata(key: AgencyServiceKey): Metadata {
   });
 }
 
-export function AgencyServiceRouteView({
+export async function generateAgencyServiceMetadata(
+  key: AgencyServiceKey,
+): Promise<Metadata> {
+  const [service, settings] = await Promise.all([
+    getAgencyServiceByKey(key),
+    getAgencyResolvedSettings(),
+  ]);
+
+  return buildPageMetadata({
+    siteUrl: settings.siteUrl,
+    siteName: settings.brandName,
+    title: service.seoTitle,
+    description: service.seoDescription,
+    path: service.slug,
+    keywords: service.keywords,
+  });
+}
+
+export async function AgencyServiceRouteView({
   serviceKey,
 }: {
   serviceKey: AgencyServiceKey;
 }) {
-  const service = AGENCY_SERVICES[serviceKey];
-  const siteUrl = getAgencySiteUrl();
-  const phoneDigits = getAgencyWhatsAppPhone();
-  const waCta = getAgencyWhatsAppCta(
-    `Halo JuruKode, saya ingin konsultasi gratis mengenai layanan "${service.name}".`,
+  const [service, settings, testimonials] = await Promise.all([
+    getAgencyServiceByKey(serviceKey),
+    getAgencyResolvedSettings(),
+    getAgencyTestimonials(),
+  ]);
+  const siteUrl = settings.siteUrl;
+  const phoneDigits = settings.phoneDigits;
+  const waCta = settings.getWaCta(
+    `Halo ${settings.brandName}, saya ingin konsultasi gratis mengenai layanan "${service.name}".`,
   );
 
-  const packages = getPackagesByCategories(service.pricingCategories);
+  const packages = await getAgencyPricingPackagesByCategories(
+    service.pricingCategories,
+  );
 
   const serviceJsonLd = buildServiceJsonLd({
     name: service.name,
     description: service.seoDescription,
-    providerName: AGENCY_SITE_CONFIG.legalName,
+    providerName: settings.legalName,
     providerUrl: siteUrl,
     url: `${siteUrl}${service.slug}`,
     minPrice: service.minPrice,
@@ -141,7 +161,7 @@ export function AgencyServiceRouteView({
           categories: service.pricingCategories,
           packages,
           initialCategory: service.pricingCategories[0],
-          brandName: AGENCY_SITE_CONFIG.brandName,
+          brandName: settings.brandName,
           whatsappPhone: phoneDigits,
         }}
         testimonials={{
@@ -150,7 +170,7 @@ export function AgencyServiceRouteView({
           subtitle:
             "Umpan balik nyata dari tim manajemen dan operasional perusahaan.",
           summary: AGENCY_TESTIMONIALS_SUMMARY,
-          items: AGENCY_TESTIMONIALS,
+          items: testimonials,
         }}
         faqs={{
           headingTop: "Pertanyaan Teknis",
@@ -163,8 +183,8 @@ export function AgencyServiceRouteView({
           subtitle:
             "Kirimkan gambaran kebutuhan bisnis Anda dan tim engineer kami akan membalas dengan estimasi solusi via WhatsApp.",
           whatsappPhone: phoneDigits,
-          brandName: AGENCY_SITE_CONFIG.brandName,
-          contactItems: getAgencyContactItems(),
+          brandName: settings.brandName,
+          contactItems: settings.contactItems,
           serviceOptions: [...AGENCY_SITE_CONFIG.serviceOptionsForConsultation],
         }}
       />

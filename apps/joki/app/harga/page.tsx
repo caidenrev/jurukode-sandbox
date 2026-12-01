@@ -9,13 +9,8 @@ import {
   PricingSection,
   WhatsAppConsultationSplit,
 } from "@jurukode/ui";
-import { JOKI_PACKAGES, JOKI_PRICING_CATEGORIES } from "@/data/pricing";
-import {
-  JOKI_SITE_CONFIG,
-  getJokiContactItems,
-  getJokiSiteUrl,
-  getJokiWhatsAppPhone,
-} from "@/data/site";
+import { JOKI_SITE_CONFIG, getJokiSiteUrl } from "@/data/site";
+import { getJokiPricingData, getJokiResolvedSettings } from "@/lib/cms";
 
 const siteUrl = getJokiSiteUrl();
 
@@ -34,14 +29,18 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-export default function JokiHargaPage() {
-  const phoneDigits = getJokiWhatsAppPhone();
+export default async function JokiHargaPage() {
+  const [settings, { categories, packages }] = await Promise.all([
+    getJokiResolvedSettings(),
+    getJokiPricingData(),
+  ]);
+  const phoneDigits = settings.phoneDigits;
 
   const offerCatalogJsonLd = buildOfferCatalogJsonLd({
-    name: "Katalog 44 Paket Harga JuruKode Joki",
-    providerName: JOKI_SITE_CONFIG.legalName,
-    url: `${siteUrl}/harga`,
-    offers: JOKI_PACKAGES.map((pkg) => ({
+    name: `Katalog ${packages.length} Paket Harga JuruKode Joki`,
+    providerName: settings.legalName,
+    url: `${settings.siteUrl}/harga`,
+    offers: packages.map((pkg) => ({
       name: pkg.name,
       price: pkg.price,
       category: pkg.category,
@@ -49,8 +48,8 @@ export default function JokiHargaPage() {
   });
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: "Beranda", url: `${siteUrl}/` },
-    { name: "Harga", url: `${siteUrl}/harga` },
+    { name: "Beranda", url: `${settings.siteUrl}/` },
+    { name: "Harga", url: `${settings.siteUrl}/harga` },
   ]);
 
   return (
@@ -63,7 +62,7 @@ export default function JokiHargaPage() {
             Harga Transparan Ramah Mahasiswa
           </p>
           <h1 className="mt-3 max-w-[760px] text-[40px] leading-[1.1] font-normal tracking-[-0.03em] text-[#111827] sm:text-[48px]">
-            Daftar 44 Paket Harga Joki Tugas IT, Coding &amp; Skripsi
+            Daftar {packages.length} Paket Harga Joki Tugas IT, Coding &amp; Skripsi
           </h1>
           <p className="mt-4 max-w-[640px] text-[14px] leading-[1.65] text-[#6B7280]">
             Mulai dari Rp 10.000 untuk fix bug cepat hingga pendampingan Skripsi
@@ -75,13 +74,13 @@ export default function JokiHargaPage() {
 
       <PricingSection
         id="katalog-harga"
-        headingTop="44 Paket Lengkap"
-        headingMuted="Dalam 10+1 Kategori"
+        headingTop={`${packages.length} Paket Lengkap`}
+        headingMuted={`Dalam ${categories.length} Kategori`}
         subtitle="Pilih tab kategori untuk memfilter paket yang sesuai dengan tugas atau skripsi Anda."
-        categories={[...JOKI_PRICING_CATEGORIES]}
-        packages={JOKI_PACKAGES}
+        categories={categories}
+        packages={packages}
         pageSize={8}
-        brandName={JOKI_SITE_CONFIG.brandName}
+        brandName={settings.brandName}
         whatsappPhone={phoneDigits}
       />
 
@@ -89,8 +88,8 @@ export default function JokiHargaPage() {
         heading="Bingung Pilih Paket yang Paling Hemat?"
         subtitle="Kirimkan soal tugas, modul praktikum, atau judul skripsi Anda via WhatsApp agar kami bantu pilihkan paket terbaik."
         whatsappPhone={phoneDigits}
-        brandName={JOKI_SITE_CONFIG.brandName}
-        contactItems={getJokiContactItems()}
+        brandName={settings.brandName}
+        contactItems={settings.contactItems}
         serviceOptions={[...JOKI_SITE_CONFIG.serviceOptionsForConsultation]}
       />
     </>

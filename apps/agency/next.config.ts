@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@jurukode/ui", "@jurukode/seo", "@jurukode/content"],
+  transpilePackages: ["@jurukode/ui", "@jurukode/seo", "@jurukode/content", "@jurukode/db"],
   images: {
     unoptimized: true,
   },

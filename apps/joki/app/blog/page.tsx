@@ -1,16 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
-import { getAllBlogPosts, getBlogCategories } from "@jurukode/content";
+import { getBlogCategories } from "@jurukode/content";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@jurukode/seo";
 import { JsonLdScript, WhatsAppConsultationSplit } from "@jurukode/ui";
-import {
-  JOKI_SITE_CONFIG,
-  getJokiContactItems,
-  getJokiSiteUrl,
-  getJokiWhatsAppPhone,
-} from "@/data/site";
-import { getJokiBlogDir } from "@/lib/blog";
+import { JOKI_SITE_CONFIG, getJokiSiteUrl } from "@/data/site";
+import { getJokiBlogPosts, getJokiResolvedSettings } from "@/lib/cms";
 
 const siteUrl = getJokiSiteUrl();
 
@@ -30,13 +25,16 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default async function JokiBlogIndexPage() {
-  const posts = await getAllBlogPosts(getJokiBlogDir());
+  const [posts, settings] = await Promise.all([
+    getJokiBlogPosts(),
+    getJokiResolvedSettings(),
+  ]);
   const categories = getBlogCategories(posts);
-  const phoneDigits = getJokiWhatsAppPhone();
+  const phoneDigits = settings.phoneDigits;
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: "Beranda", url: `${siteUrl}/` },
-    { name: "Blog", url: `${siteUrl}/blog` },
+    { name: "Beranda", url: `${settings.siteUrl}/` },
+    { name: "Blog", url: `${settings.siteUrl}/blog` },
   ]);
 
   return (
@@ -130,8 +128,8 @@ export default async function JokiBlogIndexPage() {
         heading="Butuh Bantuan Eksekusi Proyek atau Skripsi Anda?"
         subtitle="Konsultasikan topik penelitian atau tugas pemrograman Anda secara gratis via WhatsApp."
         whatsappPhone={phoneDigits}
-        brandName={JOKI_SITE_CONFIG.brandName}
-        contactItems={getJokiContactItems()}
+        brandName={settings.brandName}
+        contactItems={settings.contactItems}
         serviceOptions={[...JOKI_SITE_CONFIG.serviceOptionsForConsultation]}
       />
     </>

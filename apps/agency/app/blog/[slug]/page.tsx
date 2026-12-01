@@ -3,25 +3,23 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
-import { getAllBlogPosts, getBlogPostBySlug } from "@jurukode/content";
 import {
   buildArticleJsonLd,
   buildBreadcrumbJsonLd,
   buildPageMetadata,
 } from "@jurukode/seo";
 import { JsonLdScript, WhatsAppConsultationSplit } from "@jurukode/ui";
+import { AGENCY_SITE_CONFIG, getAgencySiteUrl } from "@/data/site";
 import {
-  AGENCY_SITE_CONFIG,
-  getAgencyContactItems,
-  getAgencySiteUrl,
-  getAgencyWhatsAppPhone,
-} from "@/data/site";
-import { getAgencyBlogDir } from "@/lib/blog";
+  getAgencyBlogPost,
+  getAgencyBlogPosts,
+  getAgencyResolvedSettings,
+} from "@/lib/cms";
 
 const siteUrl = getAgencySiteUrl();
 
 export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
-  const posts = await getAllBlogPosts(getAgencyBlogDir());
+  const posts = await getAgencyBlogPosts();
   return posts.map((post) => ({ slug: post.slug }));
 }
 
@@ -31,7 +29,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getBlogPostBySlug(getAgencyBlogDir(), slug);
+  const post = await getAgencyBlogPost(slug);
   if (!post) {
     return buildPageMetadata({
       siteUrl,
@@ -59,27 +57,30 @@ export default async function BlogDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = await getBlogPostBySlug(getAgencyBlogDir(), slug);
+  const [post, settings] = await Promise.all([
+    getAgencyBlogPost(slug),
+    getAgencyResolvedSettings(),
+  ]);
 
   if (!post) {
     notFound();
   }
 
-  const phoneDigits = getAgencyWhatsAppPhone();
+  const phoneDigits = settings.phoneDigits;
 
   const articleJsonLd = buildArticleJsonLd({
     title: post.title,
     description: post.description,
-    url: `${siteUrl}/blog/${post.slug}`,
+    url: `${settings.siteUrl}/blog/${post.slug}`,
     publishedAt: post.publishedAt,
-    authorName: post.author || AGENCY_SITE_CONFIG.legalName,
-    publisherName: AGENCY_SITE_CONFIG.legalName,
+    authorName: post.author || settings.legalName,
+    publisherName: settings.legalName,
   });
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: "Beranda", url: `${siteUrl}/` },
-    { name: "Blog", url: `${siteUrl}/blog` },
-    { name: post.title, url: `${siteUrl}/blog/${post.slug}` },
+    { name: "Beranda", url: `${settings.siteUrl}/` },
+    { name: "Blog", url: `${settings.siteUrl}/blog` },
+    { name: post.title, url: `${settings.siteUrl}/blog/${post.slug}` },
   ]);
 
   return (
@@ -135,8 +136,8 @@ export default async function BlogDetailPage({
         heading="Butuh Implementasi Sistem Seperti di Artikel Ini?"
         subtitle="Konsultasikan kebutuhan bisnis Anda secara gratis dengan tim engineer JuruKode melalui WhatsApp."
         whatsappPhone={phoneDigits}
-        brandName={AGENCY_SITE_CONFIG.brandName}
-        contactItems={getAgencyContactItems()}
+        brandName={settings.brandName}
+        contactItems={settings.contactItems}
         serviceOptions={[...AGENCY_SITE_CONFIG.serviceOptionsForConsultation]}
       />
     </>

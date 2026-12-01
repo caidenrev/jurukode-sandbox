@@ -31,19 +31,14 @@ import {
 } from "@jurukode/ui";
 import { CleanCodeComparisonToggle } from "@/components/ServiceInteractiveDemos";
 import { ServiceShowcaseVisuals } from "@/components/ServiceShowcaseVisuals";
-import { AGENCY_PACKAGES } from "@/data/pricing";
-import { AGENCY_PORTFOLIO } from "@/data/portfolio";
+import { AGENCY_SITE_CONFIG, getAgencySiteUrl } from "@/data/site";
+import { AGENCY_TESTIMONIALS_SUMMARY } from "@/data/testimonials";
 import {
-  AGENCY_SITE_CONFIG,
-  getAgencyContactItems,
-  getAgencySiteUrl,
-  getAgencyWhatsAppCta,
-  getAgencyWhatsAppPhone,
-} from "@/data/site";
-import {
-  AGENCY_TESTIMONIALS,
-  AGENCY_TESTIMONIALS_SUMMARY,
-} from "@/data/testimonials";
+  getAgencyPortfolios,
+  getAgencyPricingData,
+  getAgencyResolvedSettings,
+  getAgencyTestimonials,
+} from "@/lib/cms";
 
 const siteUrl = getAgencySiteUrl();
 
@@ -381,15 +376,21 @@ const HOME_FAQS = [
   },
 ];
 
-export default function HomePage() {
-  const waCta = getAgencyWhatsAppCta();
-  const phoneDigits = getAgencyWhatsAppPhone();
+export default async function HomePage() {
+  const [settings, portfolios, pricingData, testimonials] = await Promise.all([
+    getAgencyResolvedSettings(),
+    getAgencyPortfolios(),
+    getAgencyPricingData(),
+    getAgencyTestimonials(),
+  ]);
+  const waCta = settings.getWaCta();
+  const phoneDigits = settings.phoneDigits;
 
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: AGENCY_SITE_CONFIG.legalName,
-    url: siteUrl,
+    name: settings.legalName,
+    url: settings.siteUrl,
     inLanguage: "id-ID",
   };
 
@@ -507,7 +508,7 @@ export default function HomePage() {
         headingTop="Portofolio Proyek"
         headingMuted="Lintas Sektor Bisnis"
         subtitle="Studi kasus nyata implementasi website, ERP, aplikasi mobile, dan AI bagi klien UMKM, agensi, korporasi, hingga instansi."
-        items={AGENCY_PORTFOLIO.slice(0, 5)}
+        items={portfolios.slice(0, 5)}
         viewAllLink={{
           label: "Lihat Semua Studi Kasus",
           href: "/portfolio",
@@ -518,12 +519,13 @@ export default function HomePage() {
         headingTop="Paket Transparan"
         headingMuted="Mulai dari Skala UMKM"
         subtitle="Pilih kategori layanan untuk memfilter paket. Klik konsultasi untuk membahas penyesuaian fitur via WhatsApp."
-        packages={AGENCY_PACKAGES}
+        categories={pricingData.categories}
+        packages={pricingData.packages}
         previewCount={4}
-        brandName={AGENCY_SITE_CONFIG.brandName}
+        brandName={settings.brandName}
         whatsappPhone={phoneDigits}
         showAllLink={{
-          label: "Lihat Semua 17 Paket Harga",
+          label: `Lihat Semua ${pricingData.packages.length} Paket Harga`,
           href: "/harga",
         }}
       />
@@ -533,7 +535,7 @@ export default function HomePage() {
         headingMuted="& Tim Operasional"
         subtitle="Pengalaman nyata klien setelah mengimplementasikan website, ERP, payment gateway, dan asisten AI bersama JuruKode."
         summary={AGENCY_TESTIMONIALS_SUMMARY}
-        items={AGENCY_TESTIMONIALS}
+        items={testimonials}
       />
 
       <FaqAccordion
@@ -547,8 +549,8 @@ export default function HomePage() {
         heading="Diskusikan Kebutuhan Sistem Bisnis Anda"
         subtitle="Ceritakan tantangan operasional atau target digitalisasi perusahaan Anda. Konsultasi awal gratis tanpa komitmen pembelian."
         whatsappPhone={phoneDigits}
-        brandName={AGENCY_SITE_CONFIG.brandName}
-        contactItems={getAgencyContactItems()}
+        brandName={settings.brandName}
+        contactItems={settings.contactItems}
         serviceOptions={[...AGENCY_SITE_CONFIG.serviceOptionsForConsultation]}
       />
     </>

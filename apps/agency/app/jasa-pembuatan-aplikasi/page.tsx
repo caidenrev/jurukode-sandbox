@@ -1,9 +1,11 @@
 import {
   AgencyServiceRouteView,
-  buildAgencyServiceMetadata,
+  generateAgencyServiceMetadata,
 } from "@/components/AgencyServiceRouteView";
 
-export const metadata = buildAgencyServiceMetadata("mobile");
+export function generateMetadata() {
+  return generateAgencyServiceMetadata("mobile");
+}
 
 export default function JasaPembuatanAplikasiPage() {
   return <AgencyServiceRouteView serviceKey="mobile" />;
