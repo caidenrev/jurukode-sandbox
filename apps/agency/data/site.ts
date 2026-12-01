@@ -15,6 +15,26 @@ export function getAgencySiteUrl(): string {
   );
 }
 
+export function getAgencyJokiStorefrontUrl(): string {
+  return normalizeSiteUrl(
+    process.env.NEXT_PUBLIC_JOKI_URL,
+    "https://jurujoki.vercel.app",
+  );
+}
+
+export function getAgencyJokiWhatsAppCta(): string {
+  const phone = normalizeIndonesianPhone(
+    process.env.NEXT_PUBLIC_JOKI_WA_NUMBER ?? process.env.NEXT_PUBLIC_WA_NUMBER,
+  );
+  return buildWhatsAppUrl({
+    phone,
+    brandName: "JuruKode Joki",
+    intent: "konsultasi",
+    customText:
+      "Halo min JuruKode Joki! Lagi butuh bantuan tugas coding / skripsi nih, boleh spill detailnya?",
+  });
+}
+
 export function getAgencyWhatsAppPhone(): string {
   return normalizeIndonesianPhone(process.env.NEXT_PUBLIC_WA_NUMBER);
 }
@@ -196,6 +216,18 @@ export const AGENCY_SITE_CONFIG = {
     "Maintenance & Cloud VPS",
   ],
 } as const;
+
+export function getAgencyNavLinks(): NavLinkItem[] {
+  return [
+    ...AGENCY_SITE_CONFIG.navLinks,
+    {
+      label: "JuruKode Joki",
+      href: getAgencyJokiStorefrontUrl(),
+      external: true,
+      badge: "Mahasiswa",
+    },
+  ];
+}
 
 export function getAgencyContactItems(): ContactInfoItem[] {
   const email = getAgencyEmail();

@@ -10,7 +10,11 @@ import {
   SiteFooter,
   SiteHeader,
 } from "@jurukode/ui";
-import { AGENCY_SITE_CONFIG, getAgencySiteUrl } from "@/data/site";
+import {
+  AGENCY_SITE_CONFIG,
+  getAgencyNavLinks,
+  getAgencySiteUrl,
+} from "@/data/site";
 import { getAgencyResolvedSettings } from "@/lib/cms";
 import "./globals.css";
 
@@ -72,7 +76,7 @@ export default async function RootLayout({
           <AnnouncementBar items={announcementItems} />
           <SiteHeader
             variant="agency"
-            links={[...AGENCY_SITE_CONFIG.navLinks]}
+            links={getAgencyNavLinks()}
             serviceMenu={AGENCY_SITE_CONFIG.serviceMenu}
             portfolioMenu={AGENCY_SITE_CONFIG.portfolioMenu}
             cta={{

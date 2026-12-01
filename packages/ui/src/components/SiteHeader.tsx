@@ -419,9 +419,14 @@ export function SiteHeader({
               key={link.href + link.label}
               href={link.href}
               external={link.external}
-              className="text-[11px] font-medium tracking-[0.04em] text-[#6B7280] uppercase transition-colors hover:text-[#111827]"
+              className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.04em] text-[#6B7280] uppercase transition-colors hover:text-[#111827]"
             >
-              {link.label}
+              <span>{link.label}</span>
+              {link.badge && (
+                <span className="rounded-full bg-[#EEF2FF] px-2 py-0.5 text-[9px] font-semibold tracking-[0.03em] text-[#4F46E5]">
+                  {link.badge}
+                </span>
+              )}
             </SmartLink>
           ))}
         </nav>
@@ -531,8 +536,13 @@ export function SiteHeader({
                             <span className="w-[36px] shrink-0 text-[11px] font-medium text-[#9CA3AF]">
                               {nextNumber()}
                             </span>
-                            <span className="text-[15px] font-medium tracking-[-0.01em] text-[#111827] transition-colors group-hover:text-[var(--brand-accent,#145CF2)]">
-                              {link.label}
+                            <span className="flex items-center gap-2 text-[15px] font-medium tracking-[-0.01em] text-[#111827] transition-colors group-hover:text-[var(--brand-accent,#145CF2)]">
+                              <span>{link.label}</span>
+                              {link.badge && (
+                                <span className="rounded-full bg-[#EEF2FF] px-2 py-0.5 text-[10px] font-semibold tracking-[0.03em] text-[#4F46E5] uppercase">
+                                  {link.badge}
+                                </span>
+                              )}
                             </span>
                           </span>
                           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F3F4F6] text-[#374151] transition-colors group-hover:bg-[var(--brand-accent,#145CF2)]/10 group-hover:text-[var(--brand-accent,#145CF2)]">

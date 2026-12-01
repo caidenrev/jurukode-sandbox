@@ -6,7 +6,13 @@ import sitemap from "../app/sitemap";
 import { AGENCY_PACKAGES, AGENCY_PRICING_CATEGORIES } from "../data/pricing";
 import { AGENCY_PORTFOLIO } from "../data/portfolio";
 import { AGENCY_SERVICES } from "../data/services";
-import { AGENCY_SITE_CONFIG } from "../data/site";
+import { getAgencyResolvedSettings } from "../lib/cms";
+import {
+  AGENCY_SITE_CONFIG,
+  getAgencyJokiStorefrontUrl,
+  getAgencyJokiWhatsAppCta,
+  getAgencyNavLinks,
+} from "../data/site";
 import { AGENCY_TESTIMONIALS } from "../data/testimonials";
 
 const BLOG_DIR = path.resolve(__dirname, "../content/blog");
@@ -111,5 +117,26 @@ describe("apps/agency B2B platform contracts", () => {
     }
 
     expect(urls.some((url) => url.endsWith("/pricing"))).toBe(false);
+  });
+
+  it("exposes student-targeted JuruKode Joki nav shortcut and Gen-Z CTA URLs cleanly", () => {
+    const navLinks = getAgencyNavLinks();
+    const jokiNav = navLinks.find((item) => item.label === "JuruKode Joki");
+    expect(jokiNav).toBeDefined();
+    expect(jokiNav?.badge).toBe("Mahasiswa");
+    expect(jokiNav?.external).toBe(true);
+    expect(jokiNav?.href).toBe(getAgencyJokiStorefrontUrl());
+
+    const waHref = getAgencyJokiWhatsAppCta();
+    expect(waHref).toMatch(/^https:\/\/wa\.me\/62\d+\?text=/);
+  });
+
+  it("keeps resolved settings JSON-serializable while always providing getWaCta()", async () => {
+    const settings = await getAgencyResolvedSettings();
+    expect(typeof settings.getWaCta).toBe("function");
+    expect(settings.getWaCta("Halo test")).toMatch(/^https:\/\/wa\.me\/62\d+\?text=/);
+    expect(JSON.parse(JSON.stringify(settings.contactItems))).toEqual(
+      settings.contactItems,
+    );
   });
 });

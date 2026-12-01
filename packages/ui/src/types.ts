@@ -6,6 +6,7 @@ export interface NavLinkItem {
   label: string;
   href: string;
   external?: boolean;
+  badge?: string;
 }
 
 export interface MegaMenuCardItem {

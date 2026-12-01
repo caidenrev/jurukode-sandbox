@@ -45,7 +45,6 @@ import {
   getAgencyContactItems,
   getAgencyEmail,
   getAgencySiteUrl,
-  getAgencyWhatsAppCta,
   getAgencyWhatsAppPhone,
 } from "@/data/site";
 import { AGENCY_TESTIMONIALS } from "@/data/testimonials";
@@ -366,7 +365,7 @@ export async function getAgencyTestimonials(): Promise<TestimonialItem[]> {
 }
 
 export async function getAgencyResolvedSettings() {
-  return withCmsCache(
+  const data = await withCmsCache(
     ["cms", SITE_KEY, "settings"],
     CMS_CACHE_TAGS.settings(SITE_KEY),
     async () => {
@@ -397,20 +396,16 @@ export async function getAgencyResolvedSettings() {
           ? remote.announcementItems
           : [...AGENCY_SITE_CONFIG.announcementItems];
 
-      const getWaCta = (customText?: string) =>
-        remote?.whatsappPhone
-          ? buildWhatsAppUrl({
-              phone: phoneDigits,
-              brandName,
-              intent: "konsultasi",
-              customText,
-            })
-          : getAgencyWhatsAppCta(customText);
+      const defaultWaHref = buildWhatsAppUrl({
+        phone: phoneDigits,
+        brandName,
+        intent: "konsultasi",
+      });
 
       const defaultContacts = getAgencyContactItems();
       const contactItems = remote
         ? [
-            { label: "WhatsApp Sales", value: phoneDisplay, href: getWaCta() },
+            { label: "WhatsApp Sales", value: phoneDisplay, href: defaultWaHref },
             { label: "Email Resmi", value: email, href: `mailto:${email}` },
             { label: "Lokasi", value: address },
             { label: "Jam Operasional", value: operatingHours },
@@ -429,9 +424,19 @@ export async function getAgencyResolvedSettings() {
         address,
         operatingHours,
         announcementItems,
-        getWaCta,
         contactItems,
       };
     },
   );
+
+  return {
+    ...data,
+    getWaCta: (customText?: string) =>
+      buildWhatsAppUrl({
+        phone: data.phoneDigits,
+        brandName: data.brandName,
+        intent: "konsultasi",
+        customText,
+      }),
+  };
 }

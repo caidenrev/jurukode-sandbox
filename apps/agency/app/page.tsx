@@ -30,8 +30,14 @@ import {
   WhyChooseUsGrid,
 } from "@jurukode/ui";
 import { CleanCodeComparisonToggle } from "@/components/ServiceInteractiveDemos";
+import { JokiStudentCtaSection } from "@/components/JokiStudentCtaSection";
 import { ServiceShowcaseVisuals } from "@/components/ServiceShowcaseVisuals";
-import { AGENCY_SITE_CONFIG, getAgencySiteUrl } from "@/data/site";
+import {
+  AGENCY_SITE_CONFIG,
+  getAgencyJokiStorefrontUrl,
+  getAgencyJokiWhatsAppCta,
+  getAgencySiteUrl,
+} from "@/data/site";
 import { AGENCY_TESTIMONIALS_SUMMARY } from "@/data/testimonials";
 import {
   getAgencyPortfolios,
@@ -405,6 +411,8 @@ export default async function HomePage() {
   ]);
   const waCta = settings.getWaCta();
   const phoneDigits = settings.phoneDigits;
+  const jokiUrl = getAgencyJokiStorefrontUrl();
+  const jokiWaCta = getAgencyJokiWhatsAppCta();
 
   const websiteJsonLd = {
     "@context": "https://schema.org",
@@ -549,6 +557,8 @@ export default async function HomePage() {
           href: "/harga",
         }}
       />
+
+      <JokiStudentCtaSection jokiUrl={jokiUrl} whatsappHref={jokiWaCta} />
 
       <TestimonialGrid
         headingTop="Dipercaya Pemilik Usaha"

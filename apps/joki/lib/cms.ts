@@ -45,7 +45,6 @@ import {
   getJokiContactItems,
   getJokiEmail,
   getJokiSiteUrl,
-  getJokiWhatsAppCta,
   getJokiWhatsAppPhone,
 } from "@/data/site";
 import { JOKI_TESTIMONIALS } from "@/data/testimonials";
@@ -366,7 +365,7 @@ export async function getJokiTestimonials(): Promise<TestimonialItem[]> {
 }
 
 export async function getJokiResolvedSettings() {
-  return withCmsCache(
+  const data = await withCmsCache(
     ["cms", SITE_KEY, "settings"],
     CMS_CACHE_TAGS.settings(SITE_KEY),
     async () => {
@@ -397,20 +396,16 @@ export async function getJokiResolvedSettings() {
           ? remote.announcementItems
           : [...JOKI_SITE_CONFIG.announcementItems];
 
-      const getWaCta = (customText?: string) =>
-        remote?.whatsappPhone
-          ? buildWhatsAppUrl({
-              phone: phoneDigits,
-              brandName,
-              intent: "konsultasi",
-              customText,
-            })
-          : getJokiWhatsAppCta(customText);
+      const defaultWaHref = buildWhatsAppUrl({
+        phone: phoneDigits,
+        brandName,
+        intent: "konsultasi",
+      });
 
       const defaultContacts = getJokiContactItems();
       const contactItems = remote
         ? [
-            { label: "WhatsApp Admin", value: phoneDisplay, href: getWaCta() },
+            { label: "WhatsApp Admin", value: phoneDisplay, href: defaultWaHref },
             { label: "Email Support", value: email, href: `mailto:${email}` },
             { label: "Area Layanan", value: address },
             { label: "Jam Aktif", value: operatingHours },
@@ -429,9 +424,19 @@ export async function getJokiResolvedSettings() {
         address,
         operatingHours,
         announcementItems,
-        getWaCta,
         contactItems,
       };
     },
   );
+
+  return {
+    ...data,
+    getWaCta: (customText?: string) =>
+      buildWhatsAppUrl({
+        phone: data.phoneDigits,
+        brandName: data.brandName,
+        intent: "konsultasi",
+        customText,
+      }),
+  };
 }
