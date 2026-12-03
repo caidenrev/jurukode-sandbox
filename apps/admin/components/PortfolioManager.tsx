@@ -401,7 +401,7 @@ export function PortfolioManager({
 
           <div>
             <label className="block text-[12px] font-medium text-[#374151]">
-              URL Demo Proyek (Opsional)
+              URL Demo / Live Preview Card (Opsional)
             </label>
             <input
               type="text"
@@ -409,6 +409,7 @@ export function PortfolioManager({
               onChange={(e) =>
                 setDraft((p) => ({ ...p, projectUrl: e.target.value }))
               }
+              placeholder="https://contoh-landing.vercel.app (otomatis preview di card)"
               className="mt-1 w-full rounded-[8px] border border-[#D1D5DB] px-3 py-2 text-[13px]"
             />
           </div>

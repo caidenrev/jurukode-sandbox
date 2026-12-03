@@ -94,7 +94,9 @@ function mapCmsPortfolioToJoki(row: CmsPortfolioRecord): JokiPortfolioDetail {
     launchDate: row.launchDate,
     publishedAt: row.publishedAt,
     outcomeMetric: row.impactMetric,
-    ...(row.projectUrl ? { projectUrl: row.projectUrl } : {}),
+    ...(row.projectUrl
+      ? { projectUrl: row.projectUrl, previewUrl: row.projectUrl }
+      : {}),
     projectStatusLabel: row.projectStatusLabel,
     stack: row.stack,
     title: row.title,

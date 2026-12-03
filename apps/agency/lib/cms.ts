@@ -93,7 +93,9 @@ function mapCmsPortfolioToAgency(row: CmsPortfolioRecord): AgencyPortfolioDetail
     launchDate: row.launchDate,
     publishedAt: row.publishedAt,
     impactMetric: row.impactMetric,
-    ...(row.projectUrl ? { projectUrl: row.projectUrl } : {}),
+    ...(row.projectUrl
+      ? { projectUrl: row.projectUrl, previewUrl: row.projectUrl }
+      : {}),
     projectStatusLabel: row.projectStatusLabel,
     stack: row.stack,
     title: row.title,

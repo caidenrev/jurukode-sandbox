@@ -10,6 +10,7 @@ import {
   JsonLdScript,
   MotionProvider,
   NumberedFeatureAccordion,
+  PortfolioCardMedia,
   PortfolioDetailView,
   PricingSection,
   ProcessBentoGrid,
@@ -854,5 +855,37 @@ describe("PortfolioDetailView", () => {
     expect(images).toHaveLength(2);
     expect(images[0]).toHaveAttribute("loading", "eager");
     expect(images[1]).toHaveAttribute("loading", "lazy");
+  });
+
+  it("renders uncropped 16:10 thumbnail and auto-scaled live iframe preview when previewUrl is valid", () => {
+    const { rerender, container } = render(
+      <PortfolioCardMedia
+        image={{ src: "/erp-thumb.png", alt: "ERP Landing Thumbnail" }}
+      />,
+    );
+
+    const img = screen.getByRole("img", { name: "ERP Landing Thumbnail" });
+    expect(img.className).toContain("object-contain");
+    expect(container.querySelector("iframe")).toBeNull();
+
+    rerender(
+      <PortfolioCardMedia
+        image={{ src: "/erp-thumb.png", alt: "ERP Live Preview" }}
+        previewUrl="https://crave-hrm.vercel.app"
+      />,
+    );
+
+    const iframe = container.querySelector("iframe");
+    expect(iframe).not.toBeNull();
+    expect(iframe).toHaveAttribute("src", "https://crave-hrm.vercel.app/");
+    expect(screen.getByText("crave-hrm.vercel.app")).toBeInTheDocument();
+
+    rerender(
+      <PortfolioCardMedia
+        image={{ src: "/erp-thumb.png", alt: "Unsafe URL Rejected" }}
+        previewUrl="javascript:alert(1)"
+      />,
+    );
+    expect(container.querySelector("iframe")).toBeNull();
   });
 });

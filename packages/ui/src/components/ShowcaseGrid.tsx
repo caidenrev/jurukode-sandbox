@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { SmartLink, TwoLineHeading } from "../lib/shared";
 import type { ShowcaseItem } from "../types";
 import { RevealSection } from "./MotionPrimitives";
+import { PortfolioCardMedia } from "./PortfolioCardMedia";
 
 export interface ShowcaseGridProps {
   id?: string;
@@ -17,27 +18,29 @@ export interface ShowcaseGridProps {
 
 function ShowcaseCard({
   item,
-  imageHeightClass,
   titleClass,
 }: {
   item: ShowcaseItem;
-  imageHeightClass: string;
   titleClass: string;
 }) {
   return (
     <article className="flex flex-col">
-      <div className={`${imageHeightClass} overflow-hidden rounded-[10px] bg-[#E5E7EB]`}>
-        <img
-          src={item.image.src}
-          alt={item.image.alt}
-          className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
+      <SmartLink href={item.href} className="group block">
+        <PortfolioCardMedia
+          image={item.image}
+          previewUrl={item.previewUrl}
         />
-      </div>
+      </SmartLink>
       <span className="mt-4 text-[9px] font-semibold tracking-[0.08em] text-[#9CA3AF] uppercase">
         {item.category}
       </span>
       <h3 className={`mt-2 leading-[1.32] font-medium text-[#111827] ${titleClass}`}>
-        {item.title}
+        <SmartLink
+          href={item.href}
+          className="transition-colors hover:text-[var(--brand-accent,#145CF2)]"
+        >
+          {item.title}
+        </SmartLink>
       </h3>
       <p className="mt-2 text-[12px] leading-[1.55] text-[#6B7280]">
         {item.description}
@@ -94,7 +97,6 @@ export function ShowcaseGrid({
               <ShowcaseCard
                 key={item.id}
                 item={item}
-                imageHeightClass="h-[245px]"
                 titleClass="text-[17px]"
               />
             ))}
@@ -110,7 +112,6 @@ export function ShowcaseGrid({
               <ShowcaseCard
                 key={item.id}
                 item={item}
-                imageHeightClass="h-[205px]"
                 titleClass="text-[16px]"
               />
             ))}

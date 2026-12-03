@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@jurukode/seo";
-import { JsonLdScript, WhatsAppConsultationSplit } from "@jurukode/ui";
+import {
+  JsonLdScript,
+  PortfolioCardMedia,
+  WhatsAppConsultationSplit,
+} from "@jurukode/ui";
 import { JOKI_SITE_CONFIG, getJokiSiteUrl } from "@/data/site";
 import { getJokiPortfolios, getJokiResolvedSettings } from "@/lib/cms";
 
@@ -86,14 +89,11 @@ export default async function JokiPortfolioPage() {
               <div>
                 <Link
                   href={`/portfolio/${item.slug}`}
-                  className="block h-[240px] w-full overflow-hidden bg-[#F3F4F6]"
+                  className="group block px-4 pt-4"
                 >
-                  <Image
-                    src={item.image.src}
-                    alt={item.image.alt}
-                    width={640}
-                    height={400}
-                    className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
+                  <PortfolioCardMedia
+                    image={item.image}
+                    previewUrl={item.previewUrl ?? item.projectUrl}
                   />
                 </Link>
                 <div className="p-6">

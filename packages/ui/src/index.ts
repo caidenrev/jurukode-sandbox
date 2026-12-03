@@ -27,6 +27,10 @@ export {
   type NumberedFeatureAccordionProps,
 } from "./components/NumberedFeatureAccordion";
 export {
+  PortfolioCardMedia,
+  type PortfolioCardMediaProps,
+} from "./components/PortfolioCardMedia";
+export {
   PortfolioDetailView,
   type PortfolioDetailViewProps,
 } from "./components/PortfolioDetailView";

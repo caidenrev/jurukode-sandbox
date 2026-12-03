@@ -107,6 +107,7 @@ export interface ShowcaseItem {
   description: string;
   href: string;
   ctaLabel?: string;
+  previewUrl?: string;
   image: {
     src: string;
     alt: string;
@@ -130,6 +131,7 @@ export interface PortfolioDetailContent {
   title: string;
   category: string;
   description: string;
+  previewUrl?: string;
   metadata: PortfolioMetadataField[];
   tags: string[];
   gallery: PortfolioGalleryItem[];

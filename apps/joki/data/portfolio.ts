@@ -265,6 +265,7 @@ export function toJokiPortfolioDetailContent(
     title: item.title,
     category: item.category,
     description: item.description,
+    ...(item.projectUrl ? { previewUrl: item.projectUrl } : {}),
     metadata,
     tags: item.stack.map((tech) => tech.toUpperCase()),
     gallery: item.gallery,

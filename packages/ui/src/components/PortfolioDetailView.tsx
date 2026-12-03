@@ -3,6 +3,7 @@ import { buildWhatsAppUrl } from "@jurukode/seo";
 import { SmartLink } from "../lib/shared";
 import type { PortfolioDetailContent } from "../types";
 import { RevealSection } from "./MotionPrimitives";
+import { PortfolioCardMedia } from "./PortfolioCardMedia";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export interface PortfolioDetailViewProps {
@@ -170,6 +171,16 @@ export function PortfolioDetailView({
           </aside>
 
           <div className="flex flex-col gap-6 lg:col-span-7">
+            {detail.previewUrl && detail.gallery[0] && (
+              <div>
+                <PortfolioCardMedia
+                  image={detail.gallery[0]}
+                  previewUrl={detail.previewUrl}
+                  interactive
+                />
+              </div>
+            )}
+
             {detail.gallery.map((shot, index) => {
               const figure = (
                 <figure className="overflow-hidden rounded-[14px] border border-[#ECEEF2] bg-[#F8F9FB]">
