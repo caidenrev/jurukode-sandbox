@@ -1,16 +1,18 @@
 "use client";
 
-import Image from "next/image";
-import { type ReactNode, useEffect } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import {
+  ArrowUpRight,
   Bot,
   CalendarCheck2,
   CheckCircle2,
   Database,
+  Layers,
   MapPin,
   MessageSquareText,
   QrCode,
   ShieldCheck,
+  TrendingUp,
   Webhook,
 } from "lucide-react";
 
@@ -26,6 +28,66 @@ function useTelephoneFrames() {
   useEffect(() => {
     void import("@sneas/telephone");
   }, []);
+}
+
+/**
+ * Proportionally scales a fixed virtual screen canvas (`virtualWidth x virtualHeight`)
+ * to match its hardware bezel container across mobile, tablet, and desktop.
+ */
+function ScaledFrameViewport({
+  virtualWidth,
+  virtualHeight,
+  defaultScale = 0.65,
+  className = "",
+  children,
+}: {
+  virtualWidth: number;
+  virtualHeight: number;
+  defaultScale?: number;
+  className?: string;
+  children: ReactNode;
+}) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [scale, setScale] = useState<number>(defaultScale);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof ResizeObserver === "undefined") {
+      return;
+    }
+
+    const updateScale = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0) {
+        const next = rect.width / virtualWidth;
+        setScale((prev) => (Math.abs(prev - next) < 0.002 ? prev : next));
+      }
+    };
+
+    updateScale();
+    const observer = new ResizeObserver(updateScale);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [virtualWidth]);
+
+  return (
+    <div
+      ref={containerRef}
+      className={`relative h-full w-full overflow-hidden ${className}`}
+    >
+      <div
+        style={{
+          width: virtualWidth,
+          height: virtualHeight,
+          transform: `scale(${scale})`,
+          transformOrigin: "top left",
+        }}
+        className="absolute top-0 left-0 overflow-hidden"
+      >
+        {children}
+      </div>
+    </div>
+  );
 }
 
 function MacBookProFrame({
@@ -44,7 +106,15 @@ function MacBookProFrame({
           <div className="display-edge">
             <div className="bezel">
               <div className="display-camera" aria-hidden="true" />
-              <div className="display-frame">{children}</div>
+              <div className="display-frame">
+                <ScaledFrameViewport
+                  virtualWidth={640}
+                  virtualHeight={410}
+                  defaultScale={0.72}
+                >
+                  {children}
+                </ScaledFrameViewport>
+              </div>
               <div className="below-display" aria-hidden="true">
                 <div className="macbookpro">
                   <svg
@@ -83,52 +153,100 @@ function WebsiteServiceVisual() {
   return (
     <div className="relative flex items-end gap-4 pb-1">
       <MacBookProFrame className="min-w-0 flex-1">
-        <div className="flex h-full w-full flex-col justify-between bg-white p-3 sm:p-4">
-          <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-2">
-            <div className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-[3px] bg-[#145CF2]" />
-              <span className="text-[10px] font-bold text-[#111827] sm:text-[11px]">
+        <div className="flex h-full w-full flex-col justify-between bg-[#FAFBFC] text-[#111827]">
+          {/* Minimalist Executive Header */}
+          <div className="flex h-12 shrink-0 items-center justify-between border-b border-[#ECEEF2] bg-white px-7">
+            <div className="flex items-center gap-2">
+              <span className="flex h-6 w-6 items-center justify-center rounded-[6px] bg-[#145CF2] text-[10px] font-bold text-white">
+                JK
+              </span>
+              <span className="text-[14px] font-semibold tracking-tight text-[#111827]">
                 JuruKode Web
               </span>
             </div>
-            <div className="flex items-center gap-2 text-[8.5px] font-medium text-[#6B7280]">
-              <span>Produk</span>
+            <div className="flex items-center gap-5 text-[11px] font-medium text-[#6B7280]">
+              <span>Solusi</span>
+              <span>Studi Kasus</span>
               <span>Harga</span>
-              <span className="rounded bg-[#145CF2] px-2 py-0.5 font-semibold text-white">
-                Konsultasi
+              <span className="rounded-[6px] bg-[#111827] px-3.5 py-1.5 text-[11px] font-semibold text-white">
+                Jadwalkan Demo
               </span>
             </div>
           </div>
 
-          <div className="rounded-[8px] bg-[#0A0B0E] p-2.5 text-white sm:p-3">
-            <span className="block text-[7.5px] font-semibold tracking-[0.06em] text-[#60A5FA] uppercase">
-              jurukode.id • NEXT.JS SSR • CORE WEB VITALS 99
-            </span>
-            <p className="mt-1 text-[11px] leading-snug font-semibold sm:text-[13px]">
-              Website Bisnis &amp; Katalog Order Otomatis
-            </p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="rounded bg-[#145CF2] px-2 py-0.5 text-[8px] font-semibold text-white">
-                Order via WhatsApp
+          {/* Editorial Asymmetric B2B Hero */}
+          <div className="grid flex-1 grid-cols-12 items-center gap-6 px-7 py-5">
+            <div className="col-span-7">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DBEAFE] bg-[#EFF6FF] px-3 py-1 text-[9.5px] font-semibold tracking-[0.04em] text-[#145CF2] uppercase">
+                Next.js Enterprise Architecture
               </span>
-              <span className="rounded bg-white/10 px-2 py-0.5 text-[8px] font-medium text-[#E5E7EB]">
-                LCP 1.1 Detik
-              </span>
+              <h4 className="mt-3 text-[21px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#111827]">
+                Website Bisnis Cepat &amp; Katalog Order Terintegrasi
+              </h4>
+              <p className="mt-2.5 text-[11.5px] leading-[1.6] text-[#6B7280]">
+                Tampil kredibel di mata mitra korporasi dengan arsitektur
+                SEO-first dan alur konsultasi langsung ke tim sales Anda.
+              </p>
+              <div className="mt-4 flex items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 rounded-[7px] bg-[#145CF2] px-4 py-2 text-[11px] font-semibold text-white shadow-xs">
+                  <span>Order via WhatsApp</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+                <span className="rounded-[7px] border border-[#E5E7EB] bg-white px-3.5 py-2 text-[11px] font-medium text-[#374151]">
+                  LCP 0.9s • SSR
+                </span>
+              </div>
+            </div>
+
+            {/* Clean Live Conversion Card */}
+            <div className="col-span-5 rounded-[12px] border border-[#E5E7EB] bg-white p-4 shadow-[0_8px_24px_-12px_rgba(17,24,39,0.12)]">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-semibold tracking-[0.05em] text-[#6B7280] uppercase">
+                  Konversi B2B
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[9.5px] font-semibold text-[#059669]">
+                  <TrendingUp className="h-2.5 w-2.5" aria-hidden="true" />
+                  +148%
+                </span>
+              </div>
+              <strong className="mt-1.5 block text-[22px] font-bold tracking-tight text-[#111827]">
+                324 Prospek
+              </strong>
+              <p className="text-[10px] text-[#6B7280]">
+                Inbound WhatsApp bulan ini
+              </p>
+
+              {/* Subtle Minimal Bar Chart */}
+              <div className="mt-3.5 flex h-14 items-end gap-1.5 border-b border-[#F1F5F9] pb-2">
+                {[38, 52, 46, 68, 82, 100].map((pct, i) => (
+                  <div
+                    key={pct}
+                    style={{ height: `${pct}%` }}
+                    className={`flex-1 rounded-t-[3px] ${
+                      i === 5 ? "bg-[#145CF2]" : "bg-[#DBEAFE]"
+                    }`}
+                  />
+                ))}
+              </div>
+              <div className="mt-2.5 flex items-center justify-between text-[10px]">
+                <span className="text-[#6B7280]">Organik Google</span>
+                <span className="font-semibold text-[#111827]">78,4% Traffic</span>
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+          {/* Crisp Metrics Footer Strip */}
+          <div className="grid shrink-0 grid-cols-3 divide-x divide-[#ECEEF2] border-t border-[#ECEEF2] bg-white px-7 py-3">
             {[
-              { label: "SEO Score", val: "99 / 100" },
-              { label: "Konversi WA", val: "+2,4x" },
-              { label: "Uptime SLA", val: "99,9%" },
+              { label: "Skor Lighthouse SEO", val: "99 / 100" },
+              { label: "Kenaikan Prospek WA", val: "+2,4x Lipat" },
+              { label: "Jaminan Uptime SLA", val: "99,9%" },
             ].map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-[6px] border border-[#ECEEF2] bg-[#F8FAFC] p-1.5 sm:p-2"
-              >
-                <span className="block text-[7.5px] text-[#6B7280]">{stat.label}</span>
-                <strong className="mt-0.5 block text-[10px] font-bold text-[#111827]">
+              <div key={stat.label} className="px-3 first:pl-0 last:pr-0">
+                <span className="block text-[9.5px] text-[#6B7280]">
+                  {stat.label}
+                </span>
+                <strong className="mt-0.5 block text-[13px] font-semibold text-[#111827]">
                   {stat.val}
                 </strong>
               </div>
@@ -138,18 +256,77 @@ function WebsiteServiceVisual() {
       </MacBookProFrame>
 
       <iphone-16-max
-        mode="dark"
-        className="z-20 hidden aspect-[415/843] w-[132px] shrink-0 drop-shadow-[0_18px_28px_rgba(17,24,39,0.22)] sm:-ml-16 sm:inline-block lg:w-[140px]"
+        mode="light"
+        className="z-20 hidden aspect-[415/843] w-[138px] shrink-0 drop-shadow-[0_18px_28px_rgba(17,24,39,0.2)] sm:-ml-16 sm:inline-block lg:w-[152px]"
       >
-        <div className="h-full w-full bg-[#145CF2] pt-[15%]">
-          <Image
-            src="/images/services/ui-mobile-2-client-portal.png"
-            alt="Tampilan mobile website dan katalog paket JuruKode"
-            width={1080}
-            height={1920}
-            className="block h-full w-full bg-white object-cover object-top"
-          />
-        </div>
+        <ScaledFrameViewport
+          virtualWidth={260}
+          virtualHeight={528}
+          defaultScale={0.55}
+          className="bg-[#FAFBFC]"
+        >
+          <div className="flex h-full w-full flex-col justify-between px-4 pb-6 pt-12 text-[#111827]">
+            <div>
+              <div className="flex items-center justify-between border-b border-[#ECEEF2] pb-3">
+                <div className="flex items-center gap-1.5">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-[5px] bg-[#145CF2] text-[8.5px] font-bold text-white">
+                    JK
+                  </span>
+                  <span className="text-[12.5px] font-bold">JuruKode</span>
+                </div>
+                <span className="rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[9px] font-semibold text-[#059669]">
+                  SEO 99
+                </span>
+              </div>
+
+              <div className="mt-4">
+                <span className="text-[9px] font-semibold tracking-[0.06em] text-[#145CF2] uppercase">
+                  Website &amp; Portal B2B
+                </span>
+                <p className="mt-1 text-[16px] leading-[1.2] font-semibold tracking-tight text-[#111827]">
+                  Kredibilitas Bisnis di Genggaman.
+                </p>
+                <p className="mt-1.5 text-[10.5px] leading-[1.5] text-[#6B7280]">
+                  Responsif penuh, cepat diakses, dan terhubung langsung ke WhatsApp.
+                </p>
+              </div>
+
+              <div className="mt-4 space-y-2.5">
+                <div className="rounded-[10px] border border-[#DBEAFE] bg-white p-3 shadow-xs">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-semibold text-[#111827]">
+                      Company Profile Pro
+                    </span>
+                    <span className="text-[10.5px] font-bold text-[#145CF2]">
+                      Rp 2,5 Jt
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[9.5px] text-[#6B7280]">
+                    5 Halaman • SEO &amp; WhatsApp CTA
+                  </p>
+                </div>
+
+                <div className="rounded-[10px] border border-[#E5E7EB] bg-white p-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-semibold text-[#111827]">
+                      Portal B2B + QRIS
+                    </span>
+                    <span className="text-[10.5px] font-bold text-[#145CF2]">
+                      Rp 5,0 Jt
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[9.5px] text-[#6B7280]">
+                    Katalog Custom • Webhook Otomatis
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-[9px] bg-[#145CF2] py-2.5 text-center text-[11px] font-semibold text-white">
+              Konsultasi Gratis via WA
+            </div>
+          </div>
+        </ScaledFrameViewport>
       </iphone-16-max>
     </div>
   );
@@ -159,54 +336,233 @@ function ErpServiceVisual() {
   return (
     <div className="relative flex items-end gap-4 pb-1">
       <MacBookProFrame className="min-w-0 flex-1">
-        <Image
-          src="/images/services/ui-laptop-1-erp-dashboard.png"
-          alt="Dashboard ERP multi-gudang dan rekonsiliasi QRIS real-time"
-          width={2560}
-          height={1440}
-          className="block h-full w-full object-cover object-top"
-        />
+        <div className="flex h-full w-full bg-[#F8FAFC] text-[#111827]">
+          {/* Sleek Dark Compact Sidebar */}
+          <aside className="flex w-[142px] shrink-0 flex-col justify-between bg-[#0F172A] p-4 text-white">
+            <div>
+              <div className="flex items-center gap-2 border-b border-white/10 pb-3.5">
+                <span className="flex h-6 w-6 items-center justify-center rounded-[6px] bg-[#145CF2] text-[10px] font-bold">
+                  JK
+                </span>
+                <div className="min-w-0">
+                  <span className="block text-[11.5px] font-semibold leading-none">
+                    JuruKode ERP
+                  </span>
+                  <span className="mt-1 block text-[8.5px] text-[#94A3B8]">
+                    Enterprise Suite
+                  </span>
+                </div>
+              </div>
+
+              <ul className="mt-4 space-y-1 text-[10.5px]">
+                <li className="rounded-[6px] bg-[#145CF2] px-2.5 py-2 font-semibold text-white">
+                  Ringkasan Bisnis
+                </li>
+                <li className="rounded-[6px] px-2.5 py-1.5 text-[#94A3B8]">
+                  Stok Multi-Gudang
+                </li>
+                <li className="rounded-[6px] px-2.5 py-1.5 text-[#94A3B8]">
+                  Pengadaan &amp; PO
+                </li>
+                <li className="rounded-[6px] px-2.5 py-1.5 text-[#94A3B8]">
+                  Rekonsiliasi QRIS
+                </li>
+                <li className="rounded-[6px] px-2.5 py-1.5 text-[#94A3B8]">
+                  Surat Jalan SLA
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-[8px] border border-white/10 bg-white/5 p-2.5 text-[9.5px]">
+              <span className="block font-semibold text-[#34D399]">
+                ● 8 Gudang Online
+              </span>
+              <span className="mt-0.5 block text-[#94A3B8]">
+                Sync real-time aktif
+              </span>
+            </div>
+          </aside>
+
+          {/* Clean Executive Workspace */}
+          <div className="flex flex-1 flex-col justify-between p-5">
+            <div className="flex items-center justify-between gap-3 border-b border-[#E2E8F0] pb-3.5">
+              <div>
+                <h4 className="text-[15px] font-semibold tracking-tight text-[#0F172A]">
+                  Dashboard Operasional &amp; Gudang
+                </h4>
+                <p className="text-[10px] text-[#64748B]">
+                  PT Nusantara Logistik Niaga • Periode Okt 2026
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="rounded-full bg-[#ECFDF5] px-2.5 py-1 text-[9.5px] font-semibold text-[#059669]">
+                  QRIS Real-Time
+                </span>
+                <span className="rounded-[6px] bg-[#145CF2] px-3 py-1.5 text-[10px] font-semibold text-white">
+                  + Buat PO
+                </span>
+              </div>
+            </div>
+
+            {/* KPI Strip */}
+            <div className="grid grid-cols-3 gap-3">
+              <div className="rounded-[10px] border border-[#E2E8F0] bg-white p-3">
+                <span className="block text-[9.5px] text-[#64748B]">
+                  Stok Terpantau
+                </span>
+                <strong className="mt-1 block text-[16px] font-bold text-[#0F172A]">
+                  12.480 SKU
+                </strong>
+                <span className="text-[9.5px] font-semibold text-[#059669]">
+                  +14,2% bulan ini
+                </span>
+              </div>
+              <div className="rounded-[10px] border border-[#E2E8F0] bg-white p-3">
+                <span className="block text-[9.5px] text-[#64748B]">
+                  Volume QRIS &amp; VA
+                </span>
+                <strong className="mt-1 block text-[16px] font-bold text-[#0F172A]">
+                  Rp 482,6 Jt
+                </strong>
+                <span className="text-[9.5px] font-semibold text-[#145CF2]">
+                  100% Terverifikasi
+                </span>
+              </div>
+              <div className="rounded-[10px] border border-[#E2E8F0] bg-white p-3">
+                <span className="block text-[9.5px] text-[#64748B]">
+                  Waktu Rekonsiliasi
+                </span>
+                <strong className="mt-1 block text-[16px] font-bold text-[#0F172A]">
+                  Turun 68%
+                </strong>
+                <span className="text-[9.5px] font-medium text-[#64748B]">
+                  Otomatis via API
+                </span>
+              </div>
+            </div>
+
+            {/* Lower Split: Chart + Regional Table */}
+            <div className="grid grid-cols-12 gap-3">
+              <div className="col-span-7 rounded-[10px] border border-[#E2E8F0] bg-white p-3.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-semibold text-[#0F172A]">
+                    Arus Transaksi &amp; Mutasi
+                  </span>
+                  <span className="text-[9.5px] text-[#64748B]">
+                    Mei – Okt
+                  </span>
+                </div>
+                <svg
+                  viewBox="0 0 260 88"
+                  className="mt-2 h-[88px] w-full"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="erpArea" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#145CF2" stopOpacity="0.22" />
+                      <stop offset="100%" stopColor="#145CF2" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="0" y1="22" x2="260" y2="22" stroke="#F1F5F9" />
+                  <line x1="0" y1="48" x2="260" y2="48" stroke="#F1F5F9" />
+                  <line x1="0" y1="74" x2="260" y2="74" stroke="#F1F5F9" />
+                  <path
+                    d="M 6 68 C 46 64, 72 42, 114 44 C 154 46, 184 26, 252 14 L 252 84 L 6 84 Z"
+                    fill="url(#erpArea)"
+                  />
+                  <path
+                    d="M 6 68 C 46 64, 72 42, 114 44 C 154 46, 184 26, 252 14"
+                    fill="none"
+                    stroke="#145CF2"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                  <circle cx="252" cy="14" r="3.5" fill="#145CF2" />
+                </svg>
+              </div>
+
+              <div className="col-span-5 rounded-[10px] border border-[#E2E8F0] bg-white p-3.5">
+                <span className="block text-[11px] font-semibold text-[#0F172A]">
+                  Cabang Aktif
+                </span>
+                <div className="mt-2.5 space-y-2 text-[9.5px]">
+                  {[
+                    { hub: "Jakarta Hub", po: "148 PO" },
+                    { hub: "Surabaya Hub", po: "112 PO" },
+                    { hub: "Bandung Hub", po: "86 PO" },
+                    { hub: "Medan Hub", po: "64 PO" },
+                  ].map((row) => (
+                    <div
+                      key={row.hub}
+                      className="flex items-center justify-between border-b border-[#F8FAFC] pb-1 last:border-b-0 last:pb-0"
+                    >
+                      <span className="font-medium text-[#334155]">
+                        {row.hub}
+                      </span>
+                      <span className="rounded bg-[#ECFDF5] px-1.5 py-0.5 font-semibold text-[#059669]">
+                        {row.po}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </MacBookProFrame>
 
       <pixel-9-pro
         mode="light"
-        className="z-20 hidden aspect-[300/625] w-[132px] shrink-0 drop-shadow-[0_18px_28px_rgba(17,24,39,0.22)] sm:-ml-16 sm:inline-block lg:w-[140px]"
+        className="z-20 hidden aspect-[300/625] w-[138px] shrink-0 drop-shadow-[0_18px_28px_rgba(17,24,39,0.2)] sm:-ml-16 sm:inline-block lg:w-[152px]"
       >
-        <div className="flex h-full w-full flex-col justify-between bg-[#F8FAFC] px-2.5 pb-5 pt-7 text-[#111827]">
-          <div>
-            <div className="flex items-center justify-between">
-              <span className="text-[8px] font-bold text-[#145CF2] uppercase">
-                ERP Approval
-              </span>
-              <span className="rounded-full bg-[#ECFDF5] px-1.5 py-0.5 text-[7px] font-semibold text-[#047857]">
-                Live
-              </span>
+        <ScaledFrameViewport
+          virtualWidth={248}
+          virtualHeight={516}
+          defaultScale={0.55}
+          className="bg-[#F8FAFC]"
+        >
+          <div className="flex h-full w-full flex-col justify-between px-4 pb-6 pt-11 text-[#0F172A]">
+            <div>
+              <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2.5">
+                <span className="text-[11.5px] font-bold tracking-wide text-[#145CF2] uppercase">
+                  ERP Approval
+                </span>
+                <span className="rounded-full bg-[#ECFDF5] px-2.5 py-0.5 text-[9.5px] font-semibold text-[#047857]">
+                  Live Sync
+                </span>
+              </div>
+
+              <div className="mt-4 rounded-[12px] border border-[#E2E8F0] bg-white p-3.5 shadow-xs">
+                <span className="block text-[10px] font-medium text-[#64748B]">
+                  PO #2048 • Cabang Surabaya
+                </span>
+                <strong className="mt-1 block text-[18px] font-bold tracking-tight text-[#0F172A]">
+                  Rp 48.200.000
+                </strong>
+                <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#ECFDF5] px-2.5 py-1 text-[10px] font-semibold text-[#059669]">
+                  <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                  Disetujui Direktur
+                </span>
+              </div>
+
+              <div className="mt-3 rounded-[12px] border border-[#E2E8F0] bg-white p-3.5">
+                <span className="block text-[10px] text-[#64748B]">
+                  Surat Jalan Otomatis #SJ-881
+                </span>
+                <strong className="mt-1 block text-[13px] font-semibold text-[#0F172A]">
+                  8 Gudang Tersinkron
+                </strong>
+                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
+                  <div className="h-full w-full rounded-full bg-[#145CF2]" />
+                </div>
+              </div>
             </div>
-            <div className="mt-2 rounded-[8px] border border-[#E5E7EB] bg-white p-2">
-              <span className="block text-[7.5px] text-[#6B7280]">
-                PO #2048 • Surabaya
-              </span>
-              <strong className="mt-0.5 block text-[10px] font-bold">
-                Rp 48.200.000
-              </strong>
-              <span className="mt-1 inline-flex items-center gap-1 text-[7.5px] font-semibold text-[#059669]">
-                <CheckCircle2 className="h-2.5 w-2.5" aria-hidden="true" />
-                Disetujui Direktur
-              </span>
-            </div>
-            <div className="mt-2 rounded-[8px] bg-[#0A0B0E] p-2 text-white">
-              <span className="block text-[7.5px] text-[#9CA3AF]">
-                Surat Jalan #SJ-881
-              </span>
-              <strong className="mt-0.5 block text-[9px] font-semibold">
-                8 Gudang Tersinkron
-              </strong>
+
+            <div className="rounded-[9px] bg-[#145CF2] py-2.5 text-center text-[11px] font-semibold text-white">
+              Terbitkan Surat Jalan
             </div>
           </div>
-          <div className="rounded-[6px] bg-[#145CF2] py-1.5 text-center text-[8px] font-semibold text-white">
-            Terbitkan Surat Jalan
-          </div>
-        </div>
+        </ScaledFrameViewport>
       </pixel-9-pro>
     </div>
   );
@@ -229,68 +585,72 @@ function MobileServiceVisual({ size = "compact" }: { size?: "compact" | "hero" }
             : "w-[47%] max-w-[158px] sm:w-[186px] sm:max-w-none"
         }`}
       >
-        <div
-          className={`flex h-full w-full flex-col justify-between bg-[#F8FAFC] text-[#111827] ${
-            isHero
-              ? "px-2 pb-4 pt-6 sm:px-3.5 sm:pb-6 sm:pt-9"
-              : "px-2 pb-3.5 pt-6 sm:px-3 sm:pb-5 sm:pt-8"
-          }`}
+        <ScaledFrameViewport
+          virtualWidth={260}
+          virtualHeight={528}
+          defaultScale={0.72}
+          className="bg-[#F8FAFC]"
         >
-          <div>
-            <div className="flex items-center justify-between gap-1">
-              <span className="truncate text-[8.5px] font-bold sm:text-[10px]">
-                JuruKode Fleet
-              </span>
-              <span className="shrink-0 rounded-full bg-[#EFF6FF] px-1.5 py-0.5 text-[6.5px] font-semibold text-[#145CF2] sm:px-2 sm:text-[7.5px]">
-                Sync
-              </span>
-            </div>
-
-            <div className="mt-2 rounded-[8px] bg-[#145CF2] p-2 text-white sm:mt-2.5 sm:rounded-[10px] sm:p-2.5">
-              <span className="block text-[6.5px] text-white/80 uppercase sm:text-[7.5px]">
-                Rute Hari Ini • Kurir #04
-              </span>
-              <strong className="mt-0.5 block text-[10px] font-bold sm:text-[11.5px]">
-                14 / 16 Pengiriman
-              </strong>
-              <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-white/25 sm:mt-2 sm:h-1.5">
-                <div className="h-full w-[86%] rounded-full bg-white" />
+          <div className="flex h-full w-full flex-col justify-between px-4 pb-6 pt-12 text-[#111827]">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="truncate text-[13.5px] font-bold">
+                  JuruKode Fleet
+                </span>
+                <span className="shrink-0 rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[9.5px] font-semibold text-[#145CF2]">
+                  Online Sync
+                </span>
               </div>
-            </div>
 
-            <div className="mt-2 space-y-1 sm:mt-2.5 sm:space-y-1.5">
-              <div className="flex items-center gap-1.5 rounded-[7px] border border-[#E5E7EB] bg-white p-1.5 sm:gap-2 sm:rounded-[8px] sm:p-2">
-                <MapPin className="h-3 w-3 shrink-0 text-[#145CF2] sm:h-3.5 sm:w-3.5" aria-hidden="true" />
-                <div className="min-w-0">
-                  <span className="block truncate text-[7.5px] font-semibold sm:text-[8.5px]">
-                    Check-in GPS Valid
-                  </span>
-                  <span className="block truncate text-[6.5px] text-[#6B7280] sm:text-[7px]">
-                    Kemang • -6.2607
-                  </span>
+              <div className="mt-3.5 rounded-[12px] bg-[#145CF2] p-3.5 text-white">
+                <span className="block text-[9.5px] text-white/80 uppercase">
+                  Rute Hari Ini • Kurir #04
+                </span>
+                <strong className="mt-1 block text-[17px] font-bold">
+                  14 / 16 Pengiriman
+                </strong>
+                <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/25">
+                  <div className="h-full w-[86%] rounded-full bg-white" />
                 </div>
               </div>
-              <div className="flex items-center gap-1.5 rounded-[7px] border border-[#E5E7EB] bg-white p-1.5 sm:gap-2 sm:rounded-[8px] sm:p-2">
-                <CheckCircle2
-                  className="h-3 w-3 shrink-0 text-[#059669] sm:h-3.5 sm:w-3.5"
-                  aria-hidden="true"
-                />
-                <div className="min-w-0">
-                  <span className="block truncate text-[7.5px] font-semibold sm:text-[8.5px]">
-                    Foto &amp; Tanda Tangan
-                  </span>
-                  <span className="block truncate text-[6.5px] text-[#6B7280] sm:text-[7px]">
-                    Mode Offline ✓
-                  </span>
+
+              <div className="mt-3 space-y-2.5">
+                <div className="flex items-center gap-2.5 rounded-[10px] border border-[#E5E7EB] bg-white p-3">
+                  <MapPin
+                    className="h-4 w-4 shrink-0 text-[#145CF2]"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <span className="block truncate text-[11px] font-semibold">
+                      Check-in GPS Valid
+                    </span>
+                    <span className="block truncate text-[9.5px] text-[#6B7280]">
+                      Gudang Kemang • -6.2607
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2.5 rounded-[10px] border border-[#E5E7EB] bg-white p-3">
+                  <CheckCircle2
+                    className="h-4 w-4 shrink-0 text-[#059669]"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <span className="block truncate text-[11px] font-semibold">
+                      Foto &amp; Tanda Tangan
+                    </span>
+                    <span className="block truncate text-[9.5px] text-[#6B7280]">
+                      Tersimpan Mode Offline ✓
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <div className="rounded-[6px] bg-[#0A0B0E] py-1 text-center text-[7px] font-semibold text-white sm:rounded-[7px] sm:py-1.5 sm:text-[8px]">
-            Scan Barcode Paket
+            <div className="rounded-[9px] bg-[#0F172A] py-2.5 text-center text-[11px] font-semibold text-white">
+              Scan Barcode Paket
+            </div>
           </div>
-        </div>
+        </ScaledFrameViewport>
       </iphone-16-max>
 
       <pixel-9-pro
@@ -301,47 +661,50 @@ function MobileServiceVisual({ size = "compact" }: { size?: "compact" | "hero" }
             : "w-[45%] max-w-[150px] sm:w-[176px] sm:max-w-none"
         }`}
       >
-        <div
-          className={`flex h-full w-full flex-col justify-between bg-[#0A0B0E] text-white ${
-            isHero
-              ? "px-2 pb-4 pt-6 sm:px-3 sm:pb-6 sm:pt-8"
-              : "px-2 pb-3.5 pt-5.5 sm:px-2.5 sm:pb-5 sm:pt-7"
-          }`}
+        <ScaledFrameViewport
+          virtualWidth={248}
+          virtualHeight={516}
+          defaultScale={0.7}
+          className="bg-[#0F172A]"
         >
-          <div>
-            <div className="flex items-center justify-between border-b border-white/10 pb-1.5 sm:pb-2">
-              <span className="truncate text-[8px] font-bold sm:text-[9.5px]">
-                Order &amp; Resi WA
-              </span>
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#10B981] sm:h-2 sm:w-2" />
+          <div className="flex h-full w-full flex-col justify-between px-4 pb-6 pt-11 text-white">
+            <div>
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <span className="truncate text-[13px] font-bold">
+                  Order &amp; Resi WA
+                </span>
+                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#10B981]" />
+              </div>
+
+              <div className="mt-3.5 space-y-2.5 text-[10.5px] leading-relaxed">
+                <div className="rounded-[10px] bg-[#1E293B] p-3 text-[#E2E8F0]">
+                  <span className="block font-semibold text-[#60A5FA]">
+                    Pelanggan • PT Karya
+                  </span>
+                  Status pengiriman PO #842 sudah sampai di cabang?
+                </div>
+                <div className="rounded-[10px] bg-[#145CF2] p-3 text-white">
+                  <span className="block font-semibold">
+                    Notifikasi Otomatis
+                  </span>
+                  Sudah diterima &amp; ditandatangani (Geo-tag ✓).
+                </div>
+                <div className="rounded-[10px] border border-white/10 bg-white/5 p-3">
+                  <span className="block text-[9.5px] text-[#94A3B8]">
+                    Sinkronisasi Cloud
+                  </span>
+                  <strong className="mt-0.5 block text-[12px] text-[#34D399]">
+                    99,4% Akurasi
+                  </strong>
+                </div>
+              </div>
             </div>
 
-            <div className="mt-2 space-y-1.5 text-[7px] leading-snug sm:mt-2.5 sm:space-y-2 sm:text-[8px]">
-              <div className="rounded-[7px] bg-[#1F2937] p-1.5 text-[#E5E7EB] sm:rounded-[8px] sm:p-2">
-                <span className="block font-semibold text-[#60A5FA]">
-                  Pelanggan • PT Karya
-                </span>
-                Status pengiriman PO #842 sudah sampai di cabang?
-              </div>
-              <div className="rounded-[7px] bg-[#145CF2] p-1.5 text-white sm:rounded-[8px] sm:p-2">
-                <span className="block font-semibold">Notifikasi Otomatis</span>
-                Sudah diterima &amp; ditandatangani (Geo-tag ✓).
-              </div>
-              <div className="rounded-[7px] border border-white/10 bg-white/5 p-1.5 sm:rounded-[8px] sm:p-2">
-                <span className="block text-[6.5px] text-[#9CA3AF] sm:text-[7.5px]">
-                  Sinkronisasi Cloud
-                </span>
-                <strong className="block text-[7.5px] text-[#34D399] sm:text-[9px]">
-                  99,4% Akurasi
-                </strong>
-              </div>
+            <div className="rounded-[9px] bg-white/10 py-2.5 text-center text-[10.5px] font-medium text-[#E2E8F0]">
+              Android &amp; iOS Ready
             </div>
           </div>
-
-          <div className="rounded-[6px] bg-white/10 py-1 text-center text-[7px] font-medium text-[#E5E7EB] sm:py-1.5 sm:text-[8px]">
-            Android &amp; iOS Ready
-          </div>
-        </div>
+        </ScaledFrameViewport>
       </pixel-9-pro>
     </div>
   );
@@ -466,10 +829,14 @@ function AiWorkflowVisual() {
                 </strong>
               </div>
             </div>
-            <span className="h-2 w-2 rounded-full bg-[#10B981]" aria-hidden="true" />
+            <span
+              className="h-2 w-2 rounded-full bg-[#10B981]"
+              aria-hidden="true"
+            />
           </div>
           <p className="mt-2 text-[9.5px] leading-snug text-[#4B5563]">
-            Membaca SOP internal, cek ketersediaan jadwal, &amp; menyusun jawaban presisi.
+            Membaca SOP internal, cek ketersediaan jadwal, &amp; menyusun jawaban
+            presisi.
           </p>
         </div>
 
@@ -598,11 +965,10 @@ function AiWorkflowVisual() {
                   02 AI Knowledge Agent • LLM RAG
                 </span>
                 <p className="mt-0.5 text-[11.5px] font-bold text-[#111827]">
-                  Cocokkan SOP, Vector DB &amp; Jadwal
+                  Cocokkan pertanyaan dengan dokumen SOP internal
                 </p>
               </div>
             </div>
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[#10B981]" aria-hidden="true" />
           </div>
         </div>
 
@@ -676,16 +1042,24 @@ function ApiIntegrationVisual() {
   return (
     <div className="relative flex items-end gap-4 pb-1">
       <MacBookProFrame className="min-w-0 flex-1">
-        <div className="flex h-full w-full flex-col justify-between bg-[#0A0B0E] p-3 font-mono text-[9.5px] leading-[1.55] text-[#E5E7EB] sm:p-4 sm:text-[10.5px]">
-          <div className="flex items-center justify-between border-b border-white/10 pb-2">
-            <span className="truncate text-[#93C5FD]">
-              POST /v1/webhooks/settlement
-            </span>
-            <span className="shrink-0 rounded-full bg-[#10B981]/20 px-2 py-0.5 font-sans text-[8.5px] font-semibold text-[#34D399]">
+        <div className="flex h-full w-full flex-col justify-between bg-[#0F172A] p-6 font-mono text-[#E2E8F0]">
+          <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+            <div className="flex items-center gap-2.5">
+              <span className="rounded bg-[#145CF2] px-2 py-0.5 font-sans text-[10px] font-bold text-white">
+                POST
+              </span>
+              <span className="text-[13px] text-[#93C5FD]">
+                /v1/webhooks/settlement
+              </span>
+            </div>
+            <span className="rounded-full bg-[#10B981]/15 px-3 py-1 font-sans text-[10.5px] font-semibold text-[#34D399]">
               200 OK • 38ms
             </span>
           </div>
-          <pre className="my-auto overflow-hidden text-[9px] text-[#CBD5E1] sm:text-[10px]">
+
+          <div className="grid grid-cols-12 items-center gap-5">
+            <div className="col-span-8 rounded-[10px] border border-white/10 bg-[#0A0F1E] p-4">
+              <pre className="text-[12px] leading-[1.65] text-[#CBD5E1]">
 {`{
   "order_id": "INV-JK-2026-0842",
   "payment_type": "qris_dynamic",
@@ -693,11 +1067,35 @@ function ApiIntegrationVisual() {
   "status": "settlement",
   "signature_verified": true
 }`}
-          </pre>
-          <div className="flex items-center gap-2 border-t border-white/10 pt-2 font-sans text-[9px] text-[#9CA3AF]">
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#34D399]" aria-hidden="true" />
-            <span className="truncate">
-              Idempotent lock &amp; HMAC-SHA512 signature verified
+              </pre>
+            </div>
+            <div className="col-span-4 space-y-2.5 font-sans">
+              {[
+                { label: "HMAC-SHA512", sub: "Signature valid" },
+                { label: "Idempotency", sub: "No duplicate lock" },
+                { label: "WA Receipt", sub: "Sent in 180ms" },
+              ].map((step) => (
+                <div
+                  key={step.label}
+                  className="rounded-[8px] border border-white/10 bg-white/5 px-3 py-2"
+                >
+                  <strong className="block text-[11px] font-semibold text-white">
+                    {step.label}
+                  </strong>
+                  <span className="text-[9.5px] text-[#34D399]">{step.sub}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 border-t border-white/10 pt-3.5 font-sans text-[11px] text-[#94A3B8]">
+            <ShieldCheck
+              className="h-4 w-4 shrink-0 text-[#34D399]"
+              aria-hidden="true"
+            />
+            <span>
+              Idempotent lock &amp; HMAC-SHA512 signature verified • Midtrans /
+              Xendit Ready
             </span>
           </div>
         </div>
@@ -705,28 +1103,42 @@ function ApiIntegrationVisual() {
 
       <iphone-16-max
         mode="light"
-        className="z-20 hidden aspect-[415/843] w-[134px] shrink-0 drop-shadow-[0_18px_28px_rgba(17,24,39,0.22)] sm:-ml-16 sm:inline-block lg:w-[142px]"
+        className="z-20 hidden aspect-[415/843] w-[138px] shrink-0 drop-shadow-[0_18px_28px_rgba(17,24,39,0.2)] sm:-ml-16 sm:inline-block lg:w-[152px]"
       >
-        <div className="flex h-full w-full flex-col justify-between bg-white px-2.5 pb-5 pt-8 text-center text-[#111827]">
-          <div>
-            <span className="text-[8px] font-bold tracking-[0.06em] text-[#145CF2] uppercase">
-              QRIS Otomatis
-            </span>
-            <div className="mx-auto mt-2.5 flex h-16 w-16 items-center justify-center rounded-[10px] border border-[#E5E7EB] bg-[#F8FAFC] text-[#111827]">
-              <QrCode className="h-11 w-11" aria-hidden="true" />
+        <ScaledFrameViewport
+          virtualWidth={260}
+          virtualHeight={528}
+          defaultScale={0.55}
+          className="bg-white"
+        >
+          <div className="flex h-full w-full flex-col justify-between px-4 pb-6 pt-12 text-center text-[#111827]">
+            <div>
+              <span className="text-[10.5px] font-bold tracking-[0.06em] text-[#145CF2] uppercase">
+                QRIS Otomatis
+              </span>
+              <p className="mt-1 text-[11px] text-[#6B7280]">
+                Invoice #INV-0842
+              </p>
+
+              <div className="mx-auto mt-5 flex h-32 w-32 items-center justify-center rounded-[16px] border border-[#E5E7EB] bg-[#F8FAFC] text-[#111827] shadow-xs">
+                <QrCode className="h-24 w-24" aria-hidden="true" />
+              </div>
+
+              <strong className="mt-5 block text-[21px] font-bold tracking-tight">
+                Rp 2.450.000
+              </strong>
+
+              <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#ECFDF5] px-3 py-1 text-[10.5px] font-semibold text-[#047857]">
+                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                Lunas Real-Time
+              </span>
             </div>
-            <strong className="mt-2.5 block text-[12px] font-bold">
-              Rp 2.450.000
-            </strong>
-            <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#ECFDF5] px-2 py-0.5 text-[7.5px] font-semibold text-[#047857]">
-              <CheckCircle2 className="h-2.5 w-2.5" aria-hidden="true" />
-              Lunas Real-Time
-            </span>
+
+            <div className="rounded-[9px] border border-[#E5E7EB] bg-[#F8FAFC] py-2.5 text-[10.5px] font-semibold text-[#374151]">
+              Webhook Verified
+            </div>
           </div>
-          <div className="rounded-[6px] bg-[#F3F4F6] py-1.5 text-[7.5px] font-medium text-[#4B5563]">
-            Webhook Verified
-          </div>
-        </div>
+        </ScaledFrameViewport>
       </iphone-16-max>
     </div>
   );
@@ -736,51 +1148,60 @@ function UiUxServiceVisual() {
   return (
     <div className="relative flex items-end gap-4 pb-1">
       <MacBookProFrame className="min-w-0 flex-1">
-        <div className="flex h-full w-full flex-col justify-between bg-[#F8FAFC] p-3 text-[#111827] sm:p-4">
-          <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-2">
-            <span className="text-[10px] font-bold">
-              Design System • Figma Tokens
-            </span>
-            <span className="rounded-full bg-[#EFF6FF] px-2 py-0.5 text-[8px] font-semibold text-[#145CF2]">
-              WCAG AA
+        <div className="flex h-full w-full flex-col justify-between bg-[#F8FAFC] p-6 text-[#111827]">
+          <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3.5">
+            <div className="flex items-center gap-2">
+              <Layers className="h-4 w-4 text-[#145CF2]" aria-hidden="true" />
+              <span className="text-[14px] font-semibold">
+                Design System • Figma Tokens
+              </span>
+            </div>
+            <span className="rounded-full bg-[#EFF6FF] px-3 py-1 text-[10px] font-semibold text-[#145CF2]">
+              WCAG AA Compliant
             </span>
           </div>
 
-          <div className="grid grid-cols-4 gap-1.5">
-            <div className="rounded-[6px] bg-[#145CF2] p-2 text-white">
-              <span className="block text-[7.5px] opacity-80">Primary</span>
-              <strong className="text-[8.5px]">#145CF2</strong>
+          <div className="grid grid-cols-4 gap-3">
+            <div className="rounded-[10px] bg-[#145CF2] p-3.5 text-white">
+              <span className="block text-[9.5px] opacity-80">Primary</span>
+              <strong className="mt-1 block text-[12px]">#145CF2</strong>
             </div>
-            <div className="rounded-[6px] bg-[#0A0B0E] p-2 text-white">
-              <span className="block text-[7.5px] opacity-80">Ink Dark</span>
-              <strong className="text-[8.5px]">#0A0B0E</strong>
+            <div className="rounded-[10px] bg-[#0F172A] p-3.5 text-white">
+              <span className="block text-[9.5px] opacity-80">Ink Slate</span>
+              <strong className="mt-1 block text-[12px]">#0F172A</strong>
             </div>
-            <div className="rounded-[6px] border border-[#E5E7EB] bg-white p-2">
-              <span className="block text-[7.5px] text-[#6B7280]">Surface</span>
-              <strong className="text-[8.5px]">#FFFFFF</strong>
+            <div className="rounded-[10px] border border-[#E2E8F0] bg-white p-3.5">
+              <span className="block text-[9.5px] text-[#64748B]">Surface</span>
+              <strong className="mt-1 block text-[12px]">#FFFFFF</strong>
             </div>
-            <div className="rounded-[6px] border border-[#E5E7EB] bg-[#F3F4F6] p-2">
-              <span className="block text-[7.5px] text-[#6B7280]">Muted</span>
-              <strong className="text-[8.5px]">#F3F4F6</strong>
+            <div className="rounded-[10px] border border-[#E2E8F0] bg-[#F1F5F9] p-3.5">
+              <span className="block text-[9.5px] text-[#64748B]">Muted</span>
+              <strong className="mt-1 block text-[12px]">#F1F5F9</strong>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-[7px] border border-[#E5E7EB] bg-white p-2">
-              <span className="block text-[7.5px] text-[#6B7280]">
+          <div className="grid grid-cols-2 gap-3.5">
+            <div className="rounded-[10px] border border-[#E2E8F0] bg-white p-4">
+              <span className="block text-[10px] text-[#64748B]">
                 Component Library
               </span>
-              <strong className="mt-0.5 block text-[10px]">
+              <strong className="mt-1 block text-[16px] font-bold">
                 60+ UI Variants
               </strong>
-            </div>
-            <div className="rounded-[7px] border border-[#E5E7EB] bg-white p-2">
-              <span className="block text-[7.5px] text-[#6B7280]">
-                Dev Handoff
+              <span className="mt-1 block text-[10px] text-[#64748B]">
+                Spacing 4pt grid &amp; focus states
               </span>
-              <strong className="mt-0.5 block text-[10px] text-[#059669]">
+            </div>
+            <div className="rounded-[10px] border border-[#E2E8F0] bg-white p-4">
+              <span className="block text-[10px] text-[#64748B]">
+                Engineering Handoff
+              </span>
+              <strong className="mt-1 block text-[16px] font-bold text-[#059669]">
                 Auto Layout Ready ✓
               </strong>
+              <span className="mt-1 block text-[10px] text-[#64748B]">
+                Responsive Desktop &amp; Mobile
+              </span>
             </div>
           </div>
         </div>
@@ -788,29 +1209,44 @@ function UiUxServiceVisual() {
 
       <iphone-16-max
         mode="light"
-        className="z-20 hidden aspect-[415/843] w-[132px] shrink-0 drop-shadow-[0_18px_28px_rgba(17,24,39,0.22)] sm:-ml-16 sm:inline-block lg:w-[140px]"
+        className="z-20 hidden aspect-[415/843] w-[138px] shrink-0 drop-shadow-[0_18px_28px_rgba(17,24,39,0.2)] sm:-ml-16 sm:inline-block lg:w-[152px]"
       >
-        <div className="flex h-full w-full flex-col justify-between bg-white px-2.5 pb-5 pt-8 text-[#111827]">
-          <div>
-            <span className="text-[7.5px] font-bold text-[#145CF2] uppercase">
-              Mobile Prototype
-            </span>
-            <p className="mt-1 text-[10px] font-bold leading-snug">
-              Alur Onboarding Mitra
-            </p>
-            <div className="mt-2 space-y-1.5">
-              <div className="rounded-[6px] border border-[#E5E7EB] bg-[#F8FAFC] p-1.5 text-[8px] font-medium">
-                01. Verifikasi Profil Usaha
-              </div>
-              <div className="rounded-[6px] border border-[#145CF2] bg-[#EFF6FF] p-1.5 text-[8px] font-semibold text-[#145CF2]">
-                02. Pilih Paket Layanan
+        <ScaledFrameViewport
+          virtualWidth={260}
+          virtualHeight={528}
+          defaultScale={0.55}
+          className="bg-white"
+        >
+          <div className="flex h-full w-full flex-col justify-between px-4 pb-6 pt-12 text-[#111827]">
+            <div>
+              <span className="text-[10px] font-bold tracking-[0.06em] text-[#145CF2] uppercase">
+                Mobile Prototype
+              </span>
+              <p className="mt-1.5 text-[16px] leading-snug font-semibold">
+                Alur Onboarding Mitra
+              </p>
+              <p className="mt-1 text-[10.5px] text-[#6B7280]">
+                Interactive flow sebelum coding dimulai
+              </p>
+
+              <div className="mt-5 space-y-2.5">
+                <div className="rounded-[10px] border border-[#E5E7EB] bg-[#F8FAFC] p-3 text-[11px] font-medium">
+                  01. Verifikasi Profil Usaha
+                </div>
+                <div className="rounded-[10px] border border-[#145CF2] bg-[#EFF6FF] p-3 text-[11px] font-semibold text-[#145CF2]">
+                  02. Pilih Paket Layanan
+                </div>
+                <div className="rounded-[10px] border border-[#E5E7EB] bg-white p-3 text-[11px] text-[#6B7280]">
+                  03. Konfirmasi &amp; Live Tracking
+                </div>
               </div>
             </div>
+
+            <div className="rounded-[9px] bg-[#145CF2] py-2.5 text-center text-[11px] font-semibold text-white">
+              Uji Prototipe
+            </div>
           </div>
-          <div className="rounded-[6px] bg-[#145CF2] py-1.5 text-center text-[8px] font-semibold text-white">
-            Uji Prototipe
-          </div>
-        </div>
+        </ScaledFrameViewport>
       </iphone-16-max>
     </div>
   );
