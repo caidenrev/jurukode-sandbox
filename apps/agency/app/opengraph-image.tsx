@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const size = {
@@ -7,7 +9,24 @@ export const size = {
 
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+async function loadHeroPortraitDataUri(): Promise<string | null> {
+  try {
+    const filePath = join(
+      process.cwd(),
+      "public",
+      "images",
+      "hero-client-happy.png",
+    );
+    const buffer = await readFile(filePath);
+    return `data:image/png;base64,${buffer.toString("base64")}`;
+  } catch {
+    return null;
+  }
+}
+
+export default async function OpenGraphImage() {
+  const heroPortrait = await loadHeroPortraitDataUri();
+
   return new ImageResponse(
     (
       <div
@@ -16,24 +35,65 @@ export default function OpenGraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          backgroundColor: "#F8FAFC",
-          backgroundImage:
-            "linear-gradient(135deg, #FFFFFF 0%, #F3F6FF 58%, #E6EEFF 100%)",
+          backgroundColor: "#F3F4F6",
           color: "#111827",
           fontFamily: "sans-serif",
+          position: "relative",
         }}
       >
-        {/* Top Brand Accent Bar */}
+        {/* Top White Navbar Strip */}
         <div
           style={{
             width: "100%",
-            height: "8px",
-            backgroundColor: "#145CF2",
+            height: "72px",
+            backgroundColor: "#FFFFFF",
+            borderBottom: "1px solid #ECEEF2",
             display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: "0 56px",
           }}
-        />
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <div
+              style={{
+                width: "36px",
+                height: "36px",
+                borderRadius: "8px",
+                backgroundColor: "#145CF2",
+                color: "#FFFFFF",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: "16px",
+                fontWeight: 700,
+              }}
+            >
+              JK
+            </div>
+            <div style={{ fontSize: "22px", fontWeight: 700, color: "#111827" }}>
+              JuruKode
+            </div>
+          </div>
 
-        {/* Main Split Layout */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              backgroundColor: "#145CF2",
+              color: "#FFFFFF",
+              borderRadius: "8px",
+              padding: "10px 18px",
+              fontSize: "13px",
+              fontWeight: 700,
+              letterSpacing: "0.04em",
+            }}
+          >
+            CHAT SEKARANG
+          </div>
+        </div>
+
+        {/* Hero Split Content */}
         <div
           style={{
             flex: 1,
@@ -41,231 +101,157 @@ export default function OpenGraphImage() {
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "space-between",
-            padding: "48px 56px",
-            gap: "44px",
+            paddingLeft: "56px",
+            paddingRight: "28px",
+            position: "relative",
           }}
         >
-          {/* Left Content Column */}
+          {/* Left Copy Column */}
           <div
             style={{
-              flex: 1,
+              width: "560px",
               display: "flex",
               flexDirection: "column",
-              justifyContent: "space-between",
-              height: "100%",
+              justifyContent: "center",
+              gap: "20px",
             }}
           >
-            {/* Brand Header */}
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "14px",
-              }}
-            >
-              <div
-                style={{
-                  width: "46px",
-                  height: "46px",
-                  borderRadius: "10px",
-                  backgroundColor: "#145CF2",
-                  color: "#FFFFFF",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: "20px",
-                  fontWeight: 700,
-                }}
-              >
-                JK
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                }}
-              >
-                <div style={{ fontSize: "24px", fontWeight: 700, color: "#111827" }}>
-                  JuruKode Technology
-                </div>
-                <div style={{ fontSize: "14px", fontWeight: 600, color: "#145CF2" }}>
-                  SOFTWARE HOUSE B2B INDONESIA
-                </div>
-              </div>
-            </div>
-
-            {/* Hero Headline & Subtitle */}
             <div
               style={{
                 display: "flex",
                 flexDirection: "column",
-                gap: "16px",
+                fontSize: "52px",
+                lineHeight: 1.08,
+                fontWeight: 600,
+                letterSpacing: "-0.03em",
               }}
             >
+              <span style={{ color: "#111827" }}>Bangun Sistem &amp;</span>
+              <span style={{ color: "#145CF2" }}>Kembangkan Bisnis</span>
+            </div>
+
+            <div
+              style={{
+                fontSize: "18px",
+                lineHeight: 1.5,
+                color: "#6B7280",
+                maxWidth: "510px",
+              }}
+            >
+              Partner software house B2B terpercaya untuk UMKM hingga korporasi di
+              Indonesia. Website berkinerja tinggi, ERP custom, aplikasi mobile, dan
+              automasi AI.
+            </div>
+
+            {/* Dual CTA Buttons */}
+            <div style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "4px" }}>
               <div
                 style={{
-                  fontSize: "46px",
-                  lineHeight: 1.12,
+                  display: "flex",
+                  alignItems: "center",
+                  backgroundColor: "#145CF2",
+                  color: "#FFFFFF",
+                  borderRadius: "8px",
+                  padding: "13px 20px",
+                  fontSize: "13px",
                   fontWeight: 700,
-                  color: "#111827",
-                  letterSpacing: "-0.02em",
+                  letterSpacing: "0.04em",
                 }}
               >
-                Bangun Sistem, Website, ERP &amp; AI untuk Bisnis Anda
+                KONSULTASI GRATIS VIA WA
               </div>
               <div
                 style={{
-                  fontSize: "20px",
-                  lineHeight: 1.45,
-                  color: "#4B5563",
+                  display: "flex",
+                  alignItems: "center",
+                  backgroundColor: "#FFFFFF",
+                  color: "#111827",
+                  border: "1.5px solid #D1D5DB",
+                  borderRadius: "8px",
+                  padding: "13px 20px",
+                  fontSize: "13px",
+                  fontWeight: 700,
+                  letterSpacing: "0.04em",
                 }}
               >
-                Solusi digital custom untuk UMKM hingga korporasi dengan arsitektur
-                modern dan full source code ownership.
+                LIHAT PAKET HARGA
               </div>
             </div>
 
-            {/* Service Pills */}
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "row",
-                flexWrap: "wrap",
-                gap: "10px",
-              }}
-            >
-              {["Website & Web App", "ERP / CRM", "Mobile App", "AI & Integrasi"].map(
-                (label) => (
+            {/* Trust Avatars & Rating */}
+            <div style={{ display: "flex", alignItems: "center", gap: "14px", marginTop: "6px" }}>
+              <div style={{ display: "flex", alignItems: "center" }}>
+                {[
+                  { label: "HW", bg: "#145CF2" },
+                  { label: "RK", bg: "#111827" },
+                  { label: "DP", bg: "#2563EB" },
+                ].map((av, idx) => (
                   <div
-                    key={label}
+                    key={av.label}
                     style={{
+                      width: "34px",
+                      height: "34px",
+                      borderRadius: "999px",
+                      backgroundColor: av.bg,
+                      color: "#FFFFFF",
+                      border: "2px solid #FFFFFF",
                       display: "flex",
                       alignItems: "center",
-                      backgroundColor: "#FFFFFF",
-                      border: "1.5px solid #D6E2FF",
-                      borderRadius: "999px",
-                      padding: "8px 16px",
-                      fontSize: "15px",
-                      fontWeight: 600,
-                      color: "#145CF2",
+                      justifyContent: "center",
+                      fontSize: "11px",
+                      fontWeight: 700,
+                      marginLeft: idx === 0 ? "0px" : "-8px",
                     }}
                   >
-                    {label}
+                    {av.label}
                   </div>
-                ),
-              )}
+                ))}
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "2px" }}>
+                  {[0, 1, 2, 3, 4].map((idx) => (
+                    <svg
+                      key={idx}
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="#111827"
+                    >
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                  ))}
+                </div>
+                <div style={{ fontSize: "13px", color: "#6B7280" }}>
+                  4.9 / 5 dari 40+ proyek bisnis, agensi, dan korporasi
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Right Architectural Highlight Card */}
+          {/* Right Hero Trio Portrait */}
           <div
             style={{
-              width: "350px",
+              width: "560px",
               height: "100%",
               display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              backgroundColor: "#0F172A",
-              borderRadius: "20px",
-              padding: "28px",
-              color: "#FFFFFF",
-              boxShadow: "0 20px 40px rgba(15, 23, 42, 0.16)",
+              alignItems: "flex-end",
+              justifyContent: "flex-end",
+              overflow: "hidden",
             }}
           >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                backgroundColor: "rgba(255, 255, 255, 0.08)",
-                borderRadius: "999px",
-                padding: "8px 14px",
-                fontSize: "14px",
-                fontWeight: 600,
-                color: "#E2E8F0",
-              }}
-            >
-              <div
+            {heroPortrait && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={heroPortrait}
+                alt="Tim dan klien JuruKode Technology"
                 style={{
-                  width: "8px",
-                  height: "8px",
-                  borderRadius: "999px",
-                  backgroundColor: "#22C55E",
-                  display: "flex",
+                  width: "560px",
+                  height: "540px",
+                  objectFit: "contain",
+                  objectPosition: "bottom right",
                 }}
               />
-              Konsultasi Arsitektur Gratis
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "16px",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  borderBottom: "1px solid rgba(255, 255, 255, 0.12)",
-                  paddingBottom: "14px",
-                }}
-              >
-                <div style={{ fontSize: "26px", fontWeight: 700, color: "#FFFFFF" }}>
-                  99,9% SLA
-                </div>
-                <div style={{ fontSize: "14px", color: "#94A3B8" }}>
-                  Monitoring &amp; Maintenance 24/7
-                </div>
-              </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  borderBottom: "1px solid rgba(255, 255, 255, 0.12)",
-                  paddingBottom: "14px",
-                }}
-              >
-                <div style={{ fontSize: "26px", fontWeight: 700, color: "#FFFFFF" }}>
-                  100% Ownership
-                </div>
-                <div style={{ fontSize: "14px", color: "#94A3B8" }}>
-                  Full Source Code &amp; Dokumentasi
-                </div>
-              </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                }}
-              >
-                <div style={{ fontSize: "26px", fontWeight: 700, color: "#FFFFFF" }}>
-                  QRIS &amp; API Ready
-                </div>
-                <div style={{ fontSize: "14px", color: "#94A3B8" }}>
-                  Midtrans • Xendit • WhatsApp Bot
-                </div>
-              </div>
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                backgroundColor: "#145CF2",
-                borderRadius: "10px",
-                padding: "14px 18px",
-                fontSize: "16px",
-                fontWeight: 700,
-                color: "#FFFFFF",
-              }}
-            >
-              Konsultasi via WhatsApp
-            </div>
+            )}
           </div>
         </div>
       </div>
