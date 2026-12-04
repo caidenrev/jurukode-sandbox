@@ -1002,7 +1002,11 @@ describe("PortfolioDetailView", () => {
             role: "Lead Product Designer",
             division: "UI/UX Design",
             bio: "Mengawal pengalaman pengguna dan design system.",
-            linkedinUrl: "javascript:alert(1)",
+            linkedinUrl: JSON.stringify([
+              "https://instagram.com/dinalestari",
+              "https://github.com/dinalestari",
+              "javascript:alert(1)",
+            ]),
             isLead: false,
           },
         ]}
@@ -1026,12 +1030,23 @@ describe("PortfolioDetailView", () => {
     ).toHaveAttribute("src", "/images/team-reza.jpg");
     expect(screen.getAllByText("DL").length).toBeGreaterThanOrEqual(1);
 
-    const profileLink = screen.getByRole("link", { name: /LinkedIn/i });
-    expect(profileLink).toHaveAttribute(
+    const singleProfileLink = screen.getByRole("link", { name: /LinkedIn/i });
+    expect(singleProfileLink).toHaveAttribute(
       "href",
       "https://linkedin.com/in/reza-pratama",
     );
-    expect(profileLink).toHaveClass("bg-[var(--brand-accent,#145CF2)]", "text-white");
-    expect(screen.queryAllByRole("link")).toHaveLength(1);
+    expect(singleProfileLink).toHaveClass(
+      "w-1/2",
+      "bg-[var(--brand-accent,#145CF2)]",
+      "text-white",
+    );
+
+    const instagramLink = screen.getByRole("link", { name: /Instagram/i });
+    expect(instagramLink).toHaveAttribute("href", "https://instagram.com/dinalestari");
+
+    const githubLink = screen.getByRole("link", { name: /GitHub/i });
+    expect(githubLink).toHaveAttribute("href", "https://github.com/dinalestari");
+
+    expect(screen.queryAllByRole("link")).toHaveLength(3);
   });
 });

@@ -12,6 +12,38 @@ export interface TeamOrganizationGridProps {
   members: TeamMemberItem[];
 }
 
+function parseSocialProfileLinks(raw?: string): Array<{ href: string; host: string }> {
+  const trimmed = raw?.trim();
+  if (!trimmed) {
+    return [];
+  }
+
+  let candidates: string[] = [];
+  if (trimmed.startsWith("[")) {
+    try {
+      const parsed: unknown = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) {
+        candidates = parsed.filter((item): item is string => typeof item === "string");
+      }
+    } catch {
+      candidates = [trimmed];
+    }
+  } else {
+    candidates = trimmed.split(/\r?\n/);
+  }
+
+  const seen = new Set<string>();
+  const results: Array<{ href: string; host: string }> = [];
+  for (const candidate of candidates) {
+    const safe = parseSafeHttpUrl(candidate);
+    if (safe && !seen.has(safe.href)) {
+      seen.add(safe.href);
+      results.push(safe);
+    }
+  }
+  return results;
+}
+
 function getSocialPlatformMeta(host: string): {
   label: string;
   icon: ReactNode;
@@ -101,7 +133,7 @@ function TeamMemberCard({
   patternSuffix: string;
   isClone?: boolean;
 }) {
-  const safeProfile = parseSafeHttpUrl(member.linkedinUrl);
+  const safeProfiles = parseSocialProfileLinks(member.linkedinUrl);
   const initials = getInitials(member.name);
 
   return (
@@ -191,24 +223,37 @@ function TeamMemberCard({
           )}
         </div>
 
-        {safeProfile && (() => {
-          const platform = getSocialPlatformMeta(safeProfile.host);
-          return (
-            <div className="mt-4 border-t border-[#ECEEF2] pt-3">
-              <a
-                href={safeProfile.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                tabIndex={isClone ? -1 : undefined}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-[8px] bg-[var(--brand-accent,#145CF2)] px-3.5 py-2 text-[11.5px] font-semibold text-white transition-colors hover:bg-[var(--brand-accent-hover,#0F4CD1)]"
-              >
-                {platform.icon}
-                <span>{platform.label}</span>
-                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              </a>
+        {safeProfiles.length > 0 && (
+          <div className="mt-4 border-t border-[#ECEEF2] pt-3">
+            <div
+              className={
+                safeProfiles.length === 1
+                  ? "flex"
+                  : "grid grid-cols-2 gap-2"
+              }
+            >
+              {safeProfiles.map((profile) => {
+                const platform = getSocialPlatformMeta(profile.host);
+                return (
+                  <a
+                    key={profile.href}
+                    href={profile.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={isClone ? -1 : undefined}
+                    className={`inline-flex items-center justify-center gap-1.5 rounded-[8px] bg-[var(--brand-accent,#145CF2)] px-3 py-2 text-[11.5px] font-semibold text-white transition-colors hover:bg-[var(--brand-accent-hover,#0F4CD1)] ${
+                      safeProfiles.length === 1 ? "w-1/2" : "w-full min-w-0"
+                    }`}
+                  >
+                    {platform.icon}
+                    <span className="truncate">{platform.label}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  </a>
+                );
+              })}
             </div>
-          );
-        })()}
+          </div>
+        )}
       </div>
     </article>
   );

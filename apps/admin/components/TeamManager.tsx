@@ -82,6 +82,39 @@ function detectSocialPlatform(url?: string): SocialPlatformKey {
   return "website";
 }
 
+function parseSocialLinksList(raw?: string): string[] {
+  const trimmed = raw?.trim();
+  if (!trimmed) {
+    return [""];
+  }
+  if (trimmed.startsWith("[")) {
+    try {
+      const parsed: unknown = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) {
+        const items = parsed
+          .filter((item): item is string => typeof item === "string")
+          .map((item) => item.trim())
+          .filter(Boolean);
+        return items.length > 0 ? items : [""];
+      }
+    } catch {
+      return [trimmed];
+    }
+  }
+  const lines = trimmed
+    .split(/\r?\n/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+  return lines.length > 0 ? lines : [""];
+}
+
+function serializeSocialLinksList(links: string[]): string {
+  const clean = links.map((item) => item.trim()).filter(Boolean);
+  if (clean.length === 0) return "";
+  if (clean.length === 1) return clean[0]!;
+  return JSON.stringify(clean);
+}
+
 function makeEmptyMember(
   siteKey: CmsSiteKey,
   count: number,
@@ -149,6 +182,9 @@ export function TeamManager({
   const [draft, setDraft] = useState<CmsTeamMemberRecord>(
     initialItems[0] ?? makeEmptyMember(siteKey, initialItems.length),
   );
+  const [socialRows, setSocialRows] = useState<string[]>(() =>
+    parseSocialLinksList(initialItems[0]?.linkedinUrl),
+  );
   const [feedback, setFeedback] = useState<{ ok: boolean; message: string } | null>(
     null,
   );
@@ -157,9 +193,19 @@ export function TeamManager({
   const publishedCount = initialItems.filter((item) => item.isPublished).length;
   const hiddenCount = initialItems.length - publishedCount;
 
+  function updateSocialRows(nextRows: string[]) {
+    const normalized = nextRows.length > 0 ? nextRows : [""];
+    setSocialRows(normalized);
+    setDraft((p) => ({
+      ...p,
+      linkedinUrl: serializeSocialLinksList(normalized),
+    }));
+  }
+
   function selectItem(item: CmsTeamMemberRecord) {
     setSelectedKey(item.memberKey);
     setDraft(item);
+    setSocialRows(parseSocialLinksList(item.linkedinUrl));
     setFeedback(null);
   }
 
@@ -167,6 +213,7 @@ export function TeamManager({
     const empty = makeEmptyMember(siteKey, initialItems.length);
     setSelectedKey("__new__");
     setDraft(empty);
+    setSocialRows([""]);
     setFeedback(null);
   }
 
@@ -193,6 +240,7 @@ export function TeamManager({
       if (res.ok && res.saved) {
         setSelectedKey(res.saved.memberKey);
         setDraft(res.saved);
+        setSocialRows(parseSocialLinksList(res.saved.linkedinUrl));
         router.refresh();
       }
     });
@@ -507,47 +555,84 @@ export function TeamManager({
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-[12px] font-medium text-[#374151]">
-                Profil / Sosial Media (Opsional)
-              </label>
-              <div className="mt-1 grid grid-cols-1 gap-2 sm:grid-cols-[190px_1fr]">
-                <select
-                  aria-label="Platform Profil"
-                  value={detectSocialPlatform(draft.linkedinUrl)}
-                  onChange={(e) => {
-                    const selected = SOCIAL_PLATFORM_OPTIONS.find(
-                      (opt) => opt.key === e.target.value,
-                    );
-                    if (!selected) return;
-                    const current = (draft.linkedinUrl ?? "").trim();
-                    const isEmptyOrPrefixOnly =
-                      !current ||
-                      SOCIAL_PLATFORM_OPTIONS.some((opt) => opt.prefix === current);
-                    if (isEmptyOrPrefixOnly) {
-                      setDraft((p) => ({ ...p, linkedinUrl: selected.prefix }));
-                    }
-                  }}
-                  className="w-full rounded-[8px] border border-[#D1D5DB] bg-white px-3 py-2 text-[13px]"
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label className="block text-[12px] font-medium text-[#374151]">
+                  Profil &amp; Sosial Media (Opsional — bisa lebih dari 1)
+                </label>
+                <button
+                  type="button"
+                  onClick={() => updateSocialRows([...socialRows, ""])}
+                  className="inline-flex items-center gap-1 rounded-[6px] border border-[#D1D5DB] bg-white px-2.5 py-1 text-[11px] font-medium text-[#111827] hover:bg-[#F9FAFB]"
                 >
-                  {SOCIAL_PLATFORM_OPTIONS.map((opt) => (
-                    <option key={opt.key} value={opt.key}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
-                <input
-                  type="url"
-                  value={draft.linkedinUrl ?? ""}
-                  onChange={(e) =>
-                    setDraft((p) => ({ ...p, linkedinUrl: e.target.value }))
-                  }
-                  placeholder={
-                    SOCIAL_PLATFORM_OPTIONS.find(
-                      (opt) => opt.key === detectSocialPlatform(draft.linkedinUrl),
-                    )?.placeholder ?? "https://..."
-                  }
-                  className="w-full rounded-[8px] border border-[#D1D5DB] px-3 py-2 text-[13px]"
-                />
+                  <Plus className="h-3 w-3" aria-hidden="true" />
+                  <span>Tambah Sosial Media</span>
+                </button>
+              </div>
+              <div className="mt-1.5 space-y-2">
+                {socialRows.map((rowUrl, rowIdx) => {
+                  const detected = detectSocialPlatform(rowUrl);
+                  return (
+                    <div
+                      key={rowIdx}
+                      className="grid grid-cols-1 gap-2 sm:grid-cols-[170px_1fr_auto]"
+                    >
+                      <select
+                        aria-label={`Platform Profil ${rowIdx + 1}`}
+                        value={detected}
+                        onChange={(e) => {
+                          const selected = SOCIAL_PLATFORM_OPTIONS.find(
+                            (opt) => opt.key === e.target.value,
+                          );
+                          if (!selected) return;
+                          const current = rowUrl.trim();
+                          const isEmptyOrPrefixOnly =
+                            !current ||
+                            SOCIAL_PLATFORM_OPTIONS.some(
+                              (opt) => opt.prefix === current,
+                            );
+                          if (isEmptyOrPrefixOnly) {
+                            const next = [...socialRows];
+                            next[rowIdx] = selected.prefix;
+                            updateSocialRows(next);
+                          }
+                        }}
+                        className="w-full rounded-[8px] border border-[#D1D5DB] bg-white px-3 py-2 text-[13px]"
+                      >
+                        {SOCIAL_PLATFORM_OPTIONS.map((opt) => (
+                          <option key={opt.key} value={opt.key}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </select>
+                      <input
+                        type="url"
+                        value={rowUrl}
+                        onChange={(e) => {
+                          const next = [...socialRows];
+                          next[rowIdx] = e.target.value;
+                          updateSocialRows(next);
+                        }}
+                        placeholder={
+                          SOCIAL_PLATFORM_OPTIONS.find(
+                            (opt) => opt.key === detected,
+                          )?.placeholder ?? "https://..."
+                        }
+                        className="w-full rounded-[8px] border border-[#D1D5DB] px-3 py-2 text-[13px]"
+                      />
+                      <button
+                        type="button"
+                        aria-label={`Hapus sosial media ${rowIdx + 1}`}
+                        onClick={() => {
+                          const next = socialRows.filter((_, idx) => idx !== rowIdx);
+                          updateSocialRows(next.length > 0 ? next : [""]);
+                        }}
+                        className="inline-flex h-[38px] items-center justify-center rounded-[8px] border border-[#E5E7EB] px-2.5 text-[#6B7280] hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
