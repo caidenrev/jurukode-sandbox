@@ -1018,14 +1018,17 @@ describe("PortfolioDetailView", () => {
     expect(container.querySelector('[data-ui="marquee-fade-right"]')).toBeInTheDocument();
 
     const leadDivision = screen.getAllByText("Architecture")[0];
-    expect(leadDivision).toHaveClass("text-[#111827]");
+    expect(leadDivision).toHaveClass("text-[#6B7280]");
     expect(leadDivision).not.toHaveClass("rounded-full");
+
+    const leadName = screen.getAllByText("Reza Pratama")[0];
+    expect(leadName).toHaveClass("text-[#111827]");
 
     const leadRole = screen.getAllByText("Principal Solution Architect")[0];
     expect(leadRole).toHaveClass("text-[#6B7280]");
 
     const memberDivision = screen.getAllByText("UI/UX Design")[0];
-    expect(memberDivision).toHaveClass("text-[#111827]");
+    expect(memberDivision).toHaveClass("text-[#6B7280]");
     expect(memberDivision).not.toHaveClass("rounded-full");
 
     expect(screen.queryByText("Inti")).not.toBeInTheDocument();
