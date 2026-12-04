@@ -26,7 +26,8 @@
   will-change: transform;
 }
 
-.jk-marquee-viewport:hover .jk-marquee-track {
+.jk-marquee-viewport:hover .jk-marquee-track,
+.jk-marquee-viewport:focus-within .jk-marquee-track {
   animation-play-state: paused;
 }
 

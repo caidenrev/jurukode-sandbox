@@ -11,15 +11,23 @@ export interface TeamOrganizationGridProps {
   members: TeamMemberItem[];
 }
 
-function TeamMemberCard({ member }: { member: TeamMemberItem }) {
+function TeamMemberCard({
+  member,
+  patternSuffix,
+  isClone = false,
+}: {
+  member: TeamMemberItem;
+  patternSuffix: string;
+  isClone?: boolean;
+}) {
   const safeProfile = parseSafeHttpUrl(member.linkedinUrl);
   const initials = getInitials(member.name);
 
   return (
     <article
       data-ui="team-member-card"
-      tabIndex={0}
-      className={`group flex min-w-0 flex-col overflow-hidden rounded-[12px] border bg-white outline-none transition-all focus-visible:ring-2 focus-visible:ring-[var(--brand-accent,#145CF2)] ${
+      tabIndex={isClone ? -1 : 0}
+      className={`group flex w-[280px] shrink-0 flex-col overflow-hidden rounded-[12px] border bg-white outline-none transition-all sm:w-[310px] focus-visible:ring-2 focus-visible:ring-[var(--brand-accent,#145CF2)] ${
         member.isLead
           ? "border-[#DCE6FF] hover:border-[var(--brand-accent,#145CF2)]/50"
           : "border-[#ECEEF2] hover:border-[var(--brand-accent,#145CF2)]/35"
@@ -31,6 +39,7 @@ function TeamMemberCard({ member }: { member: TeamMemberItem }) {
             src={member.photoSrc}
             alt={member.photoAlt || `Foto ${member.name} — ${member.role}`}
             loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : (
@@ -41,7 +50,7 @@ function TeamMemberCard({ member }: { member: TeamMemberItem }) {
             >
               <defs>
                 <pattern
-                  id={`team-grid-${member.id}`}
+                  id={`team-grid-${member.id}-${patternSuffix}`}
                   width="24"
                   height="24"
                   patternUnits="userSpaceOnUse"
@@ -57,7 +66,7 @@ function TeamMemberCard({ member }: { member: TeamMemberItem }) {
               <rect
                 width="100%"
                 height="100%"
-                fill={`url(#team-grid-${member.id})`}
+                fill={`url(#team-grid-${member.id}-${patternSuffix})`}
               />
             </svg>
             <span
@@ -78,10 +87,10 @@ function TeamMemberCard({ member }: { member: TeamMemberItem }) {
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span
-              className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.04em] uppercase ${
+              className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.04em] text-white uppercase ${
                 member.isLead
-                  ? "bg-[#EFF6FF] text-[var(--brand-accent,#145CF2)]"
-                  : "bg-[#F3F4F6] text-[#4B5563]"
+                  ? "bg-[var(--brand-accent,#145CF2)]"
+                  : "bg-[#111827]"
               }`}
             >
               {member.division || "Engineering"}
@@ -116,6 +125,7 @@ function TeamMemberCard({ member }: { member: TeamMemberItem }) {
               href={safeProfile.href}
               target="_blank"
               rel="noopener noreferrer"
+              tabIndex={isClone ? -1 : undefined}
               className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#111827] transition-colors hover:text-[var(--brand-accent,#145CF2)]"
             >
               <span>Lihat Profil ({safeProfile.host})</span>
@@ -128,19 +138,34 @@ function TeamMemberCard({ member }: { member: TeamMemberItem }) {
   );
 }
 
-function getTierGridClass(count: number): string {
-  if (count === 1) return "mx-auto grid max-w-[380px] grid-cols-1 gap-5";
-  if (count === 2) {
-    return "mx-auto grid max-w-[780px] grid-cols-1 gap-5 sm:grid-cols-2";
+function buildMarqueeSet(members: TeamMemberItem[]): Array<{
+  member: TeamMemberItem;
+  isPaddingCopy: boolean;
+  keySuffix: string;
+}> {
+  const repeatCount = Math.max(1, Math.ceil(4 / members.length));
+  const items: Array<{
+    member: TeamMemberItem;
+    isPaddingCopy: boolean;
+    keySuffix: string;
+  }> = [];
+
+  for (let pass = 0; pass < repeatCount; pass += 1) {
+    for (const member of members) {
+      items.push({
+        member,
+        isPaddingCopy: pass > 0,
+        keySuffix: `p${pass}-${member.id}`,
+      });
+    }
   }
-  if (count === 3) return "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3";
-  return "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4";
+
+  return items;
 }
 
 /**
- * Two-tier organizational team grid matching JuruKode's Swiss card aesthetic.
- * Automatically separates leadership (`isLead`) and engineering members with a
- * minimalist hairline connector when both tiers exist.
+ * Auto-sliding horizontal team slider matching JuruKode's Swiss card aesthetic,
+ * with smooth left/right edge fades inside the layout container.
  */
 export function TeamOrganizationGrid({
   id = "team",
@@ -153,9 +178,7 @@ export function TeamOrganizationGrid({
     return null;
   }
 
-  const leads = members.filter((member) => Boolean(member.isLead));
-  const squadMembers = members.filter((member) => !member.isLead);
-  const showHierarchySplit = leads.length > 0 && squadMembers.length > 0;
+  const marqueeSet = buildMarqueeSet(members);
 
   return (
     <section
@@ -172,41 +195,55 @@ export function TeamOrganizationGrid({
         </div>
 
         <RevealSection className="mt-10">
-          {showHierarchySplit ? (
-            <div>
-              <div className="mb-4 flex justify-center">
-                <span className="rounded-full border border-[#DCE6FF] bg-white px-3.5 py-1 text-[10px] font-semibold tracking-[0.06em] text-[var(--brand-accent,#145CF2)] uppercase">
-                  Pimpinan &amp; Arsitek Utama
-                </span>
-              </div>
+          <div
+            data-ui="team-marquee"
+            style={{ contain: "layout style paint" }}
+            className="jk-marquee-viewport relative overflow-hidden"
+          >
+            <div
+              aria-hidden="true"
+              data-ui="marquee-fade-left"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#F3F4F6] to-transparent sm:w-16 lg:w-24"
+            />
+            <div
+              aria-hidden="true"
+              data-ui="marquee-fade-right"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#F3F4F6] to-transparent sm:w-16 lg:w-24"
+            />
 
-              <div className={getTierGridClass(leads.length)}>
-                {leads.map((member) => (
-                  <TeamMemberCard key={member.id} member={member} />
+            <div className="jk-marquee-track flex w-max items-stretch">
+              <div className="flex shrink-0 items-stretch gap-5 pr-5">
+                {marqueeSet.map(({ member, isPaddingCopy, keySuffix }) => (
+                  <div
+                    key={`a-${keySuffix}`}
+                    aria-hidden={isPaddingCopy || undefined}
+                    className="flex"
+                  >
+                    <TeamMemberCard
+                      member={member}
+                      patternSuffix={`a-${keySuffix}`}
+                      isClone={isPaddingCopy}
+                    />
+                  </div>
                 ))}
               </div>
 
-              <div aria-hidden="true" className="flex flex-col items-center py-2">
-                <div className="h-6 w-px bg-[#D1D5DB]" />
-                <span className="rounded-full border border-[#ECEEF2] bg-white px-3.5 py-1 text-[10px] font-semibold tracking-[0.06em] text-[#6B7280] uppercase">
-                  Squad Engineering &amp; Operasional
-                </span>
-                <div className="h-6 w-px bg-[#D1D5DB]" />
-              </div>
-
-              <div className={getTierGridClass(squadMembers.length)}>
-                {squadMembers.map((member) => (
-                  <TeamMemberCard key={member.id} member={member} />
+              <div
+                aria-hidden="true"
+                className="flex shrink-0 items-stretch gap-5 pr-5"
+              >
+                {marqueeSet.map(({ member, keySuffix }) => (
+                  <div key={`b-${keySuffix}`} className="flex">
+                    <TeamMemberCard
+                      member={member}
+                      patternSuffix={`b-${keySuffix}`}
+                      isClone
+                    />
+                  </div>
                 ))}
               </div>
             </div>
-          ) : (
-            <div className={getTierGridClass(members.length)}>
-              {members.map((member) => (
-                <TeamMemberCard key={member.id} member={member} />
-              ))}
-            </div>
-          )}
+          </div>
         </RevealSection>
       </div>
     </section>

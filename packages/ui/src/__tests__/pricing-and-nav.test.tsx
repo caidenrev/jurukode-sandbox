@@ -979,8 +979,8 @@ describe("PortfolioDetailView", () => {
     expect(screen.getByText("LLM RAG")).toBeInTheDocument();
   });
 
-  it("renders TeamOrganizationGrid with leadership split, photos, safe profile links, and initial fallback", () => {
-    render(
+  it("renders TeamOrganizationGrid as auto-slide marquee with edge fades, solid division badges, photos, safe profile links, and initial fallback", () => {
+    const { container } = render(
       <TeamOrganizationGrid
         headingTop="Struktur Organisasi"
         headingMuted="Tim Inti JuruKode"
@@ -1009,13 +1009,20 @@ describe("PortfolioDetailView", () => {
       />,
     );
 
-    expect(screen.getByText("Pimpinan & Arsitek Utama")).toBeInTheDocument();
-    expect(screen.getByText("Squad Engineering & Operasional")).toBeInTheDocument();
-    expect(screen.getByAltText("Foto Reza Pratama — Principal Solution Architect")).toHaveAttribute(
-      "src",
-      "/images/team-reza.jpg",
-    );
-    expect(screen.getByText("DL")).toBeInTheDocument();
+    expect(container.querySelector('[data-ui="team-marquee"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-ui="marquee-fade-left"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-ui="marquee-fade-right"]')).toBeInTheDocument();
+
+    const leadBadges = screen.getAllByText("Architecture");
+    expect(leadBadges[0]).toHaveClass("bg-[var(--brand-accent,#145CF2)]", "text-white");
+
+    const memberBadges = screen.getAllByText("UI/UX Design");
+    expect(memberBadges[0]).toHaveClass("bg-[#111827]", "text-white");
+
+    expect(
+      screen.getAllByAltText("Foto Reza Pratama — Principal Solution Architect")[0],
+    ).toHaveAttribute("src", "/images/team-reza.jpg");
+    expect(screen.getAllByText("DL").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByRole("link", { name: /Lihat Profil/i })).toHaveAttribute(
       "href",
       "https://linkedin.com/in/reza-pratama",
