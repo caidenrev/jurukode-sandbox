@@ -55,24 +55,32 @@ export default async function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <svg
+              width="36"
+              height="36"
+              viewBox="0 0 256 256"
+            >
+              <g transform="translate(-14.98 -13.86) scale(1.117)">
+                <path
+                  fill="#111827"
+                  d="M 78 32 H 118 V 172 A 50 50 0 0 1 18 172 V 152 H 58 V 172 A 10 10 0 0 0 78 172 V 32 Z"
+                />
+                <path
+                  fill="#145CF2"
+                  d="M 142 128 L 196 34 H 238 L 184 128 L 238 222 H 196 L 142 128 Z"
+                />
+              </g>
+            </svg>
             <div
               style={{
-                width: "36px",
-                height: "36px",
-                borderRadius: "8px",
-                backgroundColor: "#145CF2",
-                color: "#FFFFFF",
                 display: "flex",
                 alignItems: "center",
-                justifyContent: "center",
-                fontSize: "16px",
-                fontWeight: 700,
+                fontSize: "22px",
+                letterSpacing: "-0.02em",
               }}
             >
-              JK
-            </div>
-            <div style={{ fontSize: "22px", fontWeight: 700, color: "#111827" }}>
-              JuruKode
+              <span style={{ fontWeight: 700, color: "#111827" }}>Juru</span>
+              <span style={{ fontWeight: 500, color: "#145CF2" }}>Kode</span>
             </div>
           </div>
 
