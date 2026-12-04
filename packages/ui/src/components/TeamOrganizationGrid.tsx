@@ -198,24 +198,14 @@ function TeamMemberCard({
 
       <div className="flex flex-1 flex-col justify-between p-5">
         <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.04em] text-white uppercase ${
-                member.isLead
-                  ? "bg-[var(--brand-accent,#145CF2)]"
-                  : "bg-[#111827]"
-              }`}
-            >
-              {member.division || "Engineering"}
-            </span>
+          <div className="text-[12.5px] leading-[1.25] font-normal tracking-[-0.03em]">
+            <p className="text-[#111827]">{member.division || "Engineering"}</p>
+            <p className="text-[#6B7280]">{member.role}</p>
           </div>
 
-          <h3 className="mt-3 text-[16px] leading-[1.3] font-medium tracking-[-0.02em] text-[#111827]">
+          <h3 className="mt-2.5 text-[17px] leading-[1.25] font-medium tracking-[-0.02em] text-[#111827]">
             {member.name}
           </h3>
-          <p className="mt-1 text-[12.5px] font-medium text-[var(--brand-accent,#145CF2)]">
-            {member.role}
-          </p>
           {member.bio && (
             <p className="mt-2.5 text-[12px] leading-[1.6] text-[#6B7280]">
               {member.bio}
