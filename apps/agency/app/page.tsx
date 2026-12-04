@@ -474,8 +474,8 @@ export default async function HomePage() {
           ratingText: "4.9 / 5 dari 40+ proyek bisnis, agensi, dan korporasi",
         }}
         heroImage={{
-          src: "/images/hero-laptop-whatsapp.png",
-          alt: "Tampilan konsultasi proyek website, ERP, dan aplikasi bisnis JuruKode via WhatsApp Desktop",
+          src: "/images/hero-client-happy.png",
+          alt: "Pemilik usaha UMKM, founder bisnis B2B memegang ponsel dan MacBook, serta mahasiswa membawa ransel dan laptop tersenyum bersama JuruKode",
           variant: "bottom-mockup",
         }}
         partnerStrip={{

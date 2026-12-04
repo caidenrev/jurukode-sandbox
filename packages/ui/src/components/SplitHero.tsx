@@ -156,7 +156,7 @@ export function SplitHero({
             data-ui="hero-visual-slot"
             className={
               heroImage?.variant === "bottom-mockup"
-                ? "flex items-end justify-center bg-[#F3F4F6] px-4 pt-2 sm:px-6 lg:justify-start lg:pt-10 lg:pr-8 lg:pl-0 xl:pr-10"
+                ? "flex items-end justify-center bg-[#F3F4F6] px-2 pt-2 sm:px-6 sm:pt-4 lg:justify-center lg:pt-8 lg:pr-8 lg:pl-0"
                 : "relative min-h-[380px] w-full bg-[#E5E7EB] lg:min-h-[560px]"
             }
           >
@@ -168,7 +168,7 @@ export function SplitHero({
                   src={heroImage.src}
                   alt={heroImage.alt}
                   loading="eager"
-                  className="block h-auto w-full max-w-[760px] object-contain object-bottom align-bottom select-none lg:max-w-[720px] xl:max-w-[820px]"
+                  className="block h-auto max-h-[420px] w-full max-w-[780px] object-contain object-bottom align-bottom select-none sm:max-h-[480px] lg:max-h-[590px] xl:max-h-[630px]"
                 />
               ) : (
                 <img
