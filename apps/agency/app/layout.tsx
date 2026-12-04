@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Anton, DM_Sans, Plus_Jakarta_Sans, Poppins } from "next/font/google";
 import type { ReactNode } from "react";
 import { buildOrganizationJsonLd } from "@jurukode/seo";
 import {
@@ -20,6 +20,27 @@ import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const anton = Anton({
+  variable: "--font-anton",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
@@ -69,7 +90,10 @@ export default async function RootLayout({
   });
 
   return (
-    <html lang="id" className={`${plusJakarta.variable} h-full antialiased`}>
+    <html
+      lang="id"
+      className={`${plusJakarta.variable} ${anton.variable} ${dmSans.variable} ${poppins.variable} h-full antialiased`}
+    >
       <body className="flex min-h-full flex-col bg-white text-[#111827] font-sans">
         <JsonLdScript data={organizationJsonLd} />
         <MotionProvider>

@@ -45,6 +45,7 @@
 .jk-workflow-line {
   stroke-dasharray: 6 6;
   animation: jk-workflow-dash 1.2s linear infinite;
+  will-change: stroke-dashoffset;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -159,6 +160,7 @@
   right: 0;
   background-color: #151515;
   overflow: hidden;
+  contain: layout style paint;
 }
 
 .mbp-display .display-edge .bezel .below-display {

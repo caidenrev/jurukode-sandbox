@@ -196,17 +196,21 @@ describe("ServiceShowcaseVisuals", () => {
     const { rerender, container } = render(
       <ServiceShowcaseVisuals variant="website" />,
     );
-    expect(screen.getByText("JuruKode Web")).toBeInTheDocument();
+    expect(screen.getAllByText("UPFLUENCE").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText("WE GROW CREATORS,").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText("START GROWING").length).toBeGreaterThanOrEqual(4);
     expect(container.querySelector(".mbp-mockup-wrapper")).toBeInTheDocument();
     expect(container.querySelector("iphone-16-max")).toBeInTheDocument();
 
     rerender(<ServiceShowcaseVisuals variant="erp" />);
     expect(container.querySelector(".mbp-mockup-wrapper")).toBeInTheDocument();
-    expect(screen.getByText("Disetujui Direktur")).toBeInTheDocument();
+    expect(screen.getAllByText("Next-Gen ERP System").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText("₹1,20,90,920").length).toBeGreaterThanOrEqual(2);
     expect(container.querySelector("pixel-9-pro")).toBeInTheDocument();
 
     rerender(<ServiceShowcaseVisuals variant="mobile" size="hero" />);
-    expect(screen.getByText("JuruKode Fleet")).toBeInTheDocument();
+    expect(screen.getByText("1250 kcal")).toBeInTheDocument();
+    expect(screen.getByText(/Decoded By AI/)).toBeInTheDocument();
     expect(container.querySelector("iphone-16-max")).toBeInTheDocument();
     expect(container.querySelector("pixel-9-pro")).toBeInTheDocument();
 
@@ -219,7 +223,8 @@ describe("ServiceShowcaseVisuals", () => {
 
     rerender(<ServiceShowcaseVisuals variant="api" />);
     expect(container.querySelector(".mbp-mockup-wrapper")).toBeInTheDocument();
-    expect(screen.getByText("Lunas Real-Time")).toBeInTheDocument();
+    expect(screen.getAllByText("Cognify").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText("Project Management Overview").length).toBeGreaterThanOrEqual(2);
     expect(container.querySelector("iphone-16-max")).toBeInTheDocument();
 
     rerender(<ServiceShowcaseVisuals variant="uiux" />);
