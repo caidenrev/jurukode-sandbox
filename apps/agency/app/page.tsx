@@ -2,13 +2,9 @@ import type { Metadata } from "next";
 import {
   Bot,
   Briefcase,
-  CheckCircle2,
-  Code2,
   Cpu,
   CreditCard,
   Globe,
-  Layers,
-  Rocket,
   ShieldCheck,
   Smartphone,
   Workflow,
@@ -16,17 +12,33 @@ import {
 import { buildPageMetadata } from "@jurukode/seo";
 import {
   AboutBento,
+  AboutHeroScene,
+  AboutRingScene,
+  AboutTilesScene,
+  ChatScene,
+  CleanScene,
+  DeployScene,
   FaqAccordion,
+  GuardScene,
   JsonLdScript,
+  KonsulScene,
   NumberedFeatureAccordion,
+  PayScene,
+  PriceScene,
   PricingSection,
   ProcessBentoGrid,
+  RoiScene,
+  ScaleScene,
+  ScopeScene,
+  SeoScene,
   ServicesExplorer,
   ShowcaseGrid,
   SplitHero,
+  SprintScene,
+  StepScene,
   TestimonialGrid,
+  UatScene,
   WhatsAppConsultationSplit,
-  WhatsAppIcon,
   WhyChooseUsGrid,
 } from "@jurukode/ui";
 import { CleanCodeComparisonToggle } from "@/components/ServiceInteractiveDemos";
@@ -259,6 +271,7 @@ const HOME_NUMBERED_FEATURES = [
       "Kode disusun modular dengan TypeScript strict, validasi skema input, dan automated testing sehingga mudah dirawat serta siap diserahterimakan ke tim internal Anda.",
     href: "/about",
     ctaLabel: "LIHAT STANDAR TEKNIS",
+    visual: <CleanScene className="aspect-[420/240] w-full" />,
     image: {
       src: "/images/feature-clean-code.svg",
       alt: "Perbandingan kualitas kode clean code dan arsitektur modular",
@@ -272,6 +285,7 @@ const HOME_NUMBERED_FEATURES = [
       "Setiap halaman layanan dan artikel dirender di server (SSR/SSG) dengan canonical URL, Schema.org JSON-LD, dan skor performa tinggi untuk memaksimalkan visibilitas Google.",
     href: "/jasa-pembuatan-website",
     ctaLabel: "PELAJARI ARSITEKTUR WEB",
+    visual: <SeoScene className="aspect-[420/240] w-full" />,
     image: {
       src: "/images/feature-architecture.svg",
       alt: "Arsitektur SEO teknis dan rendering cepat Next.js",
@@ -282,9 +296,10 @@ const HOME_NUMBERED_FEATURES = [
     number: "03.",
     title: "Integrasi Payment Gateway & Webhook Idempotent",
     description:
-      "Kami menghubungkan sistem bisnis klien dengan QRIS, Virtual Account, dan API pihak ketiga secara aman menggunakan verifikasi signature serta transaksi atomik.",
+      "Midtrans dan Xendit bisa mengirim notifikasi dua kali. Kami memastikan tiap invoice hanya diproses sekali lewat verifikasi signature serta transaksi atomik.",
     href: "/jasa-integrasi-payment-gateway",
     ctaLabel: "LIHAT INTEGRASI PAYMENT",
+    visual: <PayScene className="aspect-[420/240] w-full" />,
     image: {
       src: "/images/feature-payment.svg",
       alt: "Verifikasi webhook payment gateway otomatis dan aman",
@@ -298,6 +313,7 @@ const HOME_NUMBERED_FEATURES = [
       "Tidak ada ketergantungan vendor terkunci. Seluruh repositori kode, dokumentasi API, dan akses server diserahkan penuh kepada perusahaan disertai garansi perbaikan bug.",
     href: "/harga",
     ctaLabel: "LIHAT PAKET & GARANSI",
+    visual: <GuardScene className="aspect-[420/240] w-full" />,
     image: {
       src: "/images/feature-support.svg",
       alt: "Jaminan kepemilikan kode penuh dan dukungan teknis pasca-rilis",
@@ -311,35 +327,35 @@ const HOME_PROCESS_STEPS = [
     title: "Konsultasi & Pengiriman Kebutuhan",
     description:
       "Diskusikan tujuan bisnis, fitur prioritas, serta target waktu melalui WhatsApp tanpa biaya konsultasi awal.",
-    icon: <WhatsAppIcon className="h-4 w-4" />,
+    visual: <KonsulScene className="my-2 aspect-[420/260] w-full" />,
   },
   {
     stepLabel: "02 Scope & Estimasi",
     title: "Pemetaan Ruang Lingkup & Penawaran",
     description:
       "Tim engineer merumuskan spesifikasi teknis, arsitektur sistem, jadwal milestone, dan estimasi biaya transparan.",
-    icon: <Layers className="h-4 w-4" aria-hidden="true" />,
+    visual: <ScopeScene className="my-2 aspect-[420/260] w-full" />,
   },
   {
     stepLabel: "03 Desain & Sprint",
     title: "Perancangan UI/UX & Pengembangan",
     description:
       "Eksekusi bertahap per sprint dengan tautan staging berkala agar Anda dapat memantau progres secara langsung.",
-    icon: <Code2 className="h-4 w-4" aria-hidden="true" />,
+    visual: <SprintScene className="my-2 aspect-[420/260] w-full" />,
   },
   {
     stepLabel: "04 UAT & Revisi",
     title: "Pengujian Kualitas & Penyesuaian",
     description:
       "Uji skenario bisnis (UAT), pengecekan performa, keamanan endpoint, dan penyempurnaan akhir sebelum rilis.",
-    icon: <CheckCircle2 className="h-4 w-4" aria-hidden="true" />,
+    visual: <UatScene className="my-2 aspect-[420/260] w-full" />,
   },
   {
     stepLabel: "05 Pelunasan",
     title: "Deploy Produksi, Serah Terima & Garansi",
     description:
       "Peluncuran ke domain perusahaan, penyerahan penuh source code beserta dokumentasi, dan aktivasi garansi pasca-rilis.",
-    icon: <Rocket className="h-4 w-4" aria-hidden="true" />,
+    visual: <DeployScene className="my-2 aspect-[420/260] w-full" />,
   },
 ];
 
@@ -349,6 +365,7 @@ const WHY_CHOOSE_US_ITEMS = [
     description:
       "Solusi dirancang untuk mempercepat alur kerja tim dan konversi pelanggan, bukan sekadar tampilan kosmetik.",
     icon: <Briefcase className="h-5 w-5" aria-hidden="true" />,
+    visual: <RoiScene className="mt-2 aspect-[420/260] w-full" />,
     href: "/portfolio",
   },
   {
@@ -356,6 +373,7 @@ const WHY_CHOOSE_US_ITEMS = [
     description:
       "17 paket terstruktur mulai Rp 1 juta hingga sistem enterprise custom dengan ruang lingkup yang disepakati di awal.",
     icon: <CreditCard className="h-5 w-5" aria-hidden="true" />,
+    visual: <PriceScene className="mt-2 aspect-[420/260] w-full" />,
     href: "/harga",
   },
   {
@@ -363,6 +381,7 @@ const WHY_CHOOSE_US_ITEMS = [
     description:
       "Basis kode bersih berbasis TypeScript dan PostgreSQL memudahkan ekspansi modul di masa depan.",
     icon: <Cpu className="h-5 w-5" aria-hidden="true" />,
+    visual: <ScaleScene className="mt-2 aspect-[420/260] w-full" />,
     href: "/jasa-pembuatan-erp",
   },
   {
@@ -370,6 +389,7 @@ const WHY_CHOOSE_US_ITEMS = [
     description:
       "Diskusi teknis cepat via WhatsApp dengan tim yang membangun produk Anda dari awal hingga live.",
     icon: <ShieldCheck className="h-5 w-5" aria-hidden="true" />,
+    visual: <ChatScene className="mt-2 aspect-[420/260] w-full" />,
     href: "/about",
   },
 ];
@@ -477,22 +497,23 @@ export default async function HomePage() {
         headingTop="Partner Engineering"
         headingMuted="Untuk Pertumbuhan Nyata"
         description="JuruKode Technology menggabungkan disiplin arsitektur perangkat lunak modern dengan pemahaman proses operasional bisnis di Indonesia, mulai dari UMKM berkembang hingga sistem multi-cabang."
-        image={{
-          src: "/images/about-bento.svg",
-          alt: "Ringkasan metrik performa dan arsitektur sistem JuruKode",
-        }}
+        visualSlot={
+          <AboutHeroScene className="aspect-[560/300] w-full self-center lg:h-full lg:self-stretch" />
+        }
         metrics={[
           {
             title: "Proyek Bisnis Terselesaikan",
             value: "40+",
             description:
               "Mencakup website B2B, ERP gudang, aplikasi mobile, dan integrasi API.",
+            visual: <AboutTilesScene className="my-2 aspect-[300/130] w-full" />,
           },
           {
             title: "Tingkat Kepuasan Klien",
             value: "98%",
             description:
               "Didukung komunikasi transparan, milestone jelas, dan garansi pasca-rilis.",
+            visual: <AboutRingScene className="my-2 aspect-[300/130] w-full" />,
           },
         ]}
       />
@@ -514,10 +535,10 @@ export default async function HomePage() {
         headingTop="Alur Kerja Rapi"
         headingMuted="Dari Brief ke Live"
         subtitle="Lima tahapan transparan mulai dari konsultasi gratis hingga peluncuran sistem dan penyerahan kode penuh."
-        visualImage={{
-          src: "/images/process-overview.svg",
-          alt: "Ilustrasi tahapan milestone pengerjaan proyek perangkat lunak JuruKode",
-        }}
+        visualSlot={
+          <StepScene className="aspect-[420/260] w-full md:aspect-auto md:h-full md:self-stretch" />
+        }
+        interactiveStepper
         steps={HOME_PROCESS_STEPS}
       />
 
@@ -525,10 +546,6 @@ export default async function HomePage() {
         headingTop="Mengapa Perusahaan"
         headingMuted="Memilih JuruKode"
         subtitle="Pendekatan engineering yang terukur, transparan, dan berorientasi langsung pada efisiensi operasional serta konversi."
-        image={{
-          src: "/images/why-choose-us.svg",
-          alt: "Keunggulan arsitektur dan jaminan layanan B2B JuruKode",
-        }}
         items={WHY_CHOOSE_US_ITEMS}
       />
 

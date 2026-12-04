@@ -74,6 +74,27 @@ export {
   WhyChooseUsGrid,
   type WhyChooseUsGridProps,
 } from "./components/WhyChooseUsGrid";
+export {
+  AboutHeroScene,
+  AboutRingScene,
+  AboutTilesScene,
+  ArchScene,
+  ChatScene,
+  CleanScene,
+  DeployScene,
+  GuardScene,
+  KonsulScene,
+  PayScene,
+  PriceScene,
+  RoiScene,
+  ScaleScene,
+  ScopeScene,
+  SeoScene,
+  SprintScene,
+  StepScene,
+  UatScene,
+  type ArchSceneProps,
+} from "./components/iso/scenes";
 export { formatIdr } from "./lib/shared";
 export type {
   AboutMetricCard,

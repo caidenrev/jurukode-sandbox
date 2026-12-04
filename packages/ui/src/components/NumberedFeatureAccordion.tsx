@@ -99,13 +99,17 @@ export function NumberedFeatureAccordion({
                           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                         </span>
                       </div>
-                      <div className="overflow-hidden rounded-[12px] bg-[#1F2937]">
-                        <img
-                          src={item.image.src}
-                          alt={item.image.alt}
-                          className="h-[195px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                        />
-                      </div>
+                      {item.visual ? (
+                        item.visual
+                      ) : (
+                        <div className="overflow-hidden rounded-[12px] bg-[#1F2937]">
+                          <img
+                            src={item.image.src}
+                            alt={item.image.alt}
+                            className="h-[195px] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                          />
+                        </div>
+                      )}
                     </SmartLink>
                   </motion.div>
                 )}

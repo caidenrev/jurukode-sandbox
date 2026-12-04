@@ -1,0 +1,341 @@
+/* Isometric SVG styles & hover/focus transitions aligned with @jurukode/config/theme.css and Section JuruKode */
+
+:where(.iso-scene) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.iso-scene {
+  --iso-top: var(--color-surface, #ffffff);
+  --iso-left: #eef1f6;
+  --iso-right: #e3e7ef;
+  --iso-line: #8f99a8;
+  --iso-guide: #c4cbd5;
+  --iso-grid: #aeb8c7;
+  --iso-ink: var(--color-ink, #111827);
+  --iso-mute: var(--color-ink-muted, #7b8290);
+  --iso-blue: var(--color-accent, var(--brand-accent, #145cf2));
+  --iso-blue-soft: rgba(20, 92, 242, 0.14);
+  --iso-red: #ef4444;
+  --iso-red-soft: rgba(239, 68, 68, 0.18);
+  --iso-ok: #10b981;
+  --iso-ok-soft: rgba(16, 185, 129, 0.18);
+  --iso-sh: rgba(0, 0, 0, 0.08);
+
+  background-color: transparent;
+  color: var(--iso-ink);
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+/* Dark tile surface (Process overview tile & Accordion 01-04 tiles) */
+.iso-scene[data-tone="dark"] {
+  --iso-top: #1d2538;
+  --iso-left: #161d2e;
+  --iso-right: #111827;
+  --iso-line: #546894;
+  --iso-ink: #e8edf7;
+  --iso-mute: #97a3bd;
+  --iso-guide: #3a4b70;
+  --iso-grid: #475b85;
+  --iso-blue: #3b7bff;
+  --iso-blue-soft: rgba(59, 123, 255, 0.24);
+  --iso-red: #ff6b6b;
+  --iso-red-soft: rgba(255, 107, 107, 0.2);
+  --iso-sh: rgba(0, 0, 0, 0.28);
+
+  background-color: #111827;
+}
+
+/* Brand accent glass card context (WhyChooseUsGrid blue cards) */
+.iso-scene[data-tone="brand"] {
+  --iso-top: rgba(255, 255, 255, 0.16);
+  --iso-left: rgba(255, 255, 255, 0.1);
+  --iso-right: rgba(255, 255, 255, 0.06);
+  --iso-line: rgba(255, 255, 255, 0.5);
+  --iso-guide: rgba(255, 255, 255, 0.44);
+  --iso-grid: rgba(255, 255, 255, 0.52);
+  --iso-ink: #ffffff;
+  --iso-mute: rgba(255, 255, 255, 0.8);
+  --iso-blue: #ffffff;
+  --iso-blue-soft: rgba(255, 255, 255, 0.26);
+  --iso-sh: rgba(10, 11, 14, 0.16);
+}
+
+.iso-scene polygon {
+  stroke: var(--iso-line);
+  stroke-width: 0.95;
+  stroke-linejoin: round;
+  transition: fill 0.3s, stroke 0.3s;
+}
+
+.iso-scene path,
+.iso-scene polyline,
+.iso-scene line {
+  fill: none;
+}
+
+.iso-scene .t {
+  fill: var(--iso-top);
+}
+
+.iso-scene .l {
+  fill: var(--iso-left);
+}
+
+.iso-scene .r {
+  fill: var(--iso-right);
+}
+
+.iso-scene .hl .t,
+.iso-scene .hl .l,
+.iso-scene .hl .r {
+  fill: var(--iso-blue-soft);
+  stroke: var(--iso-blue);
+}
+
+.iso-scene .hot .t,
+.iso-scene .hot .l,
+.iso-scene .hot .r {
+  fill: var(--iso-red-soft);
+  stroke: var(--iso-red);
+}
+
+.iso-scene .ok .t,
+.iso-scene .ok .l,
+.iso-scene .ok .r {
+  fill: var(--iso-ok-soft);
+  stroke: var(--iso-ok);
+}
+
+.iso-scene .dim {
+  opacity: 0.5;
+}
+
+.iso-scene polygon.guide {
+  fill: none;
+}
+
+.iso-scene .guide {
+  stroke: var(--iso-guide);
+  stroke-width: 1.15;
+  stroke-dasharray: 2.5 3.5;
+}
+
+.iso-scene polygon.sh {
+  fill: var(--iso-sh);
+  stroke: none;
+}
+
+.iso-scene .ln {
+  stroke: var(--iso-blue);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.iso-scene .ln.red {
+  stroke: var(--iso-red);
+}
+
+.iso-scene .ed {
+  stroke: var(--iso-guide);
+  stroke-width: 0.75;
+}
+
+.iso-scene polygon.in {
+  fill: none;
+  stroke: var(--iso-guide);
+  stroke-width: 0.75;
+}
+
+.iso-scene .led {
+  fill: var(--iso-blue);
+}
+
+.iso-scene .bgrid line {
+  stroke: var(--iso-grid);
+  stroke-width: 1.35;
+  stroke-dasharray: 2 4.5;
+  stroke-linecap: round;
+}
+
+.iso-scene .ck {
+  stroke: var(--iso-blue);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.iso-scene circle.ring {
+  fill: none;
+  stroke: var(--iso-blue);
+  stroke-width: 2;
+}
+
+.iso-scene .bar {
+  fill: var(--iso-mute);
+  opacity: 0.5;
+}
+
+.iso-scene .bar.r {
+  fill: var(--iso-red);
+  opacity: 1;
+}
+
+.iso-scene .bar.g {
+  fill: var(--iso-ok);
+  opacity: 1;
+}
+
+.iso-scene .bar.b {
+  fill: var(--iso-blue);
+  opacity: 0.9;
+}
+
+.iso-scene .mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 8px;
+  font-weight: 400;
+  fill: var(--iso-mute);
+}
+
+.iso-scene .mono.ink {
+  fill: var(--iso-ink);
+}
+
+/* Smooth hover & focus-within transitions (matching Section JuruKode) */
+.iso-scene .up {
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 50ms);
+}
+
+.iso-scene .mv {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.iso-scene .pop {
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.iso-scene .draw {
+  stroke-dasharray: var(--len, 60);
+}
+
+.iso-scene .flow {
+  stroke-dasharray: 4 4;
+}
+
+.iso-scene .aft,
+.iso-scene .bef {
+  transition: opacity 0.4s ease;
+}
+
+.iso-scene .bef {
+  opacity: 0;
+}
+
+.iso-scene[data-mode="before"] .bef {
+  opacity: 1;
+}
+
+.iso-scene[data-mode="before"] .aft {
+  opacity: 0;
+}
+
+@keyframes iso-pl {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes iso-dr {
+  from {
+    stroke-dashoffset: var(--len, 60);
+  }
+}
+
+@keyframes iso-fl {
+  to {
+    stroke-dashoffset: -8;
+  }
+}
+
+/* Activate CSS-only animations when the scene or its parent card/link/button is hovered or focused */
+.iso-scene:hover .up,
+.iso-scene:focus-within .up,
+article:hover .iso-scene .up,
+a:hover .iso-scene .up,
+a:focus-visible .iso-scene .up,
+.group:hover .iso-scene .up,
+.group:focus-within .iso-scene .up {
+  transform: translateY(calc(var(--lift, 8px) * -1));
+}
+
+.iso-scene:hover .mv,
+.iso-scene:focus-within .mv,
+article:hover .iso-scene .mv,
+a:hover .iso-scene .mv,
+a:focus-visible .iso-scene .mv,
+.group:hover .iso-scene .mv,
+.group:focus-within .iso-scene .mv {
+  transform: translate(var(--dx, 0px), var(--dy, 0px));
+}
+
+.iso-scene:hover .pop,
+.iso-scene:focus-within .pop,
+article:hover .iso-scene .pop,
+a:hover .iso-scene .pop,
+a:focus-visible .iso-scene .pop,
+.group:hover .iso-scene .pop,
+.group:focus-within .iso-scene .pop {
+  opacity: 1;
+  transform: none;
+}
+
+.iso-scene:hover .draw,
+.iso-scene:focus-within .draw,
+article:hover .iso-scene .draw,
+a:hover .iso-scene .draw,
+a:focus-visible .iso-scene .draw,
+.group:hover .iso-scene .draw,
+.group:focus-within .iso-scene .draw {
+  animation: iso-dr 0.8s ease both;
+  animation-delay: calc(var(--i, 0) * 150ms);
+}
+
+.iso-scene:hover .flow,
+.iso-scene:focus-within .flow,
+article:hover .iso-scene .flow,
+a:hover .iso-scene .flow,
+a:focus-visible .iso-scene .flow,
+.group:hover .iso-scene .flow,
+.group:focus-within .iso-scene .flow {
+  animation: iso-fl 0.7s linear infinite;
+}
+
+.iso-scene:hover .led,
+.iso-scene:focus-within .led,
+article:hover .iso-scene .led,
+a:hover .iso-scene .led,
+a:focus-visible .iso-scene .led,
+.group:hover .iso-scene .led,
+.group:focus-within .iso-scene .led {
+  animation: iso-pl 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iso-scene *,
+  .iso-scene {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .iso-scene .pop {
+    opacity: 1;
+    transform: none;
+  }
+}

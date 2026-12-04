@@ -71,6 +71,7 @@ export interface AboutMetricCard {
   title: string;
   value: string;
   description: string;
+  visual?: ReactNode;
 }
 
 export interface NumberedFeatureItem {
@@ -80,6 +81,7 @@ export interface NumberedFeatureItem {
   description: string;
   href: string;
   ctaLabel?: string;
+  visual?: ReactNode;
   image: {
     src: string;
     alt: string;
@@ -91,12 +93,14 @@ export interface ProcessStepItem {
   title: string;
   description: string;
   icon?: ReactNode;
+  visual?: ReactNode;
 }
 
 export interface WhyChooseUsItem {
   title: string;
   description: string;
   icon?: ReactNode;
+  visual?: ReactNode;
   href?: string;
 }
 

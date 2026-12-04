@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import "@testing-library/jest-dom/vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   CleanCodeComparisonToggle,
   ServiceInteractiveDemos,
@@ -37,6 +37,27 @@ describe("CleanCodeComparisonToggle", () => {
 
     expect(sesudahBtn).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByText("services/order.service.ts")).toBeInTheDocument();
+  });
+
+  it("runs interactive code quality checks to Lulus state", () => {
+    vi.useFakeTimers();
+    try {
+      render(<CleanCodeComparisonToggle />);
+
+      expect(screen.getAllByText("Menunggu")).toHaveLength(4);
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Jalankan pemeriksaan" }),
+      );
+
+      act(() => {
+        vi.advanceTimersByTime(2200);
+      });
+
+      expect(screen.getAllByText("Lulus")).toHaveLength(4);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 
@@ -141,6 +162,32 @@ describe("ServiceInteractiveDemos", () => {
     expect(ewalletBtn).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByText(/ewallet\.captured/)).toBeInTheDocument();
     expect(screen.getByText(/Rp 2\.500\.000/)).toBeInTheDocument();
+  });
+
+  it("simulates idempotent webhook delivery and ignores duplicate invoice events", () => {
+    vi.useFakeTimers();
+    try {
+      render(<ServiceInteractiveDemos variant="payment" />);
+
+      fireEvent.click(
+        screen.getByRole("button", { name: "Virtual Account BCA" }),
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Kirim webhook" }));
+
+      expect(
+        screen.getByText(/Virtual Account BCA lunas INV-1042 Rp 10\.000\.000/),
+      ).toBeInTheDocument();
+
+      act(() => {
+        vi.advanceTimersByTime(900);
+      });
+
+      expect(
+        screen.getByText(/Webhook ganda INV-1042 diabaikan/),
+      ).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

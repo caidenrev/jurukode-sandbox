@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ArchScene } from "@jurukode/ui";
 import {
   Activity,
   Bot,
@@ -125,8 +126,91 @@ const PAYMENT_CHANNELS = [
   },
 ] as const;
 
+const CODE_CHECK_ITEMS = [
+  "TypeScript strict end-to-end",
+  "Transaksi database atomik",
+  "Validasi skema input",
+  "Pengujian otomatis",
+] as const;
+
+type CheckStatus = "idle" | "running" | "pass";
+
+interface WebhookLogEntry {
+  id: string;
+  time: string;
+  level: "INFO" | "NOTICE";
+  message: string;
+}
+
+const INITIAL_WEBHOOK_LOGS: WebhookLogEntry[] = [
+  {
+    id: "init-2",
+    time: "09:41:12",
+    level: "NOTICE",
+    message: "Webhook ganda INV-1041 diabaikan",
+  },
+  {
+    id: "init-1",
+    time: "09:41:11",
+    level: "INFO",
+    message: "QRIS Dinamis lunas INV-1041 Rp 3.500.000",
+  },
+];
+
 export function CleanCodeComparisonToggle() {
   const [mode, setMode] = useState<CleanCodeMode>("sesudah");
+  const [checkStatuses, setCheckStatuses] = useState<CheckStatus[]>(() =>
+    CODE_CHECK_ITEMS.map(() => "idle"),
+  );
+  const [isChecking, setIsChecking] = useState(false);
+  const checkTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  useEffect(() => {
+    const timers = checkTimersRef.current;
+    return () => {
+      timers.forEach(clearTimeout);
+    };
+  }, []);
+
+  const handleRunChecks = () => {
+    if (isChecking) return;
+    checkTimersRef.current.forEach(clearTimeout);
+    checkTimersRef.current.length = 0;
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion) {
+      setCheckStatuses(CODE_CHECK_ITEMS.map(() => "pass"));
+      return;
+    }
+
+    setIsChecking(true);
+    setCheckStatuses(CODE_CHECK_ITEMS.map(() => "idle"));
+
+    CODE_CHECK_ITEMS.forEach((_, index) => {
+      const startTimer = setTimeout(() => {
+        setCheckStatuses((prev) =>
+          prev.map((status, idx) => (idx === index ? "running" : status)),
+        );
+      }, index * 420);
+
+      const passTimer = setTimeout(() => {
+        setCheckStatuses((prev) =>
+          prev.map((status, idx) => (idx === index ? "pass" : status)),
+        );
+      }, index * 420 + 320);
+
+      checkTimersRef.current.push(startTimer, passTimer);
+    });
+
+    const doneTimer = setTimeout(() => {
+      setIsChecking(false);
+    }, CODE_CHECK_ITEMS.length * 420 + 150);
+    checkTimersRef.current.push(doneTimer);
+  };
 
   return (
     <div className="rounded-[12px] border border-[#ECEEF2] bg-[#F8F9FB] p-6">
@@ -174,7 +258,7 @@ export function CleanCodeComparisonToggle() {
       </div>
 
       <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-[10px] bg-[#0A0B0E] p-4 font-mono text-[11px] leading-[1.65] text-white/90">
+        <div className="min-w-0 rounded-[10px] bg-[#0A0B0E] p-4 font-mono text-[11px] leading-[1.65] text-white/90">
           <div className="mb-2 flex items-center justify-between border-b border-white/10 pb-2 text-[10px] text-white/50">
             <span>
               {mode === "sebelum"
@@ -204,39 +288,98 @@ export function CleanCodeComparisonToggle() {
           )}
         </div>
 
+        <ArchScene
+          mode={mode}
+          className="aspect-[420/260] w-full self-center"
+        />
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="rounded-[10px] border border-[#ECEEF2] bg-white p-5">
+          <p className="text-[11px] font-semibold tracking-[0.06em] text-[#6B7280] uppercase">
+            {mode === "sebelum"
+              ? "Risiko Kode Konvensional"
+              : "Keunggulan Clean Code JuruKode"}
+          </p>
+          <ul className="mt-3 space-y-2.5 text-[12px] text-[#374151]">
+            {(mode === "sebelum"
+              ? [
+                  "Rentan error tipe data saat fitur berkembang dan sulit diuji otomatis",
+                  "Risiko transaksi ganda atau SQL injection karena input tanpa validasi",
+                  "Sulit diserahterimakan ke tim developer internal perusahaan",
+                ]
+              : [
+                  "TypeScript strict end-to-end dengan pemisahan layer bisnis yang jelas",
+                  "Validasi skema input, transaksi atomik, dan proteksi webhook idempotent",
+                  "Dilengkapi automated test dan dokumentasi serah terima yang rapi",
+                ]
+            ).map((point) => (
+              <li key={point} className="flex items-start gap-2">
+                <CheckCircle2
+                  className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
+                    mode === "sebelum"
+                      ? "text-[#9CA3AF]"
+                      : "text-[var(--brand-accent,#145CF2)]"
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <div className="flex flex-col justify-between rounded-[10px] border border-[#ECEEF2] bg-white p-5">
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.06em] text-[#6B7280] uppercase">
-              {mode === "sebelum"
-                ? "Risiko Kode Konvensional"
-                : "Keunggulan Clean Code JuruKode"}
+            <p className="text-[12.5px] font-semibold text-[#111827]">
+              Standar kode yang bisa dicek.{" "}
+              <span className="font-normal text-[#6B7280]">
+                TypeScript strict dan pengujian otomatis di setiap proyek.
+              </span>
             </p>
-            <ul className="mt-3 space-y-2.5 text-[12px] text-[#374151]">
-              {(mode === "sebelum"
-                ? [
-                    "Rentan error tipe data saat fitur berkembang dan sulit diuji otomatis",
-                    "Risiko transaksi ganda atau SQL injection karena input tanpa validasi",
-                    "Sulit diserahterimakan ke tim developer internal perusahaan",
-                  ]
-                : [
-                    "TypeScript strict end-to-end dengan pemisahan layer bisnis yang jelas",
-                    "Validasi skema input, transaksi atomik, dan proteksi webhook idempotent",
-                    "Dilengkapi automated test dan dokumentasi serah terima yang rapi",
-                  ]
-              ).map((point) => (
-                <li key={point} className="flex items-start gap-2">
-                  <CheckCircle2
-                    className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
-                      mode === "sebelum"
-                        ? "text-[#9CA3AF]"
-                        : "text-[var(--brand-accent,#145CF2)]"
-                    }`}
-                    aria-hidden="true"
-                  />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
+
+            <div className="mt-3 divide-y divide-[#ECEEF2] rounded-[8px] border border-[#ECEEF2]">
+              {CODE_CHECK_ITEMS.map((label, index) => {
+                const status = checkStatuses[index];
+                return (
+                  <div
+                    key={label}
+                    className="flex items-center justify-between gap-3 px-3 py-2 text-[11.5px]"
+                  >
+                    <span className="text-[#111827]">{label}</span>
+                    <span
+                      className={`shrink-0 rounded-[6px] px-2 py-0.5 font-mono text-[10.5px] transition-colors ${
+                        status === "pass"
+                          ? "bg-emerald-50 text-emerald-700"
+                          : status === "running"
+                            ? "border border-[var(--brand-accent,#145CF2)] text-[var(--brand-accent,#145CF2)]"
+                            : "border border-[#ECEEF2] text-[#6B7280]"
+                      }`}
+                    >
+                      {status === "pass"
+                        ? "Lulus"
+                        : status === "running"
+                          ? "Memeriksa"
+                          : "Menunggu"}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              disabled={isChecking}
+              onClick={handleRunChecks}
+              className="cursor-pointer rounded-[8px] bg-[#111827] px-3.5 py-2 text-[11.5px] font-semibold text-white transition-opacity hover:bg-[#1F2937] disabled:cursor-default disabled:opacity-50"
+            >
+              {isChecking ? "Memeriksa..." : "Jalankan pemeriksaan"}
+            </button>
+            <span className="text-[11px] text-[#6B7280]">
+              Simulasi check CI sebelum rilis.
+            </span>
           </div>
         </div>
       </div>
@@ -261,6 +404,19 @@ export function ServiceInteractiveDemos({
     (typeof PAYMENT_CHANNELS)[number]["id"]
   >("qris");
   const [mobileSynced, setMobileSynced] = useState<boolean>(true);
+  const [webhookLogs, setWebhookLogs] = useState<WebhookLogEntry[]>(
+    INITIAL_WEBHOOK_LOGS,
+  );
+  const [webhookBusy, setWebhookBusy] = useState(false);
+  const invoiceCounterRef = useRef(1041);
+  const webhookTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  useEffect(() => {
+    const timers = webhookTimersRef.current;
+    return () => {
+      timers.forEach(clearTimeout);
+    };
+  }, []);
 
   if (variant === "website" || variant === "uiux") {
     const active = WEBSITE_TABS[websiteTab];
@@ -527,6 +683,47 @@ export function ServiceInteractiveDemos({
   const selectedPayment =
     PAYMENT_CHANNELS.find((ch) => ch.id === paymentId) ?? PAYMENT_CHANNELS[0];
 
+  const handleSendWebhook = () => {
+    if (webhookBusy) return;
+    setWebhookBusy(true);
+    invoiceCounterRef.current += 1;
+    const inv = `INV-${invoiceCounterRef.current}`;
+    const nowTime = new Date().toTimeString().slice(0, 8);
+
+    setWebhookLogs((prev) =>
+      [
+        {
+          id: `${inv}-info`,
+          time: nowTime,
+          level: "INFO" as const,
+          message: `${selectedPayment.label} lunas ${inv} ${selectedPayment.amount}`,
+        },
+        ...prev,
+      ].slice(0, 4),
+    );
+
+    const dupTimer = setTimeout(() => {
+      const dupTime = new Date().toTimeString().slice(0, 8);
+      setWebhookLogs((prev) =>
+        [
+          {
+            id: `${inv}-dup`,
+            time: dupTime,
+            level: "NOTICE" as const,
+            message: `Webhook ganda ${inv} diabaikan`,
+          },
+          ...prev,
+        ].slice(0, 4),
+      );
+    }, 450);
+
+    const unlockTimer = setTimeout(() => {
+      setWebhookBusy(false);
+    }, 850);
+
+    webhookTimersRef.current.push(dupTimer, unlockTimer);
+  };
+
   return (
     <div className="rounded-[12px] border border-[#ECEEF2] bg-white p-6">
       <div className="flex flex-col justify-between gap-4 border-b border-[#ECEEF2] pb-5 sm:flex-row sm:items-center">
@@ -536,8 +733,11 @@ export function ServiceInteractiveDemos({
             <span>Simulasi Webhook Payment Gateway</span>
           </span>
           <h3 className="mt-1 text-[18px] font-medium text-[#111827]">
-            Pratinjau Verifikasi Signature & Status Invoice
+            Pembayaran Aman dari Webhook Ganda
           </h3>
+          <p className="mt-1 text-[12px] text-[#6B7280]">
+            Midtrans dan Xendit bisa mengirim notifikasi dua kali. Tiap invoice hanya diproses sekali.
+          </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -564,7 +764,7 @@ export function ServiceInteractiveDemos({
       </div>
 
       <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-[10px] bg-[#0A0B0E] p-4 font-mono text-[11px] leading-[1.6] text-emerald-300">
+        <div className="min-w-0 rounded-[10px] bg-[#0A0B0E] p-4 font-mono text-[11px] leading-[1.6] text-emerald-300">
           <p className="mb-2 text-[10px] text-white/50">
             POST /api/webhooks/payment • 200 OK ({selectedPayment.latency})
           </p>
@@ -577,20 +777,41 @@ export function ServiceInteractiveDemos({
 }`}</pre>
         </div>
 
-        <div className="flex flex-col justify-between rounded-[10px] border border-[#ECEEF2] bg-[#F8F9FB] p-5">
-          <div>
-            <p className="text-[12px] font-semibold text-[#111827]">
-              Rekonsiliasi Otomatis Tanpa Cek Mutasi Manual
-            </p>
-            <p className="mt-2 text-[12px] leading-[1.6] text-[#6B7280]">
-              Begitu pelanggan menyelesaikan pembayaran melalui{" "}
-              {selectedPayment.label}, sistem memverifikasi HMAC signature dan
-              langsung mengubah status pesanan menjadi lunas.
+        <div className="flex min-w-0 flex-col justify-between rounded-[10px] border border-[#ECEEF2] bg-[#F8F9FB] p-4 sm:p-5">
+          <div className="space-y-2">
+            {webhookLogs.map((entry) => (
+              <div
+                key={entry.id}
+                className="truncate rounded-[8px] border border-[#ECEEF2] bg-white px-3 py-2 font-mono text-[11px] text-[#111827]"
+              >
+                <time className="mr-2 text-[#6B7280]">{entry.time}</time>
+                <span
+                  className={
+                    entry.level === "INFO"
+                      ? "mr-1.5 font-semibold text-[var(--brand-accent,#145CF2)]"
+                      : "mr-1.5 font-semibold text-amber-600"
+                  }
+                >
+                  [{entry.level}]
+                </span>
+                <span>{entry.message}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              disabled={webhookBusy}
+              onClick={handleSendWebhook}
+              className="cursor-pointer rounded-[8px] bg-[#111827] px-3.5 py-2 text-[11.5px] font-semibold text-white transition-opacity hover:bg-[#1F2937] disabled:cursor-default disabled:opacity-50"
+            >
+              {webhookBusy ? "Memproses..." : "Kirim webhook"}
+            </button>
+            <p className="text-[11px] font-semibold text-emerald-700">
+              Status: Terverifikasi &amp; Idempotent
             </p>
           </div>
-          <p className="mt-4 text-[11px] font-semibold text-emerald-700">
-            Status Transaksi: Terverifikasi & Idempotent
-          </p>
         </div>
       </div>
     </div>

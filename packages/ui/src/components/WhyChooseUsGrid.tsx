@@ -29,11 +29,13 @@ export function WhyChooseUsGrid({
   visualSlot,
   items,
 }: WhyChooseUsGridProps) {
+  const hasLeftVisual = Boolean(visualSlot || image);
+
   return (
     <section
       id={id}
       data-ui="why-choose-us"
-      className="w-full bg-[var(--brand-accent,#145CF2)] py-20 text-white"
+      className="w-full overflow-x-clip bg-[var(--brand-accent,#145CF2)] py-20 text-white"
     >
       <div className="mx-auto max-w-[1200px] px-6 lg:px-10">
         <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-2">
@@ -43,30 +45,51 @@ export function WhyChooseUsGrid({
           </p>
         </div>
 
-        <RevealSection className="mt-12 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[0.95fr_1.15fr]">
-          <div className="min-h-[340px] overflow-hidden rounded-[12px] bg-white/10">
-            {visualSlot ? (
-              visualSlot
-            ) : image ? (
-              <img
-                src={image.src}
-                alt={image.alt}
-                className="h-full w-full object-cover"
-              />
-            ) : null}
-          </div>
+        <RevealSection
+          className={
+            hasLeftVisual
+              ? "mt-12 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[0.95fr_1.15fr]"
+              : "mt-12"
+          }
+        >
+          {hasLeftVisual ? (
+            <div className="min-h-[340px] overflow-hidden rounded-[12px] bg-white/10">
+              {visualSlot ? (
+                visualSlot
+              ) : image ? (
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  className="h-full w-full object-cover"
+                />
+              ) : null}
+            </div>
+          ) : null}
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {items.map((item) => {
               const inner = (
-                <article className="flex h-full min-h-[175px] flex-col justify-between rounded-[12px] border border-white/10 bg-white/12 p-6 transition-colors hover:bg-white/16">
-                  <div className="text-white/90">
-                    {item.icon ?? (
-                      <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-                    )}
-                  </div>
-                  <div className="mt-8 flex items-end justify-between gap-3">
-                    <div>
+                <article className="group flex h-full min-w-0 min-h-[175px] flex-col justify-between overflow-hidden rounded-[12px] border border-white/10 bg-white/12 p-6 transition-colors hover:bg-white/16">
+                  {item.visual ? (
+                    <>
+                      <div className="flex items-center justify-between gap-2 text-white/90">
+                        <span>
+                          {item.icon ?? (
+                            <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                          )}
+                        </span>
+                      </div>
+                      {item.visual}
+                    </>
+                  ) : (
+                    <div className="text-white/90">
+                      {item.icon ?? (
+                        <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                      )}
+                    </div>
+                  )}
+                  <div className="mt-6 flex items-end justify-between gap-3">
+                    <div className="min-w-0">
                       <h3 className="text-[15px] font-medium text-white">
                         {item.title}
                       </h3>
@@ -84,13 +107,21 @@ export function WhyChooseUsGrid({
 
               if (item.href) {
                 return (
-                  <SmartLink key={item.title} href={item.href} className="block">
+                  <SmartLink
+                    key={item.title}
+                    href={item.href}
+                    className="block h-full min-w-0 rounded-[12px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
                     {inner}
                   </SmartLink>
                 );
               }
 
-              return <div key={item.title}>{inner}</div>;
+              return (
+                <div key={item.title} className="min-w-0">
+                  {inner}
+                </div>
+              );
             })}
           </div>
         </RevealSection>

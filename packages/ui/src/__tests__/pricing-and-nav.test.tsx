@@ -3,6 +3,9 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   AboutBento,
+  AboutHeroScene,
+  AboutRingScene,
+  AboutTilesScene,
   AnnouncementBar,
   BrandLogo,
   FaqAccordion,
@@ -354,6 +357,39 @@ describe("PricingSection", () => {
     expect(
       screen.queryByRole("button", { name: "Halaman 2" }),
     ).not.toBeInTheDocument();
+  });
+
+  it("updates active step detail when clicking stage tabs in ProcessBentoGrid interactiveStepper", () => {
+    render(
+      <ProcessBentoGrid
+        headingTop="Alur Kerja"
+        headingMuted="Dari Brief ke Live"
+        subtitle="Lima tahapan transparan."
+        interactiveStepper
+        steps={[
+          {
+            stepLabel: "01 Konsultasi",
+            title: "Diskusi Kebutuhan",
+            description: "Bahas fitur lewat WhatsApp.",
+          },
+          {
+            stepLabel: "02 Penawaran",
+            title: "Scope & Estimasi",
+            description: "Spesifikasi & jadwal milestone.",
+          },
+          {
+            stepLabel: "03 Sprint",
+            title: "Desain & Dev",
+            description: "Build bertahap dengan staging.",
+          },
+        ]}
+      />,
+    );
+
+    expect(screen.getByText("Tahap 3 / 3")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: "Konsultasi" }));
+    expect(screen.getByText("Tahap 1 / 3")).toBeInTheDocument();
+    expect(screen.getByText("1. Diskusi Kebutuhan")).toBeInTheDocument();
   });
 });
 
@@ -887,5 +923,35 @@ describe("PortfolioDetailView", () => {
       />,
     );
     expect(container.querySelector("iframe")).toBeNull();
+  });
+
+  it("renders isometric Partner Engineering visuals inside AboutBento without raster images", () => {
+    const { container } = render(
+      <AboutBento
+        headingTop="Partner Engineering"
+        headingMuted="Untuk Pertumbuhan Nyata"
+        description="Arsitektur modern untuk pertumbuhan bisnis."
+        visualSlot={<AboutHeroScene className="aspect-[560/300] w-full" />}
+        metrics={[
+          {
+            title: "Proyek Bisnis Terselesaikan",
+            value: "40+",
+            description: "Website, ERP, mobile, dan API.",
+            visual: <AboutTilesScene className="aspect-[300/130] w-full" />,
+          },
+          {
+            title: "Tingkat Kepuasan Klien",
+            value: "98%",
+            description: "Komunikasi transparan dan garansi.",
+            visual: <AboutRingScene className="aspect-[300/130] w-full" />,
+          },
+        ]}
+      />,
+    );
+
+    expect(screen.getByText("40+")).toBeInTheDocument();
+    expect(screen.getByText("98%")).toBeInTheDocument();
+    expect(container.querySelectorAll("svg.iso-scene")).toHaveLength(3);
+    expect(container.querySelectorAll("img")).toHaveLength(0);
   });
 });
