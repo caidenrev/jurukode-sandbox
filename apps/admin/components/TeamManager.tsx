@@ -12,6 +12,76 @@ import { Crown, Eye, EyeOff, Plus, Trash2 } from "lucide-react";
 import { deleteTeamMemberAction, saveTeamMemberAction } from "@/app/actions";
 import { ImageUploadField } from "./ImageUploadField";
 
+type SocialPlatformKey =
+  | "linkedin"
+  | "instagram"
+  | "github"
+  | "x"
+  | "tiktok"
+  | "youtube"
+  | "website";
+
+const SOCIAL_PLATFORM_OPTIONS: Array<{
+  key: SocialPlatformKey;
+  label: string;
+  placeholder: string;
+  prefix: string;
+}> = [
+  {
+    key: "linkedin",
+    label: "LinkedIn",
+    placeholder: "https://linkedin.com/in/username",
+    prefix: "https://linkedin.com/in/",
+  },
+  {
+    key: "instagram",
+    label: "Instagram",
+    placeholder: "https://instagram.com/username",
+    prefix: "https://instagram.com/",
+  },
+  {
+    key: "github",
+    label: "GitHub",
+    placeholder: "https://github.com/username",
+    prefix: "https://github.com/",
+  },
+  {
+    key: "x",
+    label: "X / Twitter",
+    placeholder: "https://x.com/username",
+    prefix: "https://x.com/",
+  },
+  {
+    key: "tiktok",
+    label: "TikTok",
+    placeholder: "https://tiktok.com/@username",
+    prefix: "https://tiktok.com/@",
+  },
+  {
+    key: "youtube",
+    label: "YouTube",
+    placeholder: "https://youtube.com/@channel",
+    prefix: "https://youtube.com/@",
+  },
+  {
+    key: "website",
+    label: "Portfolio / Website",
+    placeholder: "https://domainanda.com",
+    prefix: "https://",
+  },
+];
+
+function detectSocialPlatform(url?: string): SocialPlatformKey {
+  const lower = (url ?? "").trim().toLowerCase();
+  if (lower.includes("instagram.com")) return "instagram";
+  if (lower.includes("github.com")) return "github";
+  if (lower.includes("x.com") || lower.includes("twitter.com")) return "x";
+  if (lower.includes("tiktok.com")) return "tiktok";
+  if (lower.includes("youtube.com") || lower.includes("youtu.be")) return "youtube";
+  if (lower.includes("linkedin.com") || lower === "") return "linkedin";
+  return "website";
+}
+
 function makeEmptyMember(
   siteKey: CmsSiteKey,
   count: number,
@@ -436,19 +506,49 @@ export function TeamManager({
               />
             </div>
 
-            <div>
+            <div className="sm:col-span-2">
               <label className="block text-[12px] font-medium text-[#374151]">
-                URL Profil LinkedIn / GitHub (Opsional)
+                Profil / Sosial Media (Opsional)
               </label>
-              <input
-                type="url"
-                value={draft.linkedinUrl ?? ""}
-                onChange={(e) =>
-                  setDraft((p) => ({ ...p, linkedinUrl: e.target.value }))
-                }
-                placeholder="https://linkedin.com/in/..."
-                className="mt-1 w-full rounded-[8px] border border-[#D1D5DB] px-3 py-2 text-[13px]"
-              />
+              <div className="mt-1 grid grid-cols-1 gap-2 sm:grid-cols-[190px_1fr]">
+                <select
+                  aria-label="Platform Profil"
+                  value={detectSocialPlatform(draft.linkedinUrl)}
+                  onChange={(e) => {
+                    const selected = SOCIAL_PLATFORM_OPTIONS.find(
+                      (opt) => opt.key === e.target.value,
+                    );
+                    if (!selected) return;
+                    const current = (draft.linkedinUrl ?? "").trim();
+                    const isEmptyOrPrefixOnly =
+                      !current ||
+                      SOCIAL_PLATFORM_OPTIONS.some((opt) => opt.prefix === current);
+                    if (isEmptyOrPrefixOnly) {
+                      setDraft((p) => ({ ...p, linkedinUrl: selected.prefix }));
+                    }
+                  }}
+                  className="w-full rounded-[8px] border border-[#D1D5DB] bg-white px-3 py-2 text-[13px]"
+                >
+                  {SOCIAL_PLATFORM_OPTIONS.map((opt) => (
+                    <option key={opt.key} value={opt.key}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  type="url"
+                  value={draft.linkedinUrl ?? ""}
+                  onChange={(e) =>
+                    setDraft((p) => ({ ...p, linkedinUrl: e.target.value }))
+                  }
+                  placeholder={
+                    SOCIAL_PLATFORM_OPTIONS.find(
+                      (opt) => opt.key === detectSocialPlatform(draft.linkedinUrl),
+                    )?.placeholder ?? "https://..."
+                  }
+                  className="w-full rounded-[8px] border border-[#D1D5DB] px-3 py-2 text-[13px]"
+                />
+              </div>
             </div>
           </div>
 

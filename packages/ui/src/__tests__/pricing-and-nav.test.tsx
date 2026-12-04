@@ -1019,14 +1019,19 @@ describe("PortfolioDetailView", () => {
     const memberBadges = screen.getAllByText("UI/UX Design");
     expect(memberBadges[0]).toHaveClass("bg-[#111827]", "text-white");
 
+    expect(screen.queryByText("Inti")).not.toBeInTheDocument();
+
     expect(
       screen.getAllByAltText("Foto Reza Pratama — Principal Solution Architect")[0],
     ).toHaveAttribute("src", "/images/team-reza.jpg");
     expect(screen.getAllByText("DL").length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByRole("link", { name: /Lihat Profil/i })).toHaveAttribute(
+
+    const profileLink = screen.getByRole("link", { name: /LinkedIn/i });
+    expect(profileLink).toHaveAttribute(
       "href",
       "https://linkedin.com/in/reza-pratama",
     );
+    expect(profileLink).toHaveClass("bg-[var(--brand-accent,#145CF2)]", "text-white");
     expect(screen.queryAllByRole("link")).toHaveLength(1);
   });
 });
