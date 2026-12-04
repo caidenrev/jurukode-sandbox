@@ -8,6 +8,7 @@ import {
   fetchPublishedPortfolios,
   fetchPublishedPricingPackages,
   fetchPublishedServices,
+  fetchPublishedTeamMembers,
   fetchPublishedTestimonials,
   fetchSiteSettings,
   isAdminUser,
@@ -51,6 +52,18 @@ describe("@jurukode/db schema, security, and fallback", () => {
 
     expect(sql).not.toMatch(/auth\.role\(\)/i);
     expect(sql).not.toMatch(/user_metadata/i);
+
+    const teamSqlPath = path.resolve(
+      process.cwd(),
+      "../../supabase/migrations/002_cms_team_members.sql",
+    );
+    const teamSql = fs.readFileSync(teamSqlPath, "utf8");
+    expect(teamSql).toContain("CREATE TABLE IF NOT EXISTS public.cms_team_members");
+    expect(teamSql).toContain("GRANT SELECT ON public.cms_team_members TO anon, authenticated;");
+    expect(teamSql).toContain("GRANT INSERT, UPDATE, DELETE ON public.cms_team_members TO authenticated;");
+    expect(teamSql).toContain("(auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'");
+    expect(teamSql).not.toMatch(/auth\.role\(\)/i);
+    expect(teamSql).not.toMatch(/user_metadata/i);
   });
 
   it("returns null safely across public repositories when Supabase is unconfigured", async () => {
@@ -63,6 +76,7 @@ describe("@jurukode/db schema, security, and fallback", () => {
     expect(await fetchPublishedPricingPackages("joki", null)).toBeNull();
     expect(await fetchPublishedServices("agency", null)).toBeNull();
     expect(await fetchPublishedTestimonials("joki", null)).toBeNull();
+    expect(await fetchPublishedTeamMembers("agency", null)).toBeNull();
     expect(await fetchSiteSettings("agency", null)).toBeNull();
   });
 

@@ -14,7 +14,7 @@ export const CMS_ALLOWED_IMAGE_MIME_TYPES = [
 
 export interface UploadMediaInput {
   siteKey: CmsSiteKey;
-  folder: "portfolio" | "services" | "blog" | "avatars" | "general";
+  folder: "portfolio" | "services" | "blog" | "avatars" | "team" | "general";
   filename: string;
   contentType: string;
   data: ArrayBuffer | Uint8Array | Buffer;

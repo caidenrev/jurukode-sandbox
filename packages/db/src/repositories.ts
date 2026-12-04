@@ -14,6 +14,7 @@ import type {
   CmsServiceRecord,
   CmsSiteKey,
   CmsSiteSettingsRecord,
+  CmsTeamMemberRecord,
   CmsTestimonialRecord,
 } from "./types";
 import { assertSafeSlug } from "./validation";
@@ -134,6 +135,23 @@ interface DbSiteSettingsRow {
   address: string;
   operating_hours: string;
   announcement_items: string[] | null;
+  updated_at: string;
+}
+
+interface DbTeamMemberRow {
+  id: string;
+  site_key: CmsSiteKey;
+  member_key: string;
+  name: string;
+  role: string;
+  division: string;
+  bio: string;
+  photo_src: string | null;
+  photo_alt: string;
+  linkedin_url: string | null;
+  is_lead: boolean;
+  sort_order: number;
+  is_published: boolean;
   updated_at: string;
 }
 
@@ -383,6 +401,43 @@ function mapSettingsRow(row: DbSiteSettingsRow): CmsSiteSettingsRecord {
   };
 }
 
+function mapTeamMemberRow(row: DbTeamMemberRow): CmsTeamMemberRecord {
+  return {
+    id: row.id,
+    siteKey: row.site_key,
+    memberKey: row.member_key,
+    name: row.name,
+    role: row.role,
+    division: row.division,
+    bio: row.bio,
+    ...(row.photo_src ? { photoSrc: row.photo_src } : {}),
+    ...(row.photo_alt ? { photoAlt: row.photo_alt } : {}),
+    ...(row.linkedin_url ? { linkedinUrl: row.linkedin_url } : {}),
+    isLead: Boolean(row.is_lead),
+    sortOrder: row.sort_order,
+    isPublished: row.is_published,
+    updatedAt: row.updated_at,
+  };
+}
+
+function toTeamMemberDbPayload(record: CmsTeamMemberRecord) {
+  const memberKey = assertSafeSlug(record.memberKey, "memberKey");
+  return {
+    site_key: record.siteKey,
+    member_key: memberKey,
+    name: record.name.trim(),
+    role: record.role.trim(),
+    division: record.division.trim() || "Engineering",
+    bio: record.bio.trim(),
+    photo_src: record.photoSrc?.trim() || null,
+    photo_alt: record.photoAlt?.trim() || "",
+    linkedin_url: record.linkedinUrl?.trim() || null,
+    is_lead: Boolean(record.isLead),
+    sort_order: Number.isFinite(record.sortOrder) ? record.sortOrder : 0,
+    is_published: Boolean(record.isPublished),
+  };
+}
+
 function toSettingsDbPayload(record: CmsSiteSettingsRecord) {
   return {
     site_key: record.siteKey,
@@ -535,6 +590,23 @@ export async function fetchSiteSettings(
 
   if (error || !data) return null;
   return mapSettingsRow(data as DbSiteSettingsRow);
+}
+
+export async function fetchPublishedTeamMembers(
+  siteKey: CmsSiteKey,
+  client: SupabaseClient | null = createSupabasePublicClient(),
+): Promise<CmsTeamMemberRecord[] | null> {
+  if (!client) return null;
+  const { data, error } = await client
+    .from("cms_team_members")
+    .select("*")
+    .eq("site_key", siteKey)
+    .eq("is_published", true)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  if (error || !data || data.length === 0) return null;
+  return (data as DbTeamMemberRow[]).map(mapTeamMemberRow);
 }
 
 // ---------------------------------------------------------------------------
@@ -775,6 +847,49 @@ export async function adminUpsertSiteSettings(
   return mapSettingsRow(data as DbSiteSettingsRow);
 }
 
+export async function adminListTeamMembers(
+  client: SupabaseClient,
+  siteKey: CmsSiteKey,
+): Promise<CmsTeamMemberRecord[]> {
+  const { data, error } = await client
+    .from("cms_team_members")
+    .select("*")
+    .eq("site_key", siteKey)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+
+  if (error) throw new Error(error.message);
+  return ((data ?? []) as DbTeamMemberRow[]).map(mapTeamMemberRow);
+}
+
+export async function adminUpsertTeamMember(
+  client: SupabaseClient,
+  record: CmsTeamMemberRecord,
+): Promise<CmsTeamMemberRecord> {
+  const payload = toTeamMemberDbPayload(record);
+  const { data, error } = await client
+    .from("cms_team_members")
+    .upsert(payload, { onConflict: "site_key,member_key" })
+    .select("*")
+    .single();
+
+  if (error || !data) throw new Error(error?.message ?? "Gagal menyimpan anggota tim.");
+  return mapTeamMemberRow(data as DbTeamMemberRow);
+}
+
+export async function adminDeleteTeamMember(
+  client: SupabaseClient,
+  siteKey: CmsSiteKey,
+  memberKey: string,
+): Promise<void> {
+  const { error } = await client
+    .from("cms_team_members")
+    .delete()
+    .eq("site_key", siteKey)
+    .eq("member_key", memberKey);
+  if (error) throw new Error(error.message);
+}
+
 export async function adminSeedSiteContent(
   client: SupabaseClient,
   bundle: CmsSeedBundle,
@@ -784,6 +899,7 @@ export async function adminSeedSiteContent(
   pricingPackages: number;
   services: number;
   testimonials: number;
+  teamMembers: number;
   settingsUpdated: boolean;
 }> {
   if (bundle.portfolios.length > 0) {
@@ -831,6 +947,19 @@ export async function adminSeedSiteContent(
     if (error) throw new Error(`Seed testimonials gagal: ${error.message}`);
   }
 
+  if (bundle.teamMembers.length > 0) {
+    const { error } = await client
+      .from("cms_team_members")
+      .upsert(bundle.teamMembers.map(toTeamMemberDbPayload), {
+        onConflict: "site_key,member_key",
+      });
+    if (error) {
+      throw new Error(
+        `Seed tim gagal (pastikan migrasi 002_cms_team_members.sql sudah dijalankan): ${error.message}`,
+      );
+    }
+  }
+
   await adminUpsertSiteSettings(client, bundle.settings);
 
   return {
@@ -839,6 +968,7 @@ export async function adminSeedSiteContent(
     pricingPackages: bundle.pricingPackages.length,
     services: bundle.services.length,
     testimonials: bundle.testimonials.length,
+    teamMembers: bundle.teamMembers.length,
     settingsUpdated: true,
   };
 }

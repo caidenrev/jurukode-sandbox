@@ -43,6 +43,7 @@ describe("apps/admin studio CMS & public site isolation", () => {
       expect(agencySeed.portfolios.length).toBeGreaterThanOrEqual(5);
       expect(agencySeed.blogPosts.length).toBeGreaterThanOrEqual(2);
       expect(agencySeed.testimonials.length).toBeGreaterThanOrEqual(3);
+      expect(agencySeed.teamMembers.length).toBeGreaterThanOrEqual(4);
 
       const jokiSeed = await buildSeedBundleForSite("joki");
       expect(jokiSeed.pricingPackages).toHaveLength(44);

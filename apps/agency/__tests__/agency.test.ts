@@ -13,6 +13,7 @@ import {
   getAgencyJokiWhatsAppCta,
   getAgencyNavLinks,
 } from "../data/site";
+import { AGENCY_TEAM_MEMBERS } from "../data/team";
 import { AGENCY_TESTIMONIALS } from "../data/testimonials";
 
 const BLOG_DIR = path.resolve(__dirname, "../content/blog");
@@ -37,8 +38,10 @@ describe("apps/agency B2B platform contracts", () => {
       services: AGENCY_SERVICES,
       portfolio: AGENCY_PORTFOLIO,
       testimonials: AGENCY_TESTIMONIALS,
+      team: AGENCY_TEAM_MEMBERS,
     });
 
+    expect(AGENCY_TEAM_MEMBERS.length).toBeGreaterThanOrEqual(4);
     expect(/joki|mahasiswa|skripsi/i.test(serializedData)).toBe(false);
 
     const mdxFiles = fs

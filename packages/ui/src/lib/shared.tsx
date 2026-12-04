@@ -126,3 +126,36 @@ export function StarRow({
     </div>
   );
 }
+
+/**
+ * Extracts up to 2 uppercase initials from a display name.
+ */
+export function getInitials(name: string, fallback = "JK"): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return fallback;
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0] ?? ""}${parts[1][0] ?? ""}`.toUpperCase();
+}
+
+/**
+ * Validates that an external URL uses safe `http:` or `https:` schemes.
+ */
+export function parseSafeHttpUrl(
+  raw?: string,
+): { href: string; host: string } | null {
+  if (!raw) {
+    return null;
+  }
+  try {
+    const parsed = new URL(raw.trim());
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return null;
+    }
+    return {
+      href: parsed.toString(),
+      host: parsed.host.replace(/^www\./, ""),
+    };
+  } catch {
+    return null;
+  }
+}

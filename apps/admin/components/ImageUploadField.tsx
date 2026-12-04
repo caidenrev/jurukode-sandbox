@@ -82,9 +82,21 @@ export function ImageUploadField({
       </div>
       {error && <p className="text-[11px] text-red-600">{error}</p>}
       {value && (
-        <div className="mt-1 flex items-center gap-2 text-[11px] text-[#6B7280]">
-          <ImageIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span className="truncate">{value}</span>
+        <div className="mt-1.5 flex items-center gap-2.5 rounded-[8px] border border-[#ECEEF2] bg-[#F9FAFB] p-2 text-[11px] text-[#6B7280]">
+          {/* Preview supports arbitrary CMS URLs before Next Image domain allowlisting */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={value}
+            alt="Preview gambar"
+            className="h-10 w-10 shrink-0 rounded-[6px] border border-[#E5E7EB] bg-white object-cover object-top"
+          />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-1.5 font-medium text-[#374151]">
+              <ImageIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>URL Gambar Aktif</span>
+            </div>
+            <p className="truncate text-[11px] text-[#6B7280]">{value}</p>
+          </div>
         </div>
       )}
     </div>

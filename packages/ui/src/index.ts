@@ -59,6 +59,10 @@ export { SiteFooter, type SiteFooterProps } from "./components/SiteFooter";
 export { SiteHeader, type SiteHeaderProps } from "./components/SiteHeader";
 export { SplitHero, type SplitHeroProps } from "./components/SplitHero";
 export {
+  TeamOrganizationGrid,
+  type TeamOrganizationGridProps,
+} from "./components/TeamOrganizationGrid";
+export {
   TestimonialGrid,
   type TestimonialGridProps,
 } from "./components/TestimonialGrid";
@@ -100,7 +104,7 @@ export {
   UatScene,
   type ArchSceneProps,
 } from "./components/iso/scenes";
-export { formatIdr } from "./lib/shared";
+export { formatIdr, getInitials } from "./lib/shared";
 export type {
   AboutMetricCard,
   BrandVariant,
@@ -125,6 +129,7 @@ export type {
   PortfolioDetailContent,
   SocialLinkItem,
   SocialPlatform,
+  TeamMemberItem,
   TestimonialItem,
   WhyChooseUsItem,
 } from "./types";

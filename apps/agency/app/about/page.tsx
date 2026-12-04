@@ -10,14 +10,11 @@ import {
   SquadBackScene,
   SquadFrontScene,
   SquadQaScene,
+  TeamOrganizationGrid,
   WhatsAppConsultationSplit,
 } from "@jurukode/ui";
-import {
-  AGENCY_SITE_CONFIG,
-  getAgencyContactItems,
-  getAgencySiteUrl,
-  getAgencyWhatsAppPhone,
-} from "@/data/site";
+import { AGENCY_SITE_CONFIG, getAgencySiteUrl } from "@/data/site";
+import { getAgencyResolvedSettings, getAgencyTeamMembers } from "@/lib/cms";
 
 const siteUrl = getAgencySiteUrl();
 
@@ -63,12 +60,16 @@ const TEAM_SQUADS = [
   },
 ];
 
-export default function AboutPage() {
-  const phoneDigits = getAgencyWhatsAppPhone();
+export default async function AboutPage() {
+  const [settings, teamMembers] = await Promise.all([
+    getAgencyResolvedSettings(),
+    getAgencyTeamMembers(),
+  ]);
+  const phoneDigits = settings.phoneDigits;
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: "Beranda", url: `${siteUrl}/` },
-    { name: "Tentang", url: `${siteUrl}/about` },
+    { name: "Beranda", url: `${settings.siteUrl}/` },
+    { name: "Tentang", url: `${settings.siteUrl}/about` },
   ]);
 
   return (
@@ -149,12 +150,19 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <TeamOrganizationGrid
+        headingTop="Tim & Organisasi"
+        headingMuted="Penggerak JuruKode"
+        subtitle="Susunan pimpinan teknis dan engineering squad yang menangani proyek klien secara langsung — diperbarui terpusat dari Studio CMS."
+        members={teamMembers}
+      />
+
       <WhatsAppConsultationSplit
         heading="Jadwalkan Diskusi Teknis Bersama Tim Kami"
         subtitle="Sampaikan rencana pengembangan produk digital Anda dan dapatkan saran arsitektur awal gratis via WhatsApp."
         whatsappPhone={phoneDigits}
-        brandName={AGENCY_SITE_CONFIG.brandName}
-        contactItems={getAgencyContactItems()}
+        brandName={settings.brandName}
+        contactItems={settings.contactItems}
         serviceOptions={[...AGENCY_SITE_CONFIG.serviceOptionsForConsultation]}
       />
     </>

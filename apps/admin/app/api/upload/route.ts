@@ -7,6 +7,7 @@ const ALLOWED_FOLDERS = new Set<UploadMediaInput["folder"]>([
   "services",
   "blog",
   "avatars",
+  "team",
   "general",
 ]);
 

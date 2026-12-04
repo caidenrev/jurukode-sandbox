@@ -207,3 +207,15 @@ export interface ProblemSolutionPair {
   problem: string;
   solution: string;
 }
+
+export interface TeamMemberItem {
+  id: string;
+  name: string;
+  role: string;
+  division: string;
+  bio: string;
+  photoSrc?: string;
+  photoAlt?: string;
+  linkedinUrl?: string;
+  isLead?: boolean;
+}

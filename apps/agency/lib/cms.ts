@@ -13,6 +13,7 @@ import {
   fetchPublishedPortfolios,
   fetchPublishedPricingPackages,
   fetchPublishedServices,
+  fetchPublishedTeamMembers,
   fetchPublishedTestimonials,
   fetchSiteSettings,
   isSupabaseConfigured,
@@ -20,10 +21,11 @@ import {
   type CmsPortfolioRecord,
   type CmsPricingPackageRecord,
   type CmsServiceRecord,
+  type CmsTeamMemberRecord,
   type CmsTestimonialRecord,
 } from "@jurukode/db";
 import { buildWhatsAppUrl } from "@jurukode/seo";
-import type { PricingPackage, TestimonialItem } from "@jurukode/ui";
+import type { PricingPackage, TeamMemberItem, TestimonialItem } from "@jurukode/ui";
 import {
   AGENCY_PORTFOLIO,
   getAgencyPortfolioBySlug,
@@ -47,6 +49,7 @@ import {
   getAgencySiteUrl,
   getAgencyWhatsAppPhone,
 } from "@/data/site";
+import { AGENCY_TEAM_MEMBERS } from "@/data/team";
 import { AGENCY_TESTIMONIALS } from "@/data/testimonials";
 import { getAgencyBlogDir } from "@/lib/blog";
 
@@ -152,6 +155,20 @@ function mapCmsTestimonialToUi(row: CmsTestimonialRecord): TestimonialItem {
     ...(row.avatarSrc ? { avatarSrc: row.avatarSrc } : {}),
     rating: row.rating,
     ...(row.chatProofLabel ? { chatProofLabel: row.chatProofLabel } : {}),
+  };
+}
+
+function mapCmsTeamMemberToUi(row: CmsTeamMemberRecord): TeamMemberItem {
+  return {
+    id: row.memberKey,
+    name: row.name,
+    role: row.role,
+    division: row.division,
+    bio: row.bio,
+    ...(row.photoSrc ? { photoSrc: row.photoSrc } : {}),
+    ...(row.photoAlt ? { photoAlt: row.photoAlt } : {}),
+    ...(row.linkedinUrl ? { linkedinUrl: row.linkedinUrl } : {}),
+    isLead: Boolean(row.isLead),
   };
 }
 
@@ -362,6 +379,24 @@ export async function getAgencyTestimonials(): Promise<TestimonialItem[]> {
         // fallback to static testimonials
       }
       return AGENCY_TESTIMONIALS;
+    },
+  );
+}
+
+export async function getAgencyTeamMembers(): Promise<TeamMemberItem[]> {
+  return withCmsCache(
+    ["cms", SITE_KEY, "team"],
+    CMS_CACHE_TAGS.teamMembers(SITE_KEY),
+    async () => {
+      try {
+        const remote = await fetchPublishedTeamMembers(SITE_KEY);
+        if (remote && remote.length > 0) {
+          return remote.map(mapCmsTeamMemberToUi);
+        }
+      } catch {
+        // fallback to static team members
+      }
+      return AGENCY_TEAM_MEMBERS;
     },
   );
 }

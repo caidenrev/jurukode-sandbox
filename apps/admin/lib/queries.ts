@@ -4,6 +4,7 @@ import {
   adminListPortfolios,
   adminListPricingPackages,
   adminListServices,
+  adminListTeamMembers,
   adminListTestimonials,
   type CmsBlogPostRecord,
   type CmsPortfolioRecord,
@@ -11,6 +12,7 @@ import {
   type CmsServiceRecord,
   type CmsSiteKey,
   type CmsSiteSettingsRecord,
+  type CmsTeamMemberRecord,
   type CmsTestimonialRecord,
 } from "@jurukode/db";
 import { getAdminAuthState } from "./auth";
@@ -27,6 +29,7 @@ export interface DashboardBundleData {
   pricingPackages: CmsPricingPackageRecord[];
   services: CmsServiceRecord[];
   testimonials: CmsTestimonialRecord[];
+  teamMembers: CmsTeamMemberRecord[];
   settings: CmsSiteSettingsRecord;
 }
 
@@ -48,20 +51,29 @@ export async function loadDashboardBundle(
       pricingPackages: seed.pricingPackages,
       services: seed.services,
       testimonials: seed.testimonials,
+      teamMembers: seed.teamMembers,
       settings: seed.settings,
     };
   }
 
   try {
-    const [portfolios, blogPosts, pricingPackages, services, testimonials, settings] =
-      await Promise.all([
-        adminListPortfolios(auth.supabase, siteKey),
-        adminListBlogPosts(auth.supabase, siteKey),
-        adminListPricingPackages(auth.supabase, siteKey),
-        adminListServices(auth.supabase, siteKey),
-        adminListTestimonials(auth.supabase, siteKey),
-        adminGetSiteSettings(auth.supabase, siteKey),
-      ]);
+    const [
+      portfolios,
+      blogPosts,
+      pricingPackages,
+      services,
+      testimonials,
+      teamMembers,
+      settings,
+    ] = await Promise.all([
+      adminListPortfolios(auth.supabase, siteKey),
+      adminListBlogPosts(auth.supabase, siteKey),
+      adminListPricingPackages(auth.supabase, siteKey),
+      adminListServices(auth.supabase, siteKey),
+      adminListTestimonials(auth.supabase, siteKey),
+      adminListTeamMembers(auth.supabase, siteKey).catch(() => []),
+      adminGetSiteSettings(auth.supabase, siteKey),
+    ]);
 
     const hasAnyRows =
       portfolios.length > 0 ||
@@ -69,6 +81,7 @@ export async function loadDashboardBundle(
       pricingPackages.length > 0 ||
       services.length > 0 ||
       testimonials.length > 0 ||
+      teamMembers.length > 0 ||
       Boolean(settings);
 
     return {
@@ -84,6 +97,7 @@ export async function loadDashboardBundle(
       services: services.length > 0 ? services : seed.services,
       testimonials:
         testimonials.length > 0 ? testimonials : seed.testimonials,
+      teamMembers: teamMembers.length > 0 ? teamMembers : seed.teamMembers,
       settings: settings ?? seed.settings,
     };
   } catch {
@@ -98,6 +112,7 @@ export async function loadDashboardBundle(
       pricingPackages: seed.pricingPackages,
       services: seed.services,
       testimonials: seed.testimonials,
+      teamMembers: seed.teamMembers,
       settings: seed.settings,
     };
   }

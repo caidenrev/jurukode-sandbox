@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { parseSafeHttpUrl } from "../lib/shared";
 
 export interface PortfolioCardMediaProps {
   image: {
@@ -14,24 +15,6 @@ export interface PortfolioCardMediaProps {
 
 const VIRTUAL_DESKTOP_WIDTH = 1280;
 const FALLBACK_VIRTUAL_HEIGHT = 800;
-
-function parseSafeHttpUrl(raw?: string): { href: string; host: string } | null {
-  if (!raw) {
-    return null;
-  }
-  try {
-    const parsed = new URL(raw.trim());
-    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
-      return null;
-    }
-    return {
-      href: parsed.toString(),
-      host: parsed.host.replace(/^www\./, ""),
-    };
-  } catch {
-    return null;
-  }
-}
 
 /**
  * Renders a 16:10 portfolio banner that prevents top/bottom screenshot cropping

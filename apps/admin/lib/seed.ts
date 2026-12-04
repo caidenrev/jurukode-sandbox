@@ -4,12 +4,8 @@ import type { CmsSeedBundle, CmsSiteKey } from "@jurukode/db";
 import { AGENCY_PORTFOLIO } from "../../agency/data/portfolio";
 import { AGENCY_PACKAGES } from "../../agency/data/pricing";
 import { AGENCY_SERVICE_LIST } from "../../agency/data/services";
-import {
-  AGENCY_SITE_CONFIG,
-  getAgencyEmail,
-  getAgencySiteUrl,
-  getAgencyWhatsAppPhone,
-} from "../../agency/data/site";
+import { AGENCY_SITE_CONFIG, getAgencyEmail, getAgencySiteUrl, getAgencyWhatsAppPhone } from "../../agency/data/site";
+import { AGENCY_TEAM_MEMBERS } from "../../agency/data/team";
 import { AGENCY_TESTIMONIALS } from "../../agency/data/testimonials";
 import { JOKI_PORTFOLIO } from "../../joki/data/portfolio";
 import { JOKI_PACKAGES } from "../../joki/data/pricing";
@@ -129,6 +125,20 @@ export async function buildSeedBundleForSite(
         sortOrder: idx,
         isPublished: true,
       })),
+      teamMembers: AGENCY_TEAM_MEMBERS.map((member, idx) => ({
+        siteKey: "agency",
+        memberKey: member.id,
+        name: member.name,
+        role: member.role,
+        division: member.division,
+        bio: member.bio,
+        ...(member.photoSrc ? { photoSrc: member.photoSrc } : {}),
+        ...(member.photoAlt ? { photoAlt: member.photoAlt } : {}),
+        ...(member.linkedinUrl ? { linkedinUrl: member.linkedinUrl } : {}),
+        isLead: Boolean(member.isLead),
+        sortOrder: idx,
+        isPublished: true,
+      })),
       settings: {
         siteKey: "agency",
         brandName: AGENCY_SITE_CONFIG.brandName,
@@ -226,6 +236,7 @@ export async function buildSeedBundleForSite(
       sortOrder: idx,
       isPublished: true,
     })),
+    teamMembers: [],
     settings: {
       siteKey: "joki",
       brandName: JOKI_SITE_CONFIG.brandName,

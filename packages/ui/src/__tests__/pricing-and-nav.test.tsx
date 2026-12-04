@@ -28,6 +28,7 @@ import {
   SquadBackScene,
   SquadFrontScene,
   SquadQaScene,
+  TeamOrganizationGrid,
   TestimonialGrid,
   WhatsAppConsultationSplit,
   WhyChooseUsGrid,
@@ -976,5 +977,49 @@ describe("PortfolioDetailView", () => {
     expect(screen.getByText("Next.js")).toBeInTheDocument();
     expect(screen.getByText("REST API")).toBeInTheDocument();
     expect(screen.getByText("LLM RAG")).toBeInTheDocument();
+  });
+
+  it("renders TeamOrganizationGrid with leadership split, photos, safe profile links, and initial fallback", () => {
+    render(
+      <TeamOrganizationGrid
+        headingTop="Struktur Organisasi"
+        headingMuted="Tim Inti JuruKode"
+        subtitle="Susunan tim lintas disiplin."
+        members={[
+          {
+            id: "lead-1",
+            name: "Reza Pratama",
+            role: "Principal Solution Architect",
+            division: "Architecture",
+            bio: "Merancang arsitektur sistem B2B.",
+            photoSrc: "/images/team-reza.jpg",
+            linkedinUrl: "https://linkedin.com/in/reza-pratama",
+            isLead: true,
+          },
+          {
+            id: "eng-1",
+            name: "Dina Lestari",
+            role: "Lead Product Designer",
+            division: "UI/UX Design",
+            bio: "Mengawal pengalaman pengguna dan design system.",
+            linkedinUrl: "javascript:alert(1)",
+            isLead: false,
+          },
+        ]}
+      />,
+    );
+
+    expect(screen.getByText("Pimpinan & Arsitek Utama")).toBeInTheDocument();
+    expect(screen.getByText("Squad Engineering & Operasional")).toBeInTheDocument();
+    expect(screen.getByAltText("Foto Reza Pratama — Principal Solution Architect")).toHaveAttribute(
+      "src",
+      "/images/team-reza.jpg",
+    );
+    expect(screen.getByText("DL")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Lihat Profil/i })).toHaveAttribute(
+      "href",
+      "https://linkedin.com/in/reza-pratama",
+    );
+    expect(screen.queryAllByRole("link")).toHaveLength(1);
   });
 });

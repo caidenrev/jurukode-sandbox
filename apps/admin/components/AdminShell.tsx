@@ -14,6 +14,7 @@ import {
   MessageSquareQuote,
   Settings,
   Tags,
+  Users,
 } from "lucide-react";
 import { signOutAction } from "@/app/actions";
 
@@ -24,6 +25,7 @@ const NAV_ITEMS = [
   { href: "/pricing", label: "Paket Harga", icon: Tags },
   { href: "/services", label: "Layanan", icon: Briefcase },
   { href: "/testimonials", label: "Testimoni", icon: MessageSquareQuote },
+  { href: "/team", label: "Tim & Organisasi", icon: Users },
   { href: "/settings", label: "Pengaturan", icon: Settings },
 ] as const;
 

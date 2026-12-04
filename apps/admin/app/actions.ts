@@ -6,6 +6,7 @@ import {
   adminDeleteBlogPost,
   adminDeletePortfolio,
   adminDeletePricingPackage,
+  adminDeleteTeamMember,
   adminDeleteTestimonial,
   adminSeedSiteContent,
   adminUpsertBlogPost,
@@ -13,6 +14,7 @@ import {
   adminUpsertPricingPackage,
   adminUpsertService,
   adminUpsertSiteSettings,
+  adminUpsertTeamMember,
   adminUpsertTestimonial,
   CMS_CACHE_TAGS,
   isValidSiteKey,
@@ -24,6 +26,7 @@ import {
   type CmsServiceRecord,
   type CmsSiteKey,
   type CmsSiteSettingsRecord,
+  type CmsTeamMemberRecord,
   type CmsTestimonialRecord,
 } from "@jurukode/db";
 import type {
@@ -82,12 +85,13 @@ export async function seedSiteAction(
       CMS_CACHE_TAGS.pricing(siteKey),
       CMS_CACHE_TAGS.services(siteKey),
       CMS_CACHE_TAGS.testimonials(siteKey),
+      CMS_CACHE_TAGS.teamMembers(siteKey),
       CMS_CACHE_TAGS.settings(siteKey),
     ]);
     revalidatePath("/", "layout");
     return {
       ok: true,
-      message: `Seed ${siteKey} selesai (${counts.portfolios} portofolio, ${counts.blogPosts} artikel, ${counts.pricingPackages} paket, ${counts.services} layanan, ${counts.testimonials} testimoni). ${sync.message}`,
+      message: `Seed ${siteKey} selesai (${counts.portfolios} portofolio, ${counts.blogPosts} artikel, ${counts.pricingPackages} paket, ${counts.services} layanan, ${counts.testimonials} testimoni, ${counts.teamMembers} anggota tim). ${sync.message}`,
     };
   } catch (err) {
     return {
@@ -110,6 +114,7 @@ export async function syncSiteCacheAction(
       CMS_CACHE_TAGS.pricing(siteKey),
       CMS_CACHE_TAGS.services(siteKey),
       CMS_CACHE_TAGS.testimonials(siteKey),
+      CMS_CACHE_TAGS.teamMembers(siteKey),
       CMS_CACHE_TAGS.settings(siteKey),
     ]);
     return { ok: res.ok, message: res.message };
@@ -554,6 +559,85 @@ export async function saveSiteSettingsAction(input: {
       ok: false,
       message:
         err instanceof Error ? err.message : "Gagal menyimpan pengaturan situs.",
+    };
+  }
+}
+
+export async function saveTeamMemberAction(input: {
+  siteKey: CmsSiteKey;
+  memberKey: string;
+  name: string;
+  role: string;
+  division: string;
+  bio: string;
+  photoSrc?: string;
+  photoAlt?: string;
+  linkedinUrl?: string;
+  isLead: boolean;
+  sortOrder: number;
+  isPublished: boolean;
+}): Promise<ActionFeedback & { saved?: CmsTeamMemberRecord }> {
+  try {
+    const siteKey = assertSiteKey(input.siteKey);
+    const { supabase } = await requireAdminActionContext();
+    const record: CmsTeamMemberRecord = {
+      siteKey,
+      memberKey: input.memberKey,
+      name: input.name,
+      role: input.role,
+      division: input.division || "Engineering",
+      bio: input.bio,
+      ...(input.photoSrc?.trim() ? { photoSrc: input.photoSrc.trim() } : {}),
+      ...(input.photoAlt?.trim() ? { photoAlt: input.photoAlt.trim() } : {}),
+      ...(input.linkedinUrl?.trim()
+        ? { linkedinUrl: input.linkedinUrl.trim() }
+        : {}),
+      isLead: Boolean(input.isLead),
+      sortOrder: Number(input.sortOrder) || 0,
+      isPublished: Boolean(input.isPublished),
+    };
+    const saved = await adminUpsertTeamMember(supabase, record);
+    const sync = await triggerSiteRevalidation(siteKey, [
+      CMS_CACHE_TAGS.teamMembers(siteKey),
+      CMS_CACHE_TAGS.allForSite(siteKey),
+    ]);
+    revalidatePath("/team");
+    return {
+      ok: true,
+      saved,
+      message: `Anggota tim "${saved.name}" disimpan. ${sync.message}`,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      message:
+        err instanceof Error ? err.message : "Gagal menyimpan anggota tim.",
+    };
+  }
+}
+
+export async function deleteTeamMemberAction(
+  siteKeyRaw: string,
+  memberKey: string,
+): Promise<ActionFeedback> {
+  try {
+    const siteKey = assertSiteKey(siteKeyRaw);
+    const { supabase } = await requireAdminActionContext();
+    await adminDeleteTeamMember(supabase, siteKey, memberKey);
+    const sync = await triggerSiteRevalidation(siteKey, [
+      CMS_CACHE_TAGS.teamMembers(siteKey),
+      CMS_CACHE_TAGS.allForSite(siteKey),
+    ]);
+    revalidatePath("/team");
+    return {
+      ok: true,
+      message: `Anggota tim "${memberKey}" dihapus. ${sync.message}`,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      message:
+        err instanceof Error ? err.message : "Gagal menghapus anggota tim.",
     };
   }
 }

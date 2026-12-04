@@ -31,6 +31,7 @@ export async function POST(request: Request) {
     CMS_CACHE_TAGS.pricing(SITE_KEY),
     CMS_CACHE_TAGS.services(SITE_KEY),
     CMS_CACHE_TAGS.testimonials(SITE_KEY),
+    CMS_CACHE_TAGS.teamMembers(SITE_KEY),
     CMS_CACHE_TAGS.settings(SITE_KEY),
   ];
 

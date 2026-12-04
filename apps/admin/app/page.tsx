@@ -48,6 +48,12 @@ export default async function AdminOverviewPage({
       hint: "Kelola ulasan & rating yang tampil di publik",
     },
     {
+      label: "Tim & Organisasi",
+      count: bundle.teamMembers.length,
+      href: `/team?site=${siteKey}`,
+      hint: "Atur siapa yang tampil di grid organisasi Tentang, foto & jabatan",
+    },
+    {
       label: "Pengaturan & WA CTA",
       count: bundle.settings.announcementItems.length,
       href: `/settings?site=${siteKey}`,

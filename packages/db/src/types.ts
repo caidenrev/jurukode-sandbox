@@ -13,6 +13,7 @@ export type CmsContentModule =
   | "pricing"
   | "services"
   | "testimonials"
+  | "team"
   | "settings";
 
 export const CMS_CACHE_TAGS = {
@@ -21,6 +22,7 @@ export const CMS_CACHE_TAGS = {
   pricing: (siteKey: CmsSiteKey) => `cms:${siteKey}:pricing`,
   services: (siteKey: CmsSiteKey) => `cms:${siteKey}:services`,
   testimonials: (siteKey: CmsSiteKey) => `cms:${siteKey}:testimonials`,
+  teamMembers: (siteKey: CmsSiteKey) => `cms:${siteKey}:team`,
   settings: (siteKey: CmsSiteKey) => `cms:${siteKey}:settings`,
   allForSite: (siteKey: CmsSiteKey) => `cms:${siteKey}:all`,
 } as const;
@@ -128,6 +130,23 @@ export interface CmsTestimonialRecord {
   updatedAt?: string;
 }
 
+export interface CmsTeamMemberRecord {
+  id?: string;
+  siteKey: CmsSiteKey;
+  memberKey: string;
+  name: string;
+  role: string;
+  division: string;
+  bio: string;
+  photoSrc?: string;
+  photoAlt?: string;
+  linkedinUrl?: string;
+  isLead: boolean;
+  sortOrder: number;
+  isPublished: boolean;
+  updatedAt?: string;
+}
+
 export interface CmsSiteSettingsRecord {
   siteKey: CmsSiteKey;
   brandName: string;
@@ -151,5 +170,6 @@ export interface CmsSeedBundle {
   pricingPackages: CmsPricingPackageRecord[];
   services: CmsServiceRecord[];
   testimonials: CmsTestimonialRecord[];
+  teamMembers: CmsTeamMemberRecord[];
   settings: CmsSiteSettingsRecord;
 }
