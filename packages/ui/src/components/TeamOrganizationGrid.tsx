@@ -1,4 +1,4 @@
-import { ArrowUpRight, Globe } from "lucide-react";
+import { Globe } from "lucide-react";
 import type { ReactNode } from "react";
 import { getInitials, parseSafeHttpUrl, TwoLineHeading } from "../lib/shared";
 import type { TeamMemberItem } from "../types";
@@ -225,13 +225,7 @@ function TeamMemberCard({
 
         {safeProfiles.length > 0 && (
           <div className="mt-4 border-t border-[#ECEEF2] pt-3">
-            <div
-              className={
-                safeProfiles.length === 1
-                  ? "flex"
-                  : "grid grid-cols-2 gap-2"
-              }
-            >
+            <div className="flex flex-wrap items-center gap-2">
               {safeProfiles.map((profile) => {
                 const platform = getSocialPlatformMeta(profile.host);
                 return (
@@ -240,14 +234,12 @@ function TeamMemberCard({
                     href={profile.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={platform.label}
+                    title={platform.label}
                     tabIndex={isClone ? -1 : undefined}
-                    className={`inline-flex items-center justify-center gap-1.5 rounded-[8px] bg-[var(--brand-accent,#145CF2)] px-3 py-2 text-[11.5px] font-semibold text-white transition-colors hover:bg-[var(--brand-accent-hover,#0F4CD1)] ${
-                      safeProfiles.length === 1 ? "w-1/2" : "w-full min-w-0"
-                    }`}
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-[6px] text-[#6B7280] transition-colors hover:bg-[#F3F4F6] hover:text-[#111827]"
                   >
                     {platform.icon}
-                    <span className="truncate">{platform.label}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
                 );
               })}

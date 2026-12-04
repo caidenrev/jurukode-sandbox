@@ -153,7 +153,7 @@ export default async function AboutPage() {
       <TeamOrganizationGrid
         headingTop="Tim & Organisasi"
         headingMuted="Penggerak JuruKode"
-        subtitle="Susunan pimpinan teknis dan engineering squad yang menangani proyek klien secara langsung — diperbarui terpusat dari Studio CMS."
+        subtitle="Susunan pimpinan teknis dan engineering squad yang menangani proyek klien secara langsung."
         members={teamMembers}
       />
 

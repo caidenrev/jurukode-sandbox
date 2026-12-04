@@ -1030,21 +1030,18 @@ describe("PortfolioDetailView", () => {
     ).toHaveAttribute("src", "/images/team-reza.jpg");
     expect(screen.getAllByText("DL").length).toBeGreaterThanOrEqual(1);
 
-    const singleProfileLink = screen.getByRole("link", { name: /LinkedIn/i });
+    const singleProfileLink = screen.getByRole("link", { name: "LinkedIn" });
     expect(singleProfileLink).toHaveAttribute(
       "href",
       "https://linkedin.com/in/reza-pratama",
     );
-    expect(singleProfileLink).toHaveClass(
-      "w-1/2",
-      "bg-[var(--brand-accent,#145CF2)]",
-      "text-white",
-    );
+    expect(singleProfileLink).toHaveClass("text-[#6B7280]");
 
-    const instagramLink = screen.getByRole("link", { name: /Instagram/i });
+    const instagramLink = screen.getByRole("link", { name: "Instagram" });
     expect(instagramLink).toHaveAttribute("href", "https://instagram.com/dinalestari");
+    expect(instagramLink).toHaveClass("text-[#6B7280]");
 
-    const githubLink = screen.getByRole("link", { name: /GitHub/i });
+    const githubLink = screen.getByRole("link", { name: "GitHub" });
     expect(githubLink).toHaveAttribute("href", "https://github.com/dinalestari");
 
     expect(screen.queryAllByRole("link")).toHaveLength(3);
