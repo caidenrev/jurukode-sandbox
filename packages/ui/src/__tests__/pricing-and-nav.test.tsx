@@ -5,6 +5,7 @@ import {
   AboutBento,
   AboutHeroScene,
   AboutRingScene,
+  AboutSrcScene,
   AboutTilesScene,
   AnnouncementBar,
   BrandLogo,
@@ -23,6 +24,10 @@ import {
   SiteFooter,
   SiteHeader,
   SplitHero,
+  SquadArchScene,
+  SquadBackScene,
+  SquadFrontScene,
+  SquadQaScene,
   TestimonialGrid,
   WhatsAppConsultationSplit,
   WhyChooseUsGrid,
@@ -953,5 +958,23 @@ describe("PortfolioDetailView", () => {
     expect(screen.getByText("98%")).toBeInTheDocument();
     expect(container.querySelectorAll("svg.iso-scene")).toHaveLength(3);
     expect(container.querySelectorAll("img")).toHaveLength(0);
+  });
+
+  it("renders isometric Disiplin Teknis source handover and Squad engineering scenes", () => {
+    const { container } = render(
+      <div>
+        <AboutSrcScene className="aspect-[300/130] w-full" />
+        <SquadArchScene className="aspect-[420/260] w-full" />
+        <SquadFrontScene className="aspect-[420/260] w-full" />
+        <SquadBackScene className="aspect-[420/260] w-full" />
+        <SquadQaScene className="aspect-[420/260] w-full" />
+      </div>,
+    );
+
+    expect(container.querySelectorAll("svg.iso-scene")).toHaveLength(5);
+    expect(screen.getByText("Database")).toBeInTheDocument();
+    expect(screen.getByText("Next.js")).toBeInTheDocument();
+    expect(screen.getByText("REST API")).toBeInTheDocument();
+    expect(screen.getByText("LLM RAG")).toBeInTheDocument();
   });
 });

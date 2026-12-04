@@ -77,6 +77,7 @@ export {
 export {
   AboutHeroScene,
   AboutRingScene,
+  AboutSrcScene,
   AboutTilesScene,
   ArchScene,
   ChatScene,
@@ -91,6 +92,10 @@ export {
   ScopeScene,
   SeoScene,
   SprintScene,
+  SquadArchScene,
+  SquadBackScene,
+  SquadFrontScene,
+  SquadQaScene,
   StepScene,
   UatScene,
   type ArchSceneProps,

@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
-import { Code2, Layers, ShieldCheck, Users } from "lucide-react";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@jurukode/seo";
 import {
   AboutBento,
+  AboutHeroScene,
+  AboutSrcScene,
+  AboutTilesScene,
   JsonLdScript,
+  SquadArchScene,
+  SquadBackScene,
+  SquadFrontScene,
+  SquadQaScene,
   WhatsAppConsultationSplit,
 } from "@jurukode/ui";
 import {
@@ -33,23 +39,27 @@ export const metadata: Metadata = buildPageMetadata({
 const TEAM_SQUADS = [
   {
     role: "Solution Architect & Tech Lead",
-    focus: "Perancangan skema database, keamanan API, serta pemetaan SOP bisnis menjadi arsitektur modular.",
-    icon: <Layers className="h-5 w-5" aria-hidden="true" />,
+    focus:
+      "Perancangan skema database, keamanan API, serta pemetaan SOP bisnis menjadi arsitektur modular.",
+    visual: <SquadArchScene className="aspect-[420/260] w-full" />,
   },
   {
     role: "Frontend & UI/UX Engineering",
-    focus: "Riset pengalaman pengguna di Figma, implementasi Next.js berkecepatan tinggi, dan optimasi SEO teknis.",
-    icon: <Code2 className="h-5 w-5" aria-hidden="true" />,
+    focus:
+      "Riset pengalaman pengguna di Figma, implementasi Next.js berkecepatan tinggi, dan optimasi SEO teknis.",
+    visual: <SquadFrontScene className="aspect-[420/260] w-full" />,
   },
   {
     role: "Backend, Payment & AI Squad",
-    focus: "Pengembangan REST API scalable, integrasi webhook payment gateway, dan pipeline AI/LLM RAG.",
-    icon: <ShieldCheck className="h-5 w-5" aria-hidden="true" />,
+    focus:
+      "Pengembangan REST API scalable, integrasi webhook payment gateway, dan pipeline AI/LLM RAG.",
+    visual: <SquadBackScene className="aspect-[420/260] w-full" />,
   },
   {
     role: "QA & DevOps Maintenance",
-    focus: "Pengujian otomatis end-to-end, setup Cloud VPS/Docker, pemantauan uptime, dan garansi pasca-rilis.",
-    icon: <Users className="h-5 w-5" aria-hidden="true" />,
+    focus:
+      "Pengujian otomatis end-to-end, setup Cloud VPS/Docker, pemantauan uptime, dan garansi pasca-rilis.",
+    visual: <SquadQaScene className="aspect-[420/260] w-full" />,
   },
 ];
 
@@ -85,22 +95,23 @@ export default function AboutPage() {
         headingTop="Disiplin Teknis"
         headingMuted="Untuk Dampak Bisnis"
         description="Kami percaya software yang baik tidak boleh menjadi beban biaya tak terduga. Setiap proyek dibangun dengan struktur kode bersih, dokumentasi jelas, dan estimasi transparan."
-        image={{
-          src: "/images/about-bento.svg",
-          alt: "Ringkasan kapabilitas engineering JuruKode Technology",
-        }}
+        visualSlot={
+          <AboutHeroScene className="aspect-[560/300] w-full self-center lg:h-full lg:self-stretch" />
+        }
         metrics={[
           {
             title: "Proyek Bisnis Terselesaikan",
             value: "40+",
             description:
               "Mulai dari company profile UMKM hingga ERP distribusi multi-gudang.",
+            visual: <AboutTilesScene className="my-2 aspect-[300/130] w-full" />,
           },
           {
             title: "Kepemilikan Source Code",
             value: "100%",
             description:
               "Seluruh repositori kode dan akses infrastruktur diserahkan penuh ke klien.",
+            visual: <AboutSrcScene className="my-2 aspect-[300/130] w-full" />,
           },
         ]}
       />
@@ -120,17 +131,18 @@ export default function AboutPage() {
             {TEAM_SQUADS.map((squad) => (
               <article
                 key={squad.role}
-                className="rounded-[12px] border border-[#ECEEF2] bg-[#F8F9FB] p-6"
+                tabIndex={0}
+                className="group flex min-w-0 flex-col justify-between overflow-hidden rounded-[12px] border border-[#ECEEF2] bg-[#F8F9FB] p-6 outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent,#145CF2)]"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--brand-accent,#145CF2)]/10 text-[var(--brand-accent,#145CF2)]">
-                  {squad.icon}
+                {squad.visual}
+                <div className="mt-4">
+                  <h3 className="text-[17px] font-medium text-[#111827]">
+                    {squad.role}
+                  </h3>
+                  <p className="mt-2 text-[13px] leading-[1.6] text-[#6B7280]">
+                    {squad.focus}
+                  </p>
                 </div>
-                <h3 className="mt-4 text-[17px] font-medium text-[#111827]">
-                  {squad.role}
-                </h3>
-                <p className="mt-2 text-[13px] leading-[1.6] text-[#6B7280]">
-                  {squad.focus}
-                </p>
               </article>
             ))}
           </div>
