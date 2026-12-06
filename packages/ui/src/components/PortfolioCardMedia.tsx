@@ -28,11 +28,27 @@ export function PortfolioCardMedia({
   className = "",
 }: PortfolioCardMediaProps) {
   const safePreview = parseSafeHttpUrl(previewUrl);
+  const previewHref = safePreview?.href ?? "";
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const [size, setSize] = useState<{ width: number; height: number }>({
     width: 0,
     height: 0,
   });
+  const [isIframeLoading, setIsIframeLoading] = useState<boolean>(
+    Boolean(previewHref),
+  );
+
+  useEffect(() => {
+    if (!previewHref) {
+      setIsIframeLoading(false);
+      return;
+    }
+    setIsIframeLoading(true);
+    const timeoutId = window.setTimeout(() => {
+      setIsIframeLoading(false);
+    }, 12000);
+    return () => window.clearTimeout(timeoutId);
+  }, [previewHref]);
 
   useEffect(() => {
     if (!safePreview) {
@@ -101,16 +117,38 @@ export function PortfolioCardMedia({
             tabIndex={interactive ? 0 : -1}
             sandbox="allow-scripts allow-same-origin allow-forms"
             referrerPolicy="no-referrer-when-downgrade"
+            onLoad={() => setIsIframeLoading(false)}
+            onError={() => setIsIframeLoading(false)}
             style={{
               width: VIRTUAL_DESKTOP_WIDTH,
               height: virtualHeight,
               transform: `scale(${scale})`,
               transformOrigin: "top left",
             }}
-            className={`absolute top-0 left-0 border-0 bg-white ${
-              interactive ? "" : "pointer-events-none select-none"
-            }`}
+            className={`absolute top-0 left-0 border-0 bg-white transition-opacity duration-300 ${
+              isIframeLoading ? "opacity-0" : "opacity-100"
+            } ${interactive ? "" : "pointer-events-none select-none"}`}
           />
+
+          <div
+            aria-hidden={!isIframeLoading}
+            className={`pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#F8F9FB]/90 backdrop-blur-[2px] transition-opacity duration-300 ${
+              isIframeLoading ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <div className="absolute top-0 left-0 h-[2px] w-full overflow-hidden bg-[#ECEEF2]">
+              <div className="h-full w-full animate-pulse bg-[var(--brand-accent,#145CF2)]/60" />
+            </div>
+            <div className="flex flex-col items-center gap-2.5 px-4 text-center">
+              <span
+                className="h-6 w-6 animate-spin rounded-full border-2 border-[#E5E7EB] border-t-[var(--brand-accent,#145CF2)]"
+                aria-hidden="true"
+              />
+              <span className="text-[11px] font-medium tracking-[0.02em] text-[#6B7280]">
+                Memuat pratinjau {safePreview.host}...
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     );
