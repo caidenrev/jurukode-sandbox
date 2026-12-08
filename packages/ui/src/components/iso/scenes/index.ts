@@ -21,3 +21,35 @@ export { SquadFrontScene } from "./SquadFrontScene";
 export { SquadQaScene } from "./SquadQaScene";
 export { StepScene } from "./StepScene";
 export { UatScene } from "./UatScene";
+export {
+  JokiWebScene,
+  JokiSkripsiScene,
+  JokiMobileScene,
+  JokiMlScene,
+  JokiIotScene,
+} from "./joki/JokiServiceScenes";
+export {
+  JokiAboutHeroScene,
+  JokiAboutProjectsScene,
+  JokiAboutPricingScene,
+} from "./joki/JokiAboutScenes";
+export {
+  JokiCodeExplainScene,
+  JokiRevisionScene,
+  JokiPrivacyScene,
+  JokiPackagesScene,
+} from "./joki/JokiFeatureScenes";
+export {
+  JokiJourneyScene,
+  JokiBriefScene,
+  JokiEstimateScene,
+  JokiBuildScene,
+  JokiDemoScene,
+  JokiHandoverScene,
+} from "./joki/JokiProcessScenes";
+export {
+  JokiWhyBudgetScene,
+  JokiWhySpecsScene,
+  JokiWhyBriefingScene,
+  JokiWhyPrivacyScene,
+} from "./joki/JokiWhyScenes";

@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
 import {
   BrainCircuit,
-  CheckCircle2,
   Clock,
-  Code2,
   Cpu,
   Database,
   FileCode2,
   Globe,
   GraduationCap,
-  Layers,
   Palette,
-  Rocket,
   Server,
   ShieldCheck,
   Smartphone,
@@ -20,22 +16,42 @@ import { buildPageMetadata } from "@jurukode/seo";
 import {
   AboutBento,
   FaqAccordion,
+  JokiAboutHeroScene,
+  JokiAboutPricingScene,
+  JokiAboutProjectsScene,
+  JokiBriefScene,
+  JokiBuildScene,
+  JokiCodeExplainScene,
+  JokiDemoScene,
+  JokiEstimateScene,
+  JokiHandoverScene,
+  JokiIotScene,
+  JokiJourneyScene,
+  JokiMlScene,
+  JokiMobileScene,
+  JokiPackagesScene,
+  JokiPrivacyScene,
+  JokiRevisionScene,
+  JokiSkripsiScene,
+  JokiWebScene,
+  JokiWhyBriefingScene,
+  JokiWhyBudgetScene,
+  JokiWhyPrivacyScene,
+  JokiWhySpecsScene,
   JsonLdScript,
   NumberedFeatureAccordion,
   PricingSection,
   ProcessBentoGrid,
   ServicesExplorer,
-  ShowcaseGrid,
   SplitHero,
   TestimonialGrid,
   WhatsAppConsultationSplit,
-  WhatsAppIcon,
   WhyChooseUsGrid,
 } from "@jurukode/ui";
+import { JokiEstimatorSection } from "@/components/JokiEstimatorSection";
 import { JOKI_SITE_CONFIG, getJokiSiteUrl } from "@/data/site";
 import { JOKI_TESTIMONIALS_SUMMARY } from "@/data/testimonials";
 import {
-  getJokiPortfolios,
   getJokiPricingData,
   getJokiResolvedSettings,
   getJokiTestimonials,
@@ -119,6 +135,7 @@ const HOME_SERVICES = [
       src: "/images/service-web-2.svg",
       alt: "Desain halaman responsif dan manajemen data web",
     },
+    visualContent: <JokiWebScene className="aspect-[560/320] w-full" />,
   },
   {
     id: "joki-skripsi",
@@ -136,6 +153,7 @@ const HOME_SERVICES = [
       src: "/images/service-skripsi-2.svg",
       alt: "Pengujian Blackbox dan dokumentasi hasil penelitian",
     },
+    visualContent: <JokiSkripsiScene className="aspect-[560/320] w-full" />,
   },
   {
     id: "joki-aplikasi",
@@ -153,6 +171,7 @@ const HOME_SERVICES = [
       src: "/images/service-mobile-2.svg",
       alt: "Verifikasi build APK dan integrasi fitur GPS/QR",
     },
+    visualContent: <JokiMobileScene className="aspect-[560/320] w-full" />,
   },
   {
     id: "joki-ml",
@@ -170,6 +189,7 @@ const HOME_SERVICES = [
       src: "/images/service-ml-2.svg",
       alt: "Deployment web demo deteksi objek dan klasifikasi AI",
     },
+    visualContent: <JokiMlScene className="aspect-[560/320] w-full" />,
   },
   {
     id: "joki-iot",
@@ -187,6 +207,7 @@ const HOME_SERVICES = [
       src: "/images/service-iot-2.svg",
       alt: "Grafik monitoring sensor IoT dan kontrol aktuator jarak jauh",
     },
+    visualContent: <JokiIotScene className="aspect-[560/320] w-full" />,
   },
 ];
 
@@ -199,6 +220,7 @@ const HOME_NUMBERED_FEATURES = [
       "Setiap baris kode diberi komentar jelas dan panduan cara menjalankan di laptop Anda. Saat ditanya dosen atau penguji, Anda paham alur programnya.",
     href: "/joki-coding",
     ctaLabel: "LIHAT JOKI CODING",
+    visual: <JokiCodeExplainScene className="aspect-[420/240] w-full" />,
     image: {
       src: "/images/feature-bimbingan.svg",
       alt: "Kode program terstruktur dengan komentar penjelasan untuk mahasiswa",
@@ -212,6 +234,7 @@ const HOME_NUMBERED_FEATURES = [
       "Revisi tampilan, penyesuaian struktur diagram BAB 3, atau perbaikan alur fitur akibat feedback bimbingan ditangani cepat sesuai kesepakatan awal.",
     href: "/skripsi",
     ctaLabel: "LIHAT LAYANAN SKRIPSI",
+    visual: <JokiRevisionScene className="aspect-[420/240] w-full" />,
     image: {
       src: "/images/feature-revisi.svg",
       alt: "Alur revisi cepat mengikuti catatan dosen pembimbing",
@@ -225,6 +248,7 @@ const HOME_NUMBERED_FEATURES = [
       "Data kampus, nama mahasiswa, judul skripsi, dan repositori tugas Anda dijaga kerahasiaannya sepenuhnya serta tidak pernah dipublikasikan.",
     href: "/privacy",
     ctaLabel: "BACA KEBIJAKAN PRIVASI",
+    visual: <JokiPrivacyScene className="aspect-[420/240] w-full" />,
     image: {
       src: "/images/feature-privasi.svg",
       alt: "Perlindungan privasi file tugas dan identitas mahasiswa",
@@ -238,6 +262,7 @@ const HOME_NUMBERED_FEATURES = [
       "Tidak perlu bayar mahal untuk bug kecil. Pilih paket sesuai kebutuhan: Quick Fix Rp 10rb, praktikum mingguan Rp 50rb, hingga Skripsi Full.",
     href: "/harga",
     ctaLabel: "CEK 44 PAKET HARGA",
+    visual: <JokiPackagesScene className="aspect-[420/240] w-full" />,
     image: {
       src: "/images/feature-cepat.svg",
       alt: "Pilihan paket harga ramah mahasiswa mulai Rp 10.000",
@@ -251,35 +276,35 @@ const HOME_PROCESS_STEPS = [
     title: "Kirim Soal, Modul atau Judul via WA",
     description:
       "Chat admin WhatsApp dengan melampirkan detail tugas, tenggat waktu, dan bahasa/framework yang diminta dosen.",
-    icon: <WhatsAppIcon className="h-4 w-4" />,
+    visual: <JokiBriefScene className="my-2 aspect-[420/260] w-full" />,
   },
   {
     stepLabel: "02 Cek Estimasi",
     title: "Konsultasi Gratis & Pilih Paket",
     description:
       "Kami rekomendasikan paket paling hemat dari 44 opsi harga kami beserta estimasi waktu selesai sebelum dikerjakan.",
-    icon: <Layers className="h-4 w-4" aria-hidden="true" />,
+    visual: <JokiEstimateScene className="my-2 aspect-[420/260] w-full" />,
   },
   {
     stepLabel: "03 Pengerjaan",
     title: "Eksekusi Cepat oleh Tim Praktisi IT",
     description:
       "Proyek dikerjakan oleh engineer sesuai bidangnya (Web, Mobile, ML, IoT, UI/UX, atau Skripsi) dengan update progres berkala.",
-    icon: <Code2 className="h-4 w-4" aria-hidden="true" />,
+    visual: <JokiBuildScene className="my-2 aspect-[420/260] w-full" />,
   },
   {
     stepLabel: "04 Demo & Revisi",
     title: "Preview Hasil, Revisi & Penjelasan",
     description:
       "Anda cek hasil lewat video demo/staging, ajukan revisi jika perlu, dan dapatkan penjelasan alur kerja programnya.",
-    icon: <CheckCircle2 className="h-4 w-4" aria-hidden="true" />,
+    visual: <JokiDemoScene className="my-2 aspect-[420/260] w-full" />,
   },
   {
     stepLabel: "05 Siap Kumpul",
     title: "Serah Terima File Lengkap",
     description:
       "Seluruh source code, SQL database, diagram HD, dan dokumen siap dikumpulkan atau didemokan di ruang sidang.",
-    icon: <Rocket className="h-4 w-4" aria-hidden="true" />,
+    visual: <JokiHandoverScene className="my-2 aspect-[420/260] w-full" />,
   },
 ];
 
@@ -289,6 +314,7 @@ const WHY_CHOOSE_US_ITEMS = [
     description:
       "Harga transparan mulai Rp 10.000 untuk perbaikan bug cepat dan Rp 50.000 untuk modul praktikum atau diagram.",
     icon: <Clock className="h-5 w-5" aria-hidden="true" />,
+    visual: <JokiWhyBudgetScene className="mt-2 aspect-[420/260] w-full" />,
     href: "/harga",
   },
   {
@@ -296,6 +322,7 @@ const WHY_CHOOSE_US_ITEMS = [
     description:
       "Satu tempat untuk Web, Mobile, IoT, Machine Learning, Skripsi BAB 1–5, UI/UX, UML/DFD, SQL, hingga Deploy VPS.",
     icon: <Server className="h-5 w-5" aria-hidden="true" />,
+    visual: <JokiWhySpecsScene className="mt-2 aspect-[420/260] w-full" />,
     href: "/joki-tugas-it",
   },
   {
@@ -303,6 +330,7 @@ const WHY_CHOOSE_US_ITEMS = [
     description:
       "Tidak sekadar lempar file—kami sertakan panduan instalasi dan penjelasan alur kode supaya Anda siap tanya-jawab.",
     icon: <FileCode2 className="h-5 w-5" aria-hidden="true" />,
+    visual: <JokiWhyBriefingScene className="mt-2 aspect-[420/260] w-full" />,
     href: "/skripsi",
   },
   {
@@ -310,6 +338,7 @@ const WHY_CHOOSE_US_ITEMS = [
     description:
       "Konsultasi langsung lewat WhatsApp tanpa form publik yang membocorkan identitas atau judul tugas akhir Anda.",
     icon: <ShieldCheck className="h-5 w-5" aria-hidden="true" />,
+    visual: <JokiWhyPrivacyScene className="mt-2 aspect-[420/260] w-full" />,
     href: "/privacy",
   },
 ];
@@ -343,9 +372,8 @@ const HOME_FAQS = [
 ];
 
 export default async function JokiHomePage() {
-  const [settings, portfolios, pricingData, testimonials] = await Promise.all([
+  const [settings, pricingData, testimonials] = await Promise.all([
     getJokiResolvedSettings(),
-    getJokiPortfolios(),
     getJokiPricingData(),
     getJokiTestimonials(),
   ]);
@@ -392,8 +420,9 @@ export default async function JokiHomePage() {
           ratingText: "4.9 / 5 dari 350+ tugas kuliah, proyek & skripsi IT",
         }}
         heroImage={{
-          src: "/images/hero-joki.svg",
-          alt: "Dashboard proyek web, aplikasi mobile, machine learning dan skripsi JuruKode Joki",
+          src: "/images/hero-joki-students.png",
+          alt: "Tiga mahasiswa informatika Indonesia membawa laptop, tablet, dan ponsel kode tersenyum bersama JuruKode Joki",
+          variant: "bottom-mockup",
         }}
         partnerStrip={{
           title: "Teknologi & Mata Kuliah yang Kami Tangani Setiap Hari",
@@ -412,22 +441,27 @@ export default async function JokiHomePage() {
         headingTop="Bukan Sekadar Joki,"
         headingMuted="Tapi Partner Belajar & Sidang"
         description="JuruKode Joki membantu Anda melewati deadline tugas praktikum, tugas besar, dan tugas akhir tanpa stres—dengan kode bersih, komentar yang mudah dipahami, serta briefing sebelum presentasi."
-        image={{
-          src: "/images/about-bento.svg",
-          alt: "Ringkasan metrik kelulusan dan kualitas kode JuruKode Joki",
-        }}
+        visualSlot={
+          <JokiAboutHeroScene className="aspect-[560/300] w-full self-center lg:h-full lg:self-stretch" />
+        }
         metrics={[
           {
             title: "Proyek & Tugas Selesai",
             value: "350+",
             description:
               "Mencakup website, mobile Flutter, Machine Learning, IoT, dan skripsi IT.",
+            visual: (
+              <JokiAboutProjectsScene className="my-2 aspect-[300/130] w-full" />
+            ),
           },
           {
             title: "Rentang Harga Transparan",
             value: "Rp 10rb+",
             description:
               "44 paket terstruktur ramah kantong mahasiswa hingga sistem skripsi lengkap.",
+            visual: (
+              <JokiAboutPricingScene className="my-2 aspect-[300/130] w-full" />
+            ),
           },
         ]}
       />
@@ -443,10 +477,10 @@ export default async function JokiHomePage() {
         headingTop="Alur Pesan Mudah"
         headingMuted="Dari Kirim Soal ke Siap Kumpul"
         subtitle="Lima langkah cepat tanpa ribet registrasi atau checkout—cukup chat WhatsApp dan kami bantu estimasi."
-        visualImage={{
-          src: "/images/process-overview.svg",
-          alt: "Ilustrasi 5 tahap pemesanan joki tugas IT dan skripsi via WhatsApp",
-        }}
+        visualSlot={
+          <JokiJourneyScene className="aspect-[420/260] w-full md:aspect-auto md:h-full md:self-stretch" />
+        }
+        interactiveStepper
         steps={HOME_PROCESS_STEPS}
       />
 
@@ -454,22 +488,12 @@ export default async function JokiHomePage() {
         headingTop="Kenapa Mahasiswa"
         headingMuted="Memilih JuruKode Joki"
         subtitle="Tarif jujur sesuai tingkat kesulitan, privasi terjaga, dan dukungan teknis sampai aplikasi berjalan di laptop Anda."
-        image={{
-          src: "/images/why-choose-us.svg",
-          alt: "Keunggulan layanan JuruKode Joki untuk mahasiswa IT",
-        }}
         items={WHY_CHOOSE_US_ITEMS}
       />
 
-      <ShowcaseGrid
-        headingTop="Contoh Proyek"
-        headingMuted="Skripsi, ML, IoT & Tugas Kuliah"
-        subtitle="Beberapa hasil pengerjaan sistem informasi, model AI, mikrokontroler IoT, dan aplikasi mobile."
-        items={portfolios.slice(0, 5)}
-        viewAllLink={{
-          label: "Lihat Semua Portofolio",
-          href: "/portfolio",
-        }}
+      <JokiEstimatorSection
+        whatsappPhone={phoneDigits}
+        brandName={settings.brandName}
       />
 
       <PricingSection

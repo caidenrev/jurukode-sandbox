@@ -11,6 +11,11 @@ import {
   BrandLogo,
   FaqAccordion,
   FloatingWhatsAppButton,
+  JokiAboutHeroScene,
+  JokiCodeExplainScene,
+  JokiJourneyScene,
+  JokiWebScene,
+  JokiWhyBudgetScene,
   JsonLdScript,
   MotionProvider,
   NumberedFeatureAccordion,
@@ -1053,5 +1058,23 @@ describe("PortfolioDetailView", () => {
     expect(githubLink).toHaveAttribute("href", "https://github.com/dinalestari");
 
     expect(screen.queryAllByRole("link")).toHaveLength(3);
+  });
+
+  it("renders Joki isometric scenes with blueprint SVGs and brand tones", () => {
+    const { container } = render(
+      <div>
+        <JokiWebScene />
+        <JokiAboutHeroScene />
+        <JokiCodeExplainScene />
+        <JokiJourneyScene />
+        <JokiWhyBudgetScene />
+      </div>,
+    );
+
+    const scenes = container.querySelectorAll("svg.iso-scene");
+    expect(scenes).toHaveLength(5);
+
+    const brandScenes = container.querySelectorAll('svg.iso-scene[data-tone="brand"]');
+    expect(brandScenes).toHaveLength(2);
   });
 });

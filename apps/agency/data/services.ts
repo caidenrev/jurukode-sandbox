@@ -41,11 +41,16 @@ export const AGENCY_SERVICES: Record<AgencyServiceKey, AgencyServiceDefinition> 
     key: "website",
     slug: "/jasa-pembuatan-website",
     name: "Jasa Pembuatan Website Bisnis & Toko Online",
-    seoTitle: "Jasa Pembuatan Website Profesional & E-Commerce Bisnis",
+    seoTitle: "Jasa Pembuatan Website Murah Mulai Rp 200rb, Landing Page & Toko Online",
     seoDescription:
-      "Jasa pembuatan website company profile, katalog B2B, dan toko online custom SEO-ready dengan performa cepat dan konversi WhatsApp tinggi.",
+      "Jasa pembuatan website murah & profesional mulai Rp 200.000 untuk Starter Landing Page UMKM, Company Profile multi-halaman, katalog B2B, hingga toko online custom SEO-ready.",
     keywords: [
       "jasa pembuatan website",
+      "jasa pembuatan website murah",
+      "jasa landing page 200rb",
+      "jasa buat landing page murah",
+      "bikin website umkm murah",
+      "jasa company profile murah",
       "jasa website perusahaan",
       "jasa buat toko online custom",
       "software house UMKM",
@@ -58,7 +63,7 @@ export const AGENCY_SERVICES: Record<AgencyServiceKey, AgencyServiceDefinition> 
       src: "/images/service-website-1.svg",
       alt: "Tampilan website bisnis profesional dan katalog B2B JuruKode",
     },
-    minPrice: 2_000_000,
+    minPrice: 200_000,
     maxPrice: 5_000_000,
     pricingCategories: ["Website & Company Profile"],
     metrics: [
@@ -69,7 +74,7 @@ export const AGENCY_SERVICES: Record<AgencyServiceKey, AgencyServiceDefinition> 
       },
       {
         label: "Waktu Pengerjaan",
-        value: "5–14 Hari",
+        value: "1–14 Hari",
         description: "Timeline terukur dari wireframe hingga tayang di domain bisnis Anda.",
       },
       {
@@ -104,14 +109,19 @@ export const AGENCY_SERVICES: Record<AgencyServiceKey, AgencyServiceDefinition> 
           "Ya. Kami menyediakan panduan pengelolaan konten serta panel/struktur yang mudah diperbarui untuk artikel blog, portofolio, maupun katalog produk.",
       },
       {
-        question: "Apakah harga sudah termasuk domain dan hosting?",
+        question: "Apa beda paket Landing Page Rp 200.000 tanpa domain/hosting dengan paket yang sudah termasuk domain?",
         answer:
-          "Paket website sudah mencakup bantuan setup domain, SSL, dan deploy awal. Jika belum memiliki domain/server, kami bantu rekomendasikan paket terbaik atas nama perusahaan Anda.",
+          "Paket Starter Landing Page Rp 200.000 hanya mencakup 1 halaman siap pakai tanpa domain & hosting berbayar (deploy gratis subdomain .vercel.app / .pages.dev + SSL HTTPS otomatis atau file source code). Paket Landing Page UMKM Rp 500.000 sudah termasuk domain .my.id/.biz.id (1 thn) & Cloud Serverless Edge CDN, Company Profile Multi-Page Rp 1.250.000 mencakup domain .com (1 thn) + 1 email bisnis, Company Profile Pro Rp 2.000.000 & Katalog B2B Rp 2.500.000 mencakup domain .com/.id (1 thn), sedangkan Business Website Rp 3.500.000 mendukung domain .com/.id/.co.id (1 thn).",
       },
       {
         question: "Berapa lama proses pembuatan website company profile?",
         answer:
-          "Untuk paket Starter berkisar 5–7 hari kerja setelah materi siap, sedangkan paket Business dan E-Commerce Custom berkisar 10–21 hari kerja.",
+          "Paket Starter Landing Page berkisar 1–2 hari kerja, Landing Page UMKM 2–4 hari kerja, Company Profile Multi-Page dan Pro berkisar 4–7 hari kerja setelah materi siap, sedangkan Business Website dan E-Commerce Custom berkisar 10–21 hari kerja.",
+      },
+      {
+        question: "Bagaimana biaya perpanjangan domain dan hosting di tahun berikutnya?",
+        answer:
+          "Semua domain, hosting, dan akun cloud didaftarkan langsung atas nama klien (100% ownership, tanpa markup perpanjangan). Untuk paket Landing Page & Company Profile yang menggunakan Cloud Serverless Edge CDN, di tahun ke-2 klien cukup memperpanjang domain saja sesuai tarif resmi registrar (sekitar Rp 50rb–250rb/tahun tergantung ekstensi) tanpa tagihan sewa cPanel tahunan yang mahal. Untuk sistem E-Commerce, ERP, atau API berbasis Cloud VPS, biaya server dibayarkan langsung ke provider cloud resmi atas akun klien.",
       },
     ],
     demoVariant: "website",

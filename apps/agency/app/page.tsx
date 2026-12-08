@@ -61,18 +61,22 @@ import {
 const siteUrl = getAgencySiteUrl();
 
 const HOMEPAGE_TITLE =
-  "JuruKode Technology — Jasa Pembuatan Website, ERP, Aplikasi & AI Bisnis";
+  "JuruKode Technology — Jasa Website Mulai Rp 200rb, ERP, Aplikasi & AI Bisnis";
 
 const baseMetadata = buildPageMetadata({
   siteUrl,
   siteName: AGENCY_SITE_CONFIG.brandName,
   title: HOMEPAGE_TITLE,
   description:
-    "Partner pengembangan software B2B untuk UMKM dan korporasi di Indonesia: website bisnis, sistem ERP/CRM custom, aplikasi mobile, integrasi payment gateway, dan automasi AI.",
+    "Upscale bisnis mulai Rp 200.000 untuk jasa pembuatan landing page & website UMKM murah, hingga sistem ERP/CRM custom, aplikasi mobile, payment gateway, dan automasi AI.",
   path: "/",
   keywords: [
     "software house indonesia",
     "jasa pembuatan website bisnis",
+    "jasa pembuatan website murah",
+    "jasa landing page 200rb",
+    "jasa landing page murah",
+    "bikin website umkm murah",
     "jasa pembuatan erp",
     "jasa pembuatan aplikasi",
     "integrasi payment gateway",
@@ -371,7 +375,7 @@ const WHY_CHOOSE_US_ITEMS = [
   {
     title: "Harga Transparan Tanpa Biaya Tersembunyi",
     description:
-      "17 paket terstruktur mulai Rp 1 juta hingga sistem enterprise custom dengan ruang lingkup yang disepakati di awal.",
+      "20 paket terstruktur mulai Rp 200 ribu untuk landing page hingga sistem enterprise custom dengan ruang lingkup jelas di awal.",
     icon: <CreditCard className="h-5 w-5" aria-hidden="true" />,
     visual: <PriceScene className="mt-2 aspect-[420/260] w-full" />,
     href: "/harga",
@@ -561,9 +565,9 @@ export default async function HomePage() {
       />
 
       <PricingSection
-        headingTop="Paket Transparan"
-        headingMuted="Mulai dari Skala UMKM"
-        subtitle="Pilih kategori layanan untuk memfilter paket. Klik konsultasi untuk membahas penyesuaian fitur via WhatsApp."
+        headingTop="Upscale Bisnis"
+        headingMuted="Mulai Rp 200 Ribu"
+        subtitle="Tersedia mulai Starter Landing Page Rp 200rb (tanpa domain & hosting) hingga Company Profile, ERP, dan aplikasi enterprise. Klik konsultasi via WhatsApp."
         categories={pricingData.categories}
         packages={pricingData.packages}
         previewCount={4}

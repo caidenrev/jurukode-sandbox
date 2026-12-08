@@ -65,6 +65,7 @@ export const AGENCY_SITE_CONFIG = {
   address: "Jakarta & Bandung, Indonesia (Layanan Remote Seluruh Indonesia)",
   operatingHours: "Senin – Sabtu, 09.00 – 20.00 WIB",
   announcementItems: [
+    "Upscale Bisnis Mulai Rp 200rb",
     "Konsultasi Gratis via WA",
     "Garansi Pasca-Rilis",
     "Full Source Code Milik Klien",

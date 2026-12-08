@@ -19,15 +19,15 @@ import { AGENCY_TESTIMONIALS } from "../data/testimonials";
 const BLOG_DIR = path.resolve(__dirname, "../content/blog");
 
 describe("apps/agency B2B platform contracts", () => {
-  it("exposes exact 17 B2B packages across 7 categories with expected price bounds", () => {
+  it("exposes exact 20 B2B packages across 7 categories with expected price bounds", () => {
     expect(AGENCY_PRICING_CATEGORIES).toHaveLength(7);
-    expect(AGENCY_PACKAGES).toHaveLength(17);
+    expect(AGENCY_PACKAGES).toHaveLength(20);
 
     const categoriesInPackages = new Set(AGENCY_PACKAGES.map((pkg) => pkg.category));
     expect(categoriesInPackages.size).toBe(7);
 
     const prices = AGENCY_PACKAGES.map((pkg) => pkg.price);
-    expect(Math.min(...prices)).toBe(1_000_000);
+    expect(Math.min(...prices)).toBe(200_000);
     expect(Math.max(...prices)).toBe(15_000_000);
   });
 

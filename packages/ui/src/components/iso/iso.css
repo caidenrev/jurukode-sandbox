@@ -18,6 +18,7 @@
   --iso-mute: var(--color-ink-muted, #7b8290);
   --iso-blue: var(--color-accent, var(--brand-accent, #145cf2));
   --iso-blue-soft: rgba(20, 92, 242, 0.14);
+  --iso-blue-soft: color-mix(in srgb, var(--iso-blue) 14%, transparent);
   --iso-red: #ef4444;
   --iso-red-soft: rgba(239, 68, 68, 0.18);
   --iso-ok: #10b981;
